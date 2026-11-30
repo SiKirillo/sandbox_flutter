@@ -21,7 +21,7 @@ class _CameraPicturePreviewScreenState extends State<CameraPicturePreviewScreen>
       appBar: CustomAppBar(
         content: widget.data.title,
         options: CustomAppBarOptions(
-          padding: EdgeInsets.fromLTRB(12.0, 0.0, 36.0, 0.0),
+          appBarPadding: EdgeInsets.fromLTRB(12.0, 0.0, 36.0, 0.0),
           contentStyle: Theme.of(context).appBarTheme.titleTextStyle?.copyWith(
             color: ColorConstants.textWhite(),
           ),

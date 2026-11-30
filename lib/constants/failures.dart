@@ -23,6 +23,7 @@ class HttpFailure extends Failure {
   const HttpFailure({
     required super.message,
     super.comment,
+    super.isIgnored,
     this.errorCode,
   });
 
@@ -33,6 +34,7 @@ class HttpFailure extends Failure {
     required int? statusCode,
     String? errorCode,
     String? errorMessage,
+    String? comment,
   }) {
     final errorId = 'errors.http.$requestUrl.${requestMethod.toLowerCase()}.$statusCode${errorCode != null ? '.$errorCode' : ''}';
     final errorTranslation = errorId.tr();
@@ -47,6 +49,7 @@ class HttpFailure extends Failure {
       return HttpFailure(
         message: message ?? 'errors.http.server_errors.5xx'.tr(),
         errorCode: errorCode,
+        comment: comment,
       );
     }
 
@@ -54,12 +57,14 @@ class HttpFailure extends Failure {
     if (errorId == errorTranslation) {
       return HttpFailure(
         message: errorMessage ?? 'errors.other.none'.tr(),
+        comment: comment,
       );
     }
 
     return HttpFailure(
       message: errorTranslation,
       errorCode: errorCode,
+      comment: comment,
     );
   }
 }

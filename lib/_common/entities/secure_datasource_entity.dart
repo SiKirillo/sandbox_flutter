@@ -1,10 +1,17 @@
 part of '../common.dart';
 
-/// Abstract model of secure storage
-/// To separate all other implementations we use personal id and build mode name
+/// Abstract model of secure storage.
+/// To separate all other implementations we use personal id and build mode name.
 class CustomSecureDatasource {
   final String id;
-  static const _storage = FlutterSecureStorage();
+
+  /// FSS 10.x defaults to [AndroidOptions.resetOnError] = true, which wipes
+  /// Keystore values on read errors (common on MIUI). EncryptedSharedPreferences
+  /// is deprecated in 10.3.1 and ignored — do not enable it on existing installs.
+  static const _storage = FlutterSecureStorage(
+    aOptions: AndroidOptions(resetOnError: false),
+    iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),
+  );
 
   const CustomSecureDatasource({required this.id});
 
@@ -23,7 +30,7 @@ class CustomSecureDatasource {
   Future<void> delete(String key) async {
     await _storage.delete(key: _getStorageID(key));
   }
-  
+
   String _getStorageID(String key) {
     return '$id.secure_storage.${locator<DeviceService>().getFlavorMode().toStringSuffix()}.$key';
   }

@@ -34,6 +34,14 @@ void _initCommon() {
     () => NetworkProvider(),
   );
 
+  /// Offline outbox
+  locator.registerLazySingleton(
+    () => OutboxHiveStorage(),
+  );
+  locator.registerLazySingleton(
+    () => OutboxRepository(locator<OutboxHiveStorage>()),
+  );
+
   /// Services
   locator.registerLazySingleton(
     () => BiometricService(),
@@ -52,6 +60,9 @@ void _initCommon() {
   );
   locator.registerLazySingleton(
     () => LocationService(),
+  );
+  locator.registerLazySingleton(
+    () => RouteTracker(),
   );
 
   /// Widgets

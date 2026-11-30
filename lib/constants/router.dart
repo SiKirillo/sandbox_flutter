@@ -1,7 +1,8 @@
 part of '../_common/common.dart';
 
 /// GoRouter configuration: routes (splash, camera, logger), [key], and [configs].
-/// Use [defaultSwipeablePageBuilder] for swipe-back page construction.
+/// Use [init] to merge feature/shell routes. Use [defaultSwipeablePageBuilder]
+/// for swipe-back page construction. Prefer [AppNavigation] for guarded pushes.
 class AppRouter {
   static GlobalKey<NavigatorState> get key => _rootRouterKey;
   static final _rootRouterKey = GlobalKey<NavigatorState>();
@@ -35,7 +36,7 @@ class AppRouter {
           state.pageKey,
           CameraPicturePreviewScreen.routePath,
           CameraPicturePreviewScreen(
-            data: state.extra as CameraPreviewEntity
+            data: state.extra as CameraPreviewEntity,
           ),
         ),
       ),
@@ -57,9 +58,20 @@ class AppRouter {
     initialLocation: SplashScreen.routePath,
     observers: [
       LoggerService.talkerRoute,
+      locator<RouteTracker>(),
     ],
     routingConfig: _routingConfig,
   );
+
+  /// Merges [routes] (e.g. [StatefulShellRoute.indexedStack] branches) into the router.
+  static void init(List<RouteBase> routes) {
+    _routingConfig.value = RoutingConfig(
+      routes: [
+        ..._initialConfig.routes,
+        ...routes,
+      ],
+    );
+  }
 
   /// Builds a [SwipeablePage] for [screen]; [canSwipe] enables edge-swipe back (disabled on web).
   static SwipeablePage defaultSwipeablePageBuilder(
@@ -76,4 +88,65 @@ class AppRouter {
       builder: (context) => screen,
     );
   }
+
+  /// Helper for shell branch pages that still want swipeable transitions.
+  static SwipeablePage shellPage(LocalKey key, String name, Widget child) {
+    return defaultSwipeablePageBuilder(key, name, child, canSwipe: false);
+  }
+}
+
+/// Guarded navigation helpers on top of [AppRouter.configs].
+class AppNavigation {
+  static Future<T?> push<T extends Object?>(String name, {Object? extra}) {
+    if (!NavigationGuard.tryAcquire(name, extra: extra)) {
+      return Future<T?>.value(null);
+    }
+
+    return AppRouter.configs
+        .pushNamed<T>(name, extra: extra)
+        .whenComplete(() => NavigationGuard.release(name, extra: extra));
+  }
+
+  static Future<T?> pushPage<T extends Object?>(
+    BuildContext context, {
+    required String routeName,
+    required WidgetBuilder builder,
+  }) {
+    if (!NavigationGuard.tryAcquire(routeName)) {
+      return Future<T?>.value(null);
+    }
+
+    return Navigator.of(context)
+        .push<T>(
+          MaterialPageRoute<T>(
+            settings: RouteSettings(name: routeName),
+            builder: builder,
+          ),
+        )
+        .whenComplete(() => NavigationGuard.release(routeName));
+  }
+
+  static void go(String name, {Object? extra}) {
+    AppRouter.configs.goNamed(name, extra: extra);
+  }
+
+  static void replace(String name, {Object? extra}) {
+    AppRouter.configs.pushReplacementNamed(name, extra: extra);
+  }
+
+  static void pop<T extends Object?>([T? result]) {
+    if (AppRouter.configs.canPop()) {
+      AppRouter.configs.pop(result);
+    }
+  }
+
+  static void popNavigator<T extends Object?>(BuildContext context, [T? result]) {
+    if (!context.mounted) return;
+    Navigator.of(context).pop(result);
+  }
+}
+
+T? readRouteExtra<T>(BuildContext context) {
+  final extra = GoRouterState.of(context).extra;
+  return extra is T ? extra : null;
 }

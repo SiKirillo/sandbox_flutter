@@ -25,10 +25,12 @@ import 'package:flutter/cupertino.dart' as cupertino;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:app_links/app_links.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:local_auth/local_auth.dart';
 import 'package:local_auth_darwin/types/auth_messages_ios.dart';
@@ -38,6 +40,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:sms_autofill/sms_autofill.dart' as sms;
+import 'package:uuid/uuid.dart';
 
 import '../features/camera/camera.dart';
 import 'services/logger/logger_service.dart';
@@ -72,6 +75,7 @@ part '_features/presentation/screens/splash_screen.dart';
 /// Entities
 part 'entities/bloc_entities.dart';
 part 'entities/failure_entity.dart';
+part 'entities/hive_storage_entity.dart';
 part 'entities/remote_datasource_entity.dart';
 part 'entities/secure_datasource_entity.dart';
 part 'entities/shared_preferences_datasource_entity.dart';
@@ -92,7 +96,19 @@ part 'services/biometric_service.dart';
 part 'services/device_service.dart';
 part 'services/locale_service.dart';
 part 'services/location_service.dart';
+part 'services/navigation_guard.dart';
 part 'services/permission_service.dart';
+part 'services/router_tracker.dart';
+
+part 'services/deep_link/deep_link_parser.dart';
+part 'services/deep_link/deep_link_host.dart';
+
+part 'services/offline_first/pending_operation.dart';
+part 'services/offline_first/outbox_hive_storage.dart';
+part 'services/offline_first/outbox_repository.dart';
+part 'services/offline_first/offline_mutation_runner.dart';
+part 'services/offline_first/offline_sync_policy.dart';
+part 'services/offline_first/network_guard.dart';
 
 /// Widgets
 part 'widgets/animations/animated_switcher.dart';

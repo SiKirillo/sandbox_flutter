@@ -2,7 +2,7 @@ part of '../common.dart';
 
 /// Abstract model of shared preferences.
 /// To separate all other implementations we use personal id and build mode name.
-/// To save some storage during logout/login process its id must start with 'safe_'.
+/// Keys that contain [safeKey] (or legacy `safe_`) survive [deletePreferencesSafely].
 ///
 /// **Must call [init] before using any instance** (e.g. during app bootstrap).
 class CustomPreferencesDatasource {
@@ -10,6 +10,10 @@ class CustomPreferencesDatasource {
   static late SharedPreferences _preferences;
 
   const CustomPreferencesDatasource({required this.id});
+
+  /// Marker for keys that must survive logout wipe. Prefer embedding in the
+  /// logical key, e.g. `'${safeKey}locale.language_code'`.
+  static const safeKey = 'safe+';
 
   static Future<void> init() async {
     _preferences = await SharedPreferences.getInstance();
@@ -22,10 +26,14 @@ class CustomPreferencesDatasource {
   static Future<void> deletePreferencesSafely() async {
     final keys = _preferences.getKeys();
     for (final key in keys) {
-      if (!key.startsWith('safe_')) {
+      if (!_isSafeStorageKey(key)) {
         await _preferences.remove(key);
       }
     }
+  }
+
+  static bool _isSafeStorageKey(String key) {
+    return key.contains(safeKey) || key.contains('safe_');
   }
 
   dynamic read(String key) {

@@ -64,6 +64,7 @@ Future<void> _init() async {
   await Future.wait([
     locator<DeviceService>().init(),
     CustomPreferencesDatasource.init(),
+    CustomHiveStorage.init(),
   ]);
 
   /// Init logger

@@ -100,7 +100,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             toolbarHeight: preferredSize.height,
             titleSpacing: 0.0,
             title: Padding(
-              padding: options.padding,
+              padding: options.appBarPadding,
               child: Row(
                 mainAxisAlignment: options.mainAxisAlignment,
                 crossAxisAlignment: options.crossAxisAlignment,
@@ -113,10 +113,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                       options: options,
                     ),
                   Expanded(
-                    child: CustomAppBar.buildContentWidget(
-                      content,
-                      context: context,
-                      options: options,
+                    child: Padding(
+                      padding: options.contentPadding,
+                      child: CustomAppBar.buildContentWidget(
+                        content,
+                        context: context,
+                        options: options,
+                      ),
                     ),
                   ),
                   if (actions != null) actions!,
@@ -254,10 +257,10 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> with WidgetsBin
         title: Container(
           height: widget.preferredSize.height,
           padding: EdgeInsets.fromLTRB(
-            widget.options.padding.left + ResponsiveWrapper.responsivePadding(context),
-            widget.options.padding.top,
-            widget.options.padding.right + ResponsiveWrapper.responsivePadding(context),
-            widget.options.padding.bottom,
+            widget.options.appBarPadding.left + ResponsiveWrapper.responsivePadding(context),
+            widget.options.appBarPadding.top,
+            widget.options.appBarPadding.right + ResponsiveWrapper.responsivePadding(context),
+            widget.options.appBarPadding.bottom,
           ),
           decoration: BoxDecoration(
             borderRadius: widget.options.borderRadius,
@@ -275,10 +278,13 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> with WidgetsBin
                   options: widget.options,
                 ),
               Expanded(
-                child: CustomAppBar.buildContentWidget(
-                  widget.content,
-                  context: context,
-                  options: widget.options,
+                child: Padding(
+                  padding: widget.options.contentPadding,
+                  child: CustomAppBar.buildContentWidget(
+                    widget.content,
+                    context: context,
+                    options: widget.options,
+                  ),
                 ),
               ),
               if (widget.actions != null) widget.actions!,
@@ -328,7 +334,8 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> with WidgetsBin
 class CustomAppBarOptions {
   /// Reserved for future MorphingAppBar use; not passed to [AppBar] / [SliverAppBar] yet.
   final String heroTag;
-  final EdgeInsets padding;
+  final EdgeInsets appBarPadding;
+  final EdgeInsets contentPadding;
   final BorderRadius? borderRadius;
   final MainAxisAlignment mainAxisAlignment;
   final CrossAxisAlignment crossAxisAlignment;
@@ -345,7 +352,8 @@ class CustomAppBarOptions {
 
   const CustomAppBarOptions({
     this.heroTag = 'MorphingAppBar',
-    this.padding = const EdgeInsets.fromLTRB(24.0, 0.0, 24.0, 0.0),
+    this.appBarPadding = const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+    this.contentPadding = const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 0.0),
     this.borderRadius,
     this.mainAxisAlignment = MainAxisAlignment.center,
     this.crossAxisAlignment = CrossAxisAlignment.center,

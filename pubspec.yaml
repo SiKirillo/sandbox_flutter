@@ -2,89 +2,106 @@ name: sandbox_flutter
 description: "Flutter widgets & practices sandbox"
 publish_to: 'none'
 
-# Flutter version: 3.38.8
-# Build version name format: BB.MM.PP
-# Build version code format: BBMMPPVV
-# Where: B - breaking, M - minor, P - patch, V - version
-version: 0.0.1+00000101
+# Flutter version: 3.47.9
+# Build version name format: AA.BB.CC (major - A, minor - B, patch - C)
+# Build version code format: +AABBCCVV (version name, version code - V)
+version: 1.0.0+1000001
 
 environment:
-  sdk: '>=3.6.0 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
 
   # Style
-  # swipeable_page_route: ^0.4.7 you can use it after plugin fix compilation with flutter 3.35+
-  smooth_page_indicator: ^2.0.1
-  dropdown_button2: ^2.3.9
-  custom_refresh_indicator: ^4.0.1
-  skeletonizer: ^2.1.2
-  expandable_page_view: ^1.0.17 # for in_app_slider
+  material_ui: ^1.11.1
+  cupertino_ui: ^1.1.7
+  # swipeable_page_route: ^0.4.8
+  smooth_page_indicator: ^3.0.0
+  dropdown_button2: ^4.0.0
+  custom_refresh_indicator: ^4.1.0
+  skeletonizer: ^3.0.0
+  expandable_page_view: ^1.3.1 # for in_app_slider
 
   # Navigation
-  go_router: ^17.0.1
+  go_router: ^18.1.4
+  app_links: ^7.2.2
 
   # State & Storage
-  flutter_bloc: ^9.1.1
-  provider: ^6.1.5+1
-  flutter_secure_storage: ^10.0.0
-  shared_preferences: ^2.5.4
-  flutter_cache_manager: ^3.4.1
+  flutter_bloc: ^9.1.2
   bloc: any
+  provider: ^6.1.5+1
+  flutter_secure_storage: ^11.2.0
+  shared_preferences: ^2.5.6
+  flutter_cache_manager: ^3.5.0
+  hive_ce: ^2.24.0
+  hive_ce_flutter: any
 
   # HTTP & Web view & Network connection
   http: any
   web: any
-  dio: ^5.9.1
-  connectivity_plus: ^7.0.0
-  url_launcher: ^6.3.2
+  dio: ^5.11.1
+  connectivity_plus: ^7.3.2
+  url_launcher: ^6.3.3
+  # webview_flutter: ^4.14.1
+  share_plus: ^13.3.1
+  cached_network_image: ^4.0.7
+  flutter_cached_pdfview: ^0.4.4
 
   # Firebase
-  firebase_core: ^4.4.0
-  firebase_messaging: ^16.1.1
-  firebase_crashlytics: ^5.0.7
-  firebase_analytics: ^12.1.1
-  firebase_remote_config: ^6.1.4
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
+  firebase_crashlytics: ^6.1.0
+  firebase_analytics: ^13.1.0
+  firebase_remote_config: ^7.1.0
+
+  # Health & Activities
+  health: ^14.0.0 # todo: implement
 
   # Notifications
-  # flutter_local_notifications: ^20.0.0
+  flutter_local_notifications: ^23.0.4
 
   # Camera & Scanner & Barcode
-  camera: ^0.11.3
-  flutter_zxing: ^2.2.1 # NDK-sensitive
+  camera: ^0.12.2
+  mobile_scanner: ^7.5.0
   barcode_widget: ^2.0.4
-  flutter_image_compress: ^2.4.0
+  flutter_image_compress: ^2.5.1
+  image: any
+  image_picker: ^1.2.4 # todo: implement
+
+  # App security
+  app_integrity_checker: ^1.0.5
+  crypto: ^3.0.8
 
   # Map & Location
-  # google_maps_flutter: ^2.14.0
-  location: ^8.0.1
-  # latlong2: ^0.9.1
+  # google_maps_flutter: ^2.19.0
+  # location: ^10.2.0
+  # latlong2: ^0.10.1
 
   # Settings & Permissions & Device metadata
-  app_settings: ^7.0.0
-  package_info_plus: ^9.0.0
-  device_info_plus: ^12.2.0
-  permission_handler: ^12.0.1
-  path_provider: ^2.1.5
+  app_settings: ^9.1.0
+  package_info_plus: ^10.2.2
+  device_info_plus: ^13.3.0
+  permission_handler: ^13.0.2
+  path_provider: ^2.1.6
 
   # Global services
-  get_it: ^9.2.0
+  get_it: ^9.3.0
   easy_localization: ^3.0.8
-  local_auth: ^3.0.0
+  local_auth: ^3.0.2
 
   # Other
   dartz: ^0.10.1
-  reactive_forms: ^18.1.1
-  flutter_svg: ^2.2.3
-  sms_autofill: ^2.4.1
-  uuid: ^4.5.2
+  reactive_forms: ^18.2.2 # todo: implement
+  flutter_svg: ^2.5.1
+  sms_autofill: ^2.6.1
+  uuid: ^4.6.0
   collection: any
-  native_device_orientation: ^2.1.0
+  native_device_orientation: ^2.1.3
 
   # Logs
-  talker: ^5.1.13
+  talker: ^5.3.0
   talker_flutter: any
   talker_dio_logger: any
   talker_bloc_logger: any
@@ -92,6 +109,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
   flutter_lints: any
 
 flutter:
