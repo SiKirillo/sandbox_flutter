@@ -54,7 +54,7 @@ class FirebaseMessagingService {
     LoggerService.logTrace('FirebaseMessagingService -> init()');
     _onMessageClicked = onMessageClicked;
     if (_isInitialized) {
-      await _requestFcmToken(onTokenUpdated);
+      await FirebaseMessaging.instance.register();
       return;
     }
 
@@ -62,7 +62,7 @@ class FirebaseMessagingService {
     if (initializing != null) {
       await initializing;
       if (_isInitialized) {
-        await _requestFcmToken(onTokenUpdated);
+        await FirebaseMessaging.instance.register();
       }
       return;
     }
@@ -113,11 +113,12 @@ class FirebaseMessagingService {
     }
 
     await FirebaseMessaging.instance.getAPNSToken();
-    await _requestFcmToken(onTokenUpdated);
+
+    FirebaseMessaging.instance.onRegistered.listen(onTokenUpdated);
+    await FirebaseMessaging.instance.register();
 
     final openedFromLocalNotification = await _initNotifications(onMessageClicked);
 
-    FirebaseMessaging.instance.onTokenRefresh.listen(onTokenUpdated);
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       _logIncomingMessage('foreground', message);
       _showNotification(message);
@@ -164,7 +165,7 @@ class FirebaseMessagingService {
       );
 
       await _localNotificationsPlugin.initialize(
-        initSettings,
+        settings: initSettings,
         onDidReceiveNotificationResponse: _onLocalNotificationResponse,
       );
 
@@ -266,10 +267,10 @@ class FirebaseMessagingService {
     );
 
     await _localNotificationsPlugin.show(
-      _notificationId(message.data, message.messageId),
-      title,
-      body,
-      NotificationDetails(
+      id: _notificationId(message.data, message.messageId),
+      title: title,
+      body: body,
+      notificationDetails: NotificationDetails(
         android: androidDetails,
         iOS: iosDetails,
       ),
@@ -277,15 +278,10 @@ class FirebaseMessagingService {
     );
   }
 
-  static Future<void> _requestFcmToken(Function(String) onTokenUpdated) async {
-    final token = await FirebaseMessaging.instance.getToken() ?? '';
-    onTokenUpdated(token);
-  }
-
   static Future<void> revokeFcmToken() async {
     if (Firebase.apps.isNotEmpty) {
       LoggerService.logTrace('FirebaseMessagingService -> revokeFcmToken()');
-      await FirebaseMessaging.instance.deleteToken();
+      await FirebaseMessaging.instance.unregister();
     }
   }
 }
@@ -316,10 +312,10 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   );
 
   await plugin.show(
-    FirebaseMessagingService._notificationId(message.data, message.messageId),
-    title,
-    body,
-    NotificationDetails(
+    id: FirebaseMessagingService._notificationId(message.data, message.messageId),
+    title: title,
+    body: body,
+    notificationDetails: NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     ),

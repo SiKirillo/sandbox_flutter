@@ -29,8 +29,30 @@ class CustomDropdownMenu<T> extends StatefulWidget {
 
 class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
   bool _isExpanded = false;
+  late final ValueNotifier<T?> _selectedValue;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedValue = ValueNotifier<T?>(widget.value);
+  }
+
+  @override
+  void didUpdateWidget(covariant CustomDropdownMenu<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.value != _selectedValue.value) {
+      _selectedValue.value = widget.value;
+    }
+  }
+
+  @override
+  void dispose() {
+    _selectedValue.dispose();
+    super.dispose();
+  }
 
   void _onChangedHandler(T? value) {
+    _selectedValue.value = value;
     if (widget.onChanged == null) return;
     widget.onChanged!(value);
   }
@@ -173,10 +195,11 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
         children: [
           DropdownButtonHideUnderline(
             child: DropdownButton2<T>(
-              value: widget.value,
+              valueListenable: _selectedValue,
               items: widget.items.map((item) {
-                return DropdownMenuItem<T>(
+                return DropdownItem<T>(
                   value: item,
+                  height: widget.options.itemHeight,
                   alignment: Alignment.centerLeft,
                   child: CustomText(
                     text: _itemToDisplayString(item),
@@ -224,7 +247,6 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
                 elevation: 0,
               ),
               menuItemStyleData: MenuItemStyleData(
-                height: widget.options.itemHeight,
                 padding: widget.options.itemPadding,
                 overlayColor: WidgetStateProperty.all(widget.options.splashColor),
               ),

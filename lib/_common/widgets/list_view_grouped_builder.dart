@@ -72,26 +72,26 @@ class CustomGroupedListViewBuilder<T, E> extends StatelessWidget {
         shrinkWrap: shrinkWrap,
         reverse: isReversed,
         padding: padding,
-        itemBuilder: (_, index) {
+        itemBuilder: (context, index) {
           final grouped = entries[index];
           if (groupCustomBuilder != null) {
-            return groupCustomBuilder!(_, grouped.key, grouped.value, index);
+            return groupCustomBuilder!(context, grouped.key, grouped.value, index);
           }
 
           return Column(
             children: [
               if (groupBuilder != null)
-                groupBuilder!(_, grouped.key),
+                groupBuilder!(context, grouped.key),
               for (int i = 0; i < grouped.value.length; i++) ...[
                 if (itemBuilder != null)
-                  itemBuilder!(_, grouped.value[i]),
+                  itemBuilder!(context, grouped.value[i]),
                 if (i + 1 < grouped.value.length && itemSeparatorBuilder != null)
-                  itemSeparatorBuilder!(_, i),
+                  itemSeparatorBuilder!(context, i),
               ],
             ],
           );
         },
-        separatorBuilder: groupSeparatorBuilder ?? (_, index) => const SizedBox.shrink(),
+        separatorBuilder: groupSeparatorBuilder ?? (context, index) => const SizedBox.shrink(),
       ),
     );
   }
