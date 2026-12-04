@@ -33,7 +33,7 @@ extension IterableExtension<T> on Iterable<T> {
   }
 
   /// True if all elements are widgets of the same type (for homogeneous lists).
-  bool isContainsOnlyOneType(Type type) {
+  bool isContainsOnlyOne(Type type) {
     final types = map((e) => e is Widget ? Widget : e.runtimeType).toSet();
     return types.isEmpty || (types.contains(type) && types.length == 1);
   }

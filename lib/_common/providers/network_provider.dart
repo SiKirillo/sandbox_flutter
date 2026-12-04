@@ -1,34 +1,55 @@
 part of '../common.dart';
 
-/// Call [dispose] when the provider is no longer used to cancel the
-/// connectivity stream subscription.
+/// Tracks online/offline via [connectivity_plus].
+///
+/// [init] is idempotent: a previous subscription is cancelled before a new
+/// listen. Call [dispose] on teardown (tests / locator reset); note that
+/// [ChangeNotifierProvider.value] does not dispose this GetIt singleton.
 class NetworkProvider with ChangeNotifier {
   final _connectivity = Connectivity();
   bool _isConnected = false;
   StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
 
   bool get isConnected => _isConnected;
+  bool _isHaveConnection(List<ConnectivityResult> connections) {
+    return connections.isContainsAtLeastOne([
+      ConnectivityResult.wifi,
+      ConnectivityResult.ethernet,
+      ConnectivityResult.mobile,
+      ConnectivityResult.satellite,
+      ConnectivityResult.vpn,
+      ConnectivityResult.other,
+    ]);
+  }
 
   Future<void> init() async {
     LoggerService.logTrace('NetworkProvider -> init()');
+
+    await _connectivitySubscription?.cancel();
+    _connectivitySubscription = null;
+
     final initialConnections = await _connectivity.checkConnectivity();
-    if (initialConnections.isContainsAtLeastOne([ConnectivityResult.wifi, ConnectivityResult.ethernet, ConnectivityResult.mobile])) {
-      _isConnected = true;
+    final isConnected = _isHaveConnection(initialConnections);
+
+    if (_isConnected != isConnected) {
+      _isConnected = isConnected;
       notifyListeners();
     }
 
     _connectivitySubscription = _connectivity.onConnectivityChanged.listen((events) {
-      final isConnected = events.isContainsAtLeastOne([ConnectivityResult.wifi, ConnectivityResult.ethernet, ConnectivityResult.mobile]);
-      if (_isConnected != isConnected) {
-        LoggerService.logTrace('NetworkProvider -> onConnectivityChanged(isConnected: $isConnected)');
-        _isConnected = isConnected;
+      final next = _isHaveConnection(events);
+      if (_isConnected != next) {
+        LoggerService.logTrace('NetworkProvider -> onConnectivityChanged(isConnected: $next)');
+        _isConnected = next;
         notifyListeners();
       }
     });
   }
 
+  @override
   void dispose() {
     _connectivitySubscription?.cancel();
     _connectivitySubscription = null;
+    super.dispose();
   }
 }

@@ -19,7 +19,7 @@ class AppRouter {
           SplashScreen(),
         ),
       ),
-      /// Camera
+      /// Camera & Scanner
       GoRoute(
         path: CameraScreen.routePath,
         name: CameraScreen.routePath,
@@ -27,6 +27,15 @@ class AppRouter {
           state.pageKey,
           CameraScreen.routePath,
           CameraScreen(settings: (state.extra as CameraSettingsOptions?) ?? CameraSettingsOptions()),
+        ),
+      ),
+      GoRoute(
+        path: ScannerScreen.routePath,
+        name: ScannerScreen.routePath,
+        pageBuilder: (_, state) => defaultSwipeablePageBuilder(
+          state.pageKey,
+          ScannerScreen.routePath,
+          ScannerScreen(settings: (state.extra as ScannerSettingsOptions?) ?? ScannerSettingsOptions()),
         ),
       ),
       GoRoute(

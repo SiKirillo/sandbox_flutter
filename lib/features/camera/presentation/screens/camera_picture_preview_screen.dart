@@ -1,5 +1,7 @@
 part of '../../camera.dart';
 
+typedef CameraPreviewEntity = ({String? title, Widget image});
+
 class CameraPicturePreviewScreen extends StatefulWidget {
   static const routePath = '/camera/preview';
 
@@ -21,7 +23,7 @@ class _CameraPicturePreviewScreenState extends State<CameraPicturePreviewScreen>
       appBar: CustomAppBar(
         content: widget.data.title,
         options: CustomAppBarOptions(
-          appBarPadding: EdgeInsets.fromLTRB(12.0, 0.0, 36.0, 0.0),
+          contentPadding: EdgeInsets.fromLTRB(12.0, 0.0, 36.0, 0.0),
           contentStyle: Theme.of(context).appBarTheme.titleTextStyle?.copyWith(
             color: ColorConstants.textWhite(),
           ),

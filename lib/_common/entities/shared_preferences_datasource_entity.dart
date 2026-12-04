@@ -26,14 +26,10 @@ class CustomPreferencesDatasource {
   static Future<void> deletePreferencesSafely() async {
     final keys = _preferences.getKeys();
     for (final key in keys) {
-      if (!_isSafeStorageKey(key)) {
+      if (!key.contains(safeKey)) {
         await _preferences.remove(key);
       }
     }
-  }
-
-  static bool _isSafeStorageKey(String key) {
-    return key.contains(safeKey) || key.contains('safe_');
   }
 
   dynamic read(String key) {

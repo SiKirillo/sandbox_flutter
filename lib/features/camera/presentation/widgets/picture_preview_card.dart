@@ -7,6 +7,9 @@ class PicturePreviewCard extends StatefulWidget {
   final VoidCallback? onClear;
   final double height, width;
   final bool isPreviewOnly;
+  final bool isWhiteTheme;
+  final bool isError;
+  final bool isSuccess;
 
   const PicturePreviewCard({
     super.key,
@@ -17,6 +20,9 @@ class PicturePreviewCard extends StatefulWidget {
     this.height = 54.0,
     this.width = 54.0,
     this.isPreviewOnly = false,
+    this.isWhiteTheme = false,
+    this.isError = false,
+    this.isSuccess = false,
   });
 
   const PicturePreviewCard.file({
@@ -28,6 +34,9 @@ class PicturePreviewCard extends StatefulWidget {
     this.height = 54.0,
     this.width = 54.0,
     this.isPreviewOnly = false,
+    this.isWhiteTheme = false,
+    this.isError = false,
+    this.isSuccess = false,
   });
 
   const PicturePreviewCard.bytes({
@@ -39,6 +48,9 @@ class PicturePreviewCard extends StatefulWidget {
     this.height = 54.0,
     this.width = 54.0,
     this.isPreviewOnly = false,
+    this.isWhiteTheme = false,
+    this.isError = false,
+    this.isSuccess = false,
   });
 
   @override
@@ -61,6 +73,26 @@ class _PicturePreviewCardState extends State<PicturePreviewCard> {
     }
   }
 
+  Color _getBorderColor() {
+    if (widget.file != null || widget.bytes != null) {
+      if (widget.isError) {
+        return ColorConstants.auditPhotoStatusError();
+      }
+
+      if (widget.isSuccess) {
+        return ColorConstants.auditPhotoStatusSuccess();
+      }
+
+      return widget.isWhiteTheme
+          ? Color(0xFF0A46B9).withValues(alpha: 0.5)
+          : Color(0xFFFFFFFF).withValues(alpha: 0.5);
+    }
+
+    return widget.isWhiteTheme
+        ? ColorConstants.cameraPictureCardBorderWhite()
+        : ColorConstants.cameraPictureCardBorder();
+  }
+
   Widget _buildImagePlaceholder() {
     if (image != null) {
       return ClipRRect(
@@ -68,6 +100,8 @@ class _PicturePreviewCardState extends State<PicturePreviewCard> {
         child: Image.file(
           image!,
           fit: BoxFit.fill,
+          gaplessPlayback: true,
+          filterQuality: FilterQuality.low,
         ),
       );
     }
@@ -79,7 +113,7 @@ class _PicturePreviewCardState extends State<PicturePreviewCard> {
     return Padding(
       padding: EdgeInsets.all(11.0),
       child: SvgPicture.asset(
-        ImageConstants.plus,
+        widget.isWhiteTheme ? ImageConstants.plus : ImageConstants.plus,
       ),
     );
   }
@@ -95,10 +129,10 @@ class _PicturePreviewCardState extends State<PicturePreviewCard> {
             height: widget.height,
             width: widget.width,
             decoration: BoxDecoration(
-              color: ColorConstants.cameraPictureCardBG(),
+              color: widget.isWhiteTheme ? ColorConstants.cameraPictureCardBGWhite() : ColorConstants.cameraPictureCardBG(),
               borderRadius: BorderRadius.circular(12.0),
               border: !widget.isPreviewOnly ? Border.all(
-                color: ColorConstants.cameraPictureCardBorder(),
+                color: _getBorderColor(),
               ) : null,
             ),
             child: _buildImagePlaceholder(),

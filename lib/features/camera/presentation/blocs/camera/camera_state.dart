@@ -1,13 +1,9 @@
-part of '../../camera.dart';
+part of '../../../camera.dart';
 
 class CameraState extends CustomBlocState {
   final List<CameraDescription> cameras;
   final CameraController? controller;
   final List<DeviceOrientation> orientations;
-  final int scannerInitAttempt;
-
-  final XFile? imageFile;
-  final Set<Code> scannedCodes;
 
   final int selectedCameraIndex;
   final FlashMode selectedFlashMode;
@@ -22,13 +18,12 @@ class CameraState extends CustomBlocState {
   final bool isPermissionGranted;
   final bool isCameraSwitching;
 
+  final XFile? imageFile;
+
   const CameraState({
     required this.cameras,
     required this.controller,
     required this.orientations,
-    required this.scannerInitAttempt,
-    required this.imageFile,
-    required this.scannedCodes,
     required this.selectedCameraIndex,
     required this.selectedFlashMode,
     required this.isGridShowed,
@@ -39,6 +34,7 @@ class CameraState extends CustomBlocState {
     required this.minZoomLevel,
     required this.isPermissionGranted,
     required this.isCameraSwitching,
+    required this.imageFile,
     super.isProcessing = false,
     super.isReady = false,
   });
@@ -50,9 +46,6 @@ class CameraState extends CustomBlocState {
       cameras: [],
       controller: null,
       orientations: [],
-      scannerInitAttempt: 0,
-      imageFile: null,
-      scannedCodes: {},
       selectedCameraIndex: 0,
       selectedFlashMode: FlashMode.off,
       isGridShowed: false,
@@ -63,6 +56,7 @@ class CameraState extends CustomBlocState {
       minZoomLevel: 1.0,
       isPermissionGranted: false,
       isCameraSwitching: false,
+      imageFile: null,
     );
   }
 
@@ -70,7 +64,6 @@ class CameraState extends CustomBlocState {
   CameraState copyWith({
     List<CameraDescription>? cameras,
     List<DeviceOrientation>? orientations,
-    int? scannerInitAttempt,
     int? selectedCameraIndex,
     FlashMode? selectedFlashMode,
     bool? isGridShowed,
@@ -81,7 +74,6 @@ class CameraState extends CustomBlocState {
     double? minZoomLevel,
     bool? isPermissionGranted,
     bool? isCameraSwitching,
-    bool? isCameraRotating,
     bool? isProcessing,
     bool? isReady,
   }) {
@@ -89,9 +81,6 @@ class CameraState extends CustomBlocState {
       cameras: cameras ?? this.cameras,
       controller: controller,
       orientations: orientations ?? this.orientations,
-      scannerInitAttempt: scannerInitAttempt ?? this.scannerInitAttempt,
-      imageFile: imageFile,
-      scannedCodes: scannedCodes,
       selectedCameraIndex: selectedCameraIndex ?? this.selectedCameraIndex,
       selectedFlashMode: selectedFlashMode ?? this.selectedFlashMode,
       isGridShowed: isGridShowed ?? this.isGridShowed,
@@ -102,6 +91,7 @@ class CameraState extends CustomBlocState {
       minZoomLevel: minZoomLevel ?? this.minZoomLevel,
       isPermissionGranted: isPermissionGranted ?? this.isPermissionGranted,
       isCameraSwitching: isCameraSwitching ?? this.isCameraSwitching,
+      imageFile: imageFile,
       isProcessing: isProcessing ?? this.isProcessing,
       isReady: isReady ?? this.isReady,
     );
@@ -113,9 +103,6 @@ class CameraState extends CustomBlocState {
       cameras: cameras,
       controller: controller,
       orientations: orientations,
-      scannerInitAttempt: scannerInitAttempt,
-      imageFile: imageFile,
-      scannedCodes: scannedCodes,
       selectedCameraIndex: selectedCameraIndex,
       selectedFlashMode: selectedFlashMode,
       isGridShowed: isGridShowed,
@@ -126,6 +113,7 @@ class CameraState extends CustomBlocState {
       minZoomLevel: minZoomLevel,
       isPermissionGranted: isPermissionGranted,
       isCameraSwitching: isCameraSwitching,
+      imageFile: imageFile,
       isProcessing: isProcessing,
       isReady: isReady,
     );
@@ -136,9 +124,6 @@ class CameraState extends CustomBlocState {
       cameras: cameras,
       controller: controller,
       orientations: orientations,
-      scannerInitAttempt: scannerInitAttempt,
-      imageFile: imageFile,
-      scannedCodes: scannedCodes,
       selectedCameraIndex: selectedCameraIndex,
       selectedFlashMode: selectedFlashMode,
       isGridShowed: isGridShowed,
@@ -149,32 +134,9 @@ class CameraState extends CustomBlocState {
       minZoomLevel: minZoomLevel,
       isPermissionGranted: isPermissionGranted,
       isCameraSwitching: isCameraSwitching,
-      isProcessing: isProcessing,
-      isReady: isReady,
-    );
-  }
-
-  CameraState updateScans({Set<Code>? scannedCodes}) {
-    return CameraState(
-      cameras: cameras,
-      controller: controller,
-      orientations: orientations,
-      scannerInitAttempt: scannerInitAttempt,
       imageFile: imageFile,
-      scannedCodes: scannedCodes ?? {},
-      selectedCameraIndex: selectedCameraIndex,
-      selectedFlashMode: selectedFlashMode,
-      isGridShowed: isGridShowed,
-      isOrientationLocked: isOrientationLocked,
-      currentFocusPositionX: currentFocusPositionX,
-      currentFocusPositionY: currentFocusPositionY,
-      maxZoomLevel: maxZoomLevel,
-      minZoomLevel: minZoomLevel,
-      isPermissionGranted: isPermissionGranted,
-      isCameraSwitching: isCameraSwitching,
       isProcessing: isProcessing,
       isReady: isReady,
     );
   }
 }
-

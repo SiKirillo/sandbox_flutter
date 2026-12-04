@@ -40,6 +40,7 @@ class AppRepository {
       locator<AppBloc>().add(Reset_AppEvent(isSessionExpired: isExpired));
 
       locator<CameraBloc>().add(Reset_CameraEvent());
+      locator<ScannerBloc>().add(Reset_ScannerEvent());
 
       await Future.delayed(Duration(milliseconds: 1000));
       locator<InAppOverlayProvider>().hide();

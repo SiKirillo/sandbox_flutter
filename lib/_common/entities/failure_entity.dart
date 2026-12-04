@@ -5,12 +5,14 @@ part of '../common.dart';
 /// Use [log] to send the failure to [LoggerService] when needed.
 abstract class Failure {
   final String message;
-  final String? comment;
+  final String? description;
+  final dynamic extra;
   final bool isIgnored;
 
   const Failure({
     required this.message,
-    this.comment,
+    this.description,
+    this.extra,
     this.isIgnored = false,
   });
 
@@ -19,13 +21,15 @@ abstract class Failure {
       LoggerService.logError(
         '$runtimeType'
         '\nMessage: $message'
-        '${comment != null ? '\nComment: $comment' : ''}',
+        '${description != null ? '\nDescription: $description' : ''}'
+        '${extra != null ? '\nExtra: $extra' : ''}',
       );
     } else {
       LoggerService.logWarning(
         '$runtimeType'
         '\nMessage: $message'
-        '${comment != null ? '\nComment: $comment' : ''}',
+        '${description != null ? '\nDescription: $description' : ''}'
+        '${extra != null ? '\nExtra: $extra' : ''}',
       );
     }
   }

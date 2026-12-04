@@ -1,5 +1,5 @@
 /// Central library that aggregates common utilities, entities, extensions,
-/// app feature (bloc, repository, storage), providers, services, and widgets
+/// app feature (blocs, repositories, storage), providers, services, and widgets
 /// for the application. Import this single file to access shared functionality.
 library;
 
@@ -44,11 +44,11 @@ import 'package:uuid/uuid.dart';
 
 import '../features/camera/camera.dart';
 import 'services/logger/logger_service.dart';
-import 'widgets/in_app/dialogs/in_app_dialogs_provider.dart';
-import 'widgets/in_app/notifications/in_app_notification_provider.dart';
-import 'widgets/in_app/overlay/in_app_overlay_provider.dart';
-import 'widgets/in_app/slider/in_app_slider_provider.dart';
-import 'widgets/in_app/toast/in_app_toast_provider.dart';
+import 'services/in_app/dialogs/in_app_dialogs_provider.dart';
+import 'services/in_app/notifications/in_app_notification_provider.dart';
+import 'services/in_app/overlay/in_app_overlay_provider.dart';
+import 'services/in_app/slider/in_app_slider_provider.dart';
+import 'services/in_app/toast/in_app_toast_provider.dart';
 
 part '../features/screen_builder.dart';
 part 'injection_container.dart';
@@ -66,10 +66,10 @@ part '../constants/themes.dart';
 
 /// _Features
 part '_features/data/datasources/app_preferences_storage.dart';
-part '_features/domain/bloc/app_bloc.dart';
-part '_features/domain/bloc/app_events.dart';
-part '_features/domain/bloc/app_state.dart';
-part '_features/domain/repository/app_repository.dart';
+part '_features/domain/blocs/app_bloc.dart';
+part '_features/domain/blocs/app_events.dart';
+part '_features/domain/blocs/app_state.dart';
+part '_features/domain/repositories/app_repository.dart';
 part '_features/presentation/screens/splash_screen.dart';
 
 /// Entities
@@ -121,8 +121,6 @@ part 'widgets/buttons/tab_button.dart';
 
 part 'widgets/dialogs/action_dialog.dart';
 
-part 'widgets/in_app/dev_build_version.dart';
-
 part 'widgets/indicators/progress_indicator.dart';
 part 'widgets/indicators/pull_to_refresh_indicator.dart';
 part 'widgets/indicators/sliver_refresh_indicator.dart';
@@ -142,6 +140,7 @@ part 'widgets/wrappers/scrollable_wrapper.dart';
 
 part 'widgets/app_bar.dart';
 part 'widgets/check_box.dart';
+part 'widgets/dev_build_version.dart';
 part 'widgets/divider.dart';
 part 'widgets/dropdown_menu.dart';
 part 'widgets/expansion_tile.dart';

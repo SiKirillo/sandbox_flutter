@@ -1,25 +1,19 @@
-part of '../../camera.dart';
+part of '../../../camera.dart';
 
 class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
-  Timer? _delayTimer;
+  int _cameraSession = 0;
 
   CameraBloc() : super(CameraState.initial()) {
-    /// Common
     on<Init_CameraEvent>(_onInit);
     on<InitCamera_CameraEvent>(_onInitCamera);
-    on<InitScanner_CameraEvent>(_onInitScanner);
     on<SwitchCamera_CameraEvent>(_onSwitchCamera);
     on<ToggleFlashMode_CameraEvent>(_onToggleFlashMode);
     on<ToggleGridMode_CameraEvent>(_onToggleGridMode);
     on<ToggleOrientationMode_CameraEvent>(_onToggleOrientationMode);
     on<UpdateFocusPosition_CameraEvent>(_onUpdateFocusPosition);
-    on<UpdateMinAndMaxZoomLevel_CameraEvent>(_onUpdateMinAndMaxZoomLevel);
     on<UpdatePermissionStatus_CameraEvent>(_onUpdatePermissionStatus);
     on<TakePhoto_CameraEvent>(_onTakePhoto);
-    on<TakeScan_CameraEvent>(_onTakeScan);
-    on<ClearPhotoAndScans_CameraEvent>(_onClearPhotoAndScans);
-    /// Service
-    on<StartTimerValidation_CameraEvent>(_onStartTimer);
+    on<ClearPhoto_CameraEvent>(_onClearPhoto);
     on<Reset_CameraEvent>(_onReset);
     on<HandleFailure_CameraEvent>(_onHandleFailure);
   }
@@ -31,10 +25,8 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     add(HandleFailure_CameraEvent());
   }
 
-  /// Common
   Future<void> _onInit(Init_CameraEvent event, Emitter<CameraState> emit) async {
     final cameras = await availableCameras();
-    zx.setLogEnabled(true);
     await Future.delayed(OtherConstants.defaultAnimationDuration);
     final isPermissionGranted = await locator<PermissionService>().isCameraGranted();
     final supportedOrientations = locator<DeviceService>().orientations(event.context);
@@ -46,11 +38,7 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
       isReady: true,
     ));
 
-    if (event.type == CameraType.camera) {
-      locator<CameraBloc>().add(InitCamera_CameraEvent());
-    } else {
-      add(StartTimerValidation_CameraEvent());
-    }
+    add(InitCamera_CameraEvent());
   }
 
   Future<void> _onInitCamera(InitCamera_CameraEvent event, Emitter<CameraState> emit) async {
@@ -62,17 +50,17 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     }
 
     /// Temporal solution (camera plugin doesn't handle new iPhone 17+)
-    ResolutionPreset resolutionPreset = ResolutionPreset.max;
-    if (Platform.isIOS) {
-      final iosData = await locator<DeviceService>().deviceData.iosInfo;
-      if (iosData.modelName.contains('iPhone 17')) {
-        resolutionPreset = ResolutionPreset.ultraHigh;
-      }
-    }
+    // ResolutionPreset resolutionPreset = ResolutionPreset.max;
+    // if (Platform.isIOS) {
+    //   final iosData = await locator<DeviceService>().deviceData.iosInfo;
+    //   if (iosData.modelName.contains('iPhone 17')) {
+    //     resolutionPreset = ResolutionPreset.ultraHigh;
+    //   }
+    // }
 
     final controller = CameraController(
       state.cameras[state.selectedCameraIndex],
-      resolutionPreset,
+      ResolutionPreset.max,
       enableAudio: false,
       imageFormatGroup: ImageFormatGroup.jpeg,
     );
@@ -96,25 +84,6 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     ));
   }
 
-  Future<void> _onInitScanner(InitScanner_CameraEvent event, Emitter<CameraState> emit) async {
-    final maxZoomLevel = await event.controller.getMaxZoomLevel();
-    final minZoomLevel = await event.controller.getMinZoomLevel();
-
-    await Future.wait([
-      event.controller.setFocusMode(FocusMode.auto),
-      event.controller.setFlashMode(state.selectedFlashMode),
-      if (state.orientations.length < 2 || state.isOrientationLocked)
-        event.controller.lockCaptureOrientation(DeviceOrientation.portraitUp),
-    ]);
-
-    emit(state.copyWithForced(controller: event.controller));
-    emit(state.copyWith(
-      maxZoomLevel: maxZoomLevel,
-      minZoomLevel: minZoomLevel,
-      isCameraSwitching: false,
-    ));
-  }
-
   Future<void> _onSwitchCamera(SwitchCamera_CameraEvent event, Emitter<CameraState> emit) async {
     state.controller!.pausePreview();
     emit(state.copyWith(
@@ -128,25 +97,10 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
 
   void _onToggleFlashMode(ToggleFlashMode_CameraEvent event, Emitter<CameraState> emit) {
     if (!state.isCameraReady) return;
-    FlashMode nextMode;
-
-    switch (state.selectedFlashMode) {
-      case FlashMode.off:
-        nextMode = event.type == CameraType.camera ? FlashMode.always : FlashMode.torch;
-        break;
-
-      case FlashMode.auto:
-        nextMode = FlashMode.off;
-        break;
-
-      case FlashMode.always:
-        nextMode = FlashMode.off;
-        break;
-
-      case FlashMode.torch:
-        nextMode = FlashMode.off;
-        break;
-    }
+    final nextMode = switch (state.selectedFlashMode) {
+      FlashMode.off => FlashMode.always,
+      _ => FlashMode.off,
+    };
 
     state.controller?.setFlashMode(nextMode);
     emit(state.copyWith(selectedFlashMode: nextMode));
@@ -166,7 +120,7 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
       await state.controller?.unlockCaptureOrientation();
     }
 
-    emit(state.copyWith(isOrientationLocked: !state.isOrientationLocked));
+    emit(state.copyWith(isOrientationLocked: isOrientationLocked));
   }
 
   Future<void> _onUpdateFocusPosition(UpdateFocusPosition_CameraEvent event, Emitter<CameraState> emit) async {
@@ -183,13 +137,7 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
       currentFocusPositionY: event.details.localPosition.dy,
     ));
 
-    if (event.onResponse?.onResult != null) {
-      event.onResponse!.onResult!(null);
-    }
-  }
-
-  void _onUpdateMinAndMaxZoomLevel(UpdateMinAndMaxZoomLevel_CameraEvent event, Emitter<CameraState> emit) {
-    emit(CameraState.initial());
+    event.onResponse?.onResult?.call(null);
   }
 
   Future<void> _onUpdatePermissionStatus(UpdatePermissionStatus_CameraEvent event, Emitter<CameraState> emit) async {
@@ -197,58 +145,78 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     emit(state.copyWith(isPermissionGranted: isPermissionGranted));
   }
 
+  void _invalidateCameraSession() {
+    _cameraSession++;
+  }
+
+  Future<void> _safeResumePreview(CameraController? controller, int session) async {
+    if (controller == null || session != _cameraSession) return;
+    if (!controller.value.isInitialized) return;
+
+    try {
+      await controller.resumePreview();
+    } on Exception catch (e, stackTrace) {
+      LoggerService.logWarning(
+        'CameraBloc -> failed to resume preview',
+        exception: e,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
   Future<void> _onTakePhoto(TakePhoto_CameraEvent event, Emitter<CameraState> emit) async {
     if (!state.isCameraReady || state.isProcessing) return;
     emit(state.copyWith(isProcessing: true));
 
     try {
+      PhotoTraceLogger.log('capture.start');
+      final captureSw = Stopwatch()..start();
       final file = await state.controller!.takePicture();
+      captureSw.stop();
+      PhotoTraceLogger.log(
+        'capture.done',
+        bytes: await File(file.path).length(),
+        elapsedMs: captureSw.elapsedMilliseconds,
+      );
       state.controller?.pausePreview();
       emit(state.updatePhoto(imageFile: file));
     } on Exception catch (e) {
+      PhotoTraceLogger.log('capture.error', details: e.toString());
       LoggerService.logError('Error while taking photo: $e');
     } finally {
+      PhotoTraceLogger.log('capture.finalized');
       emit(state.copyWith(isProcessing: false));
-      Future.delayed(Duration(seconds: 1)).then((_) {
-        state.controller?.resumePreview();
-      });
     }
   }
 
-  void _onTakeScan(TakeScan_CameraEvent event, Emitter<CameraState> emit) {
-    if (event.type == CameraType.scannerOne && state.scannedCodes.isNotEmpty) return;
-    final allowedFormat = event.allowedFormats.firstWhereOrNull((t) => (t & (event.code.format ?? 0)) != 0);
-    if (event.code.isValid && allowedFormat != null) {
-      emit(state.updateScans(scannedCodes: {...state.scannedCodes, event.code}));
-      if (event.onResponse?.onResult != null) {
-        event.onResponse!.onResult!(null);
-      }
-    }
-  }
-
-  void _onClearPhotoAndScans(ClearPhotoAndScans_CameraEvent event, Emitter<CameraState> emit) {
+  void _onClearPhoto(ClearPhoto_CameraEvent event, Emitter<CameraState> emit) {
     emit(state.updatePhoto(imageFile: null));
-    emit(state.updateScans(scannedCodes: null));
+
+    final controller = state.controller;
+    final session = _cameraSession;
+    if (controller != null && controller.value.isInitialized) {
+      unawaited(_safeResumePreview(controller, session));
+    }
   }
 
-  /// Service
-  void _onStartTimer(StartTimerValidation_CameraEvent event, Emitter<CameraState> emit) {
-    if (event.scannerInitAttempt != null) {
-      emit(state.copyWith(
-        scannerInitAttempt: event.scannerInitAttempt,
-      ));
+  Future<void> _onReset(Reset_CameraEvent event, Emitter<CameraState> emit) async {
+    _invalidateCameraSession();
+    final controller = state.controller;
+    if (controller != null) {
+      try {
+        if (controller.value.isInitialized) {
+          await controller.pausePreview();
+        }
+        await controller.dispose();
+      } on Exception catch (e, stackTrace) {
+        LoggerService.logWarning(
+          'CameraBloc -> failed to dispose camera on reset',
+          exception: e,
+          stackTrace: stackTrace,
+        );
+      }
     }
 
-    final newScannerInitAttempt = state.scannerInitAttempt + 1;
-    _delayTimer = Timer(Duration(seconds: math.min(newScannerInitAttempt, 5)), () {
-      if (state.controller == null) {
-        add(StartTimerValidation_CameraEvent(newScannerInitAttempt));
-      }
-    });
-  }
-
-  void _onReset(Reset_CameraEvent event, Emitter<CameraState> emit) {
-    _delayTimer?.cancel();
     emit(CameraState.initial());
   }
 

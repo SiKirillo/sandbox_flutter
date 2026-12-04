@@ -9,11 +9,11 @@ import 'package:provider/provider.dart';
 
 import '_common/common.dart';
 import '_common/services/logger/logger_service.dart';
-import '_common/widgets/in_app/dialogs/in_app_dialogs_provider.dart';
-import '_common/widgets/in_app/notifications/in_app_notification_provider.dart';
-import '_common/widgets/in_app/overlay/in_app_overlay_provider.dart';
-import '_common/widgets/in_app/slider/in_app_slider_provider.dart';
-import '_common/widgets/in_app/toast/in_app_toast_provider.dart';
+import '_common/services/in_app/dialogs/in_app_dialogs_provider.dart';
+import '_common/services/in_app/notifications/in_app_notification_provider.dart';
+import '_common/services/in_app/overlay/in_app_overlay_provider.dart';
+import '_common/services/in_app/slider/in_app_slider_provider.dart';
+import '_common/services/in_app/toast/in_app_toast_provider.dart';
 import 'features/camera/camera.dart';
 
 Future<void> main() async {
@@ -126,6 +126,7 @@ class FlutterApp extends StatelessWidget {
         /// Common
         BlocProvider.value(value: locator<AppBloc>()),
         BlocProvider.value(value: locator<CameraBloc>()),
+        BlocProvider.value(value: locator<ScannerBloc>()),
       ],
       child: MultiProvider(
         providers: [

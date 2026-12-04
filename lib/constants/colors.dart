@@ -250,7 +250,14 @@ class ColorConstants {
   static Color cameraScannerSuccess() => _isLightTheme ? light.cameraScannerSuccess : light.cameraScannerSuccess;
 
   static Color cameraPictureCardBG() => _isLightTheme ? light.cameraPictureCardBG : light.cameraPictureCardBG;
+  static Color cameraPictureCardBGWhite() => _isLightTheme ? light.cameraPictureCardBGWhite : light.cameraPictureCardBGWhite;
   static Color cameraPictureCardBorder() => _isLightTheme ? light.cameraPictureCardBorder : light.cameraPictureCardBorder;
+  static Color cameraPictureCardBorderWhite() => _isLightTheme ? light.cameraPictureCardBorderWhite : light.cameraPictureCardBorderWhite;
+
+  static Color logoGreyLiteBG() => _isLightTheme ? light.logoGreyLiteBG : light.logoGreyLiteBG;
+
+  static Color auditPhotoStatusError() => _isLightTheme ? light.auditPhotoStatusError : light.auditPhotoStatusError;
+  static Color auditPhotoStatusSuccess() => _isLightTheme ? light.auditPhotoStatusSuccess : light.auditPhotoStatusSuccess;
 }
 
 class _LightColorTheme {
@@ -453,7 +460,14 @@ class _LightColorTheme {
   final cameraScannerSuccess = Color(0xFFAFCA0A);
 
   final cameraPictureCardBG = Color(0xFF0D3787);
+  final cameraPictureCardBGWhite = Color(0xFFF3F4F6);
   final cameraPictureCardBorder = Color(0xFFFFFFFF).withValues(alpha: 0.5);
+  final cameraPictureCardBorderWhite = Color(0xFF0A46B9).withValues(alpha: 0.1);
+
+  final logoGreyLiteBG = Color(0xFFF3F4F6);
+
+  final auditPhotoStatusError = Color(0xFFE53935);
+  final auditPhotoStatusSuccess = Color(0xFF2E7D32);
 }
 
 class _DarkColorTheme {

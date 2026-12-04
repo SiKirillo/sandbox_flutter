@@ -37,9 +37,11 @@ class CustomHiveStorage {
     if (casted is Map<String, dynamic>) {
       return casted;
     }
+
     if (casted is Map) {
       return Map<String, dynamic>.from(casted);
     }
+
     throw FormatException('Expected Map, got ${value.runtimeType}');
   }
 
@@ -51,9 +53,11 @@ class CustomHiveStorage {
         ),
       );
     }
+
     if (value is List) {
       return value.map(castStoredValue).toList();
     }
+
     return value;
   }
 }

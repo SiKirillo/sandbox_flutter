@@ -4,7 +4,7 @@ part of '../_common/common.dart';
 class CommonFailure extends Failure {
   const CommonFailure({
     required super.message,
-    super.comment,
+    super.description,
   });
 }
 
@@ -12,7 +12,7 @@ class CommonFailure extends Failure {
 class NetworkFailure extends Failure {
   NetworkFailure() : super(
     message: 'errors.other.no_internet'.tr(),
-    comment: null,
+    description: null,
   );
 }
 
@@ -22,7 +22,7 @@ class HttpFailure extends Failure {
 
   const HttpFailure({
     required super.message,
-    super.comment,
+    super.description,
     super.isIgnored,
     this.errorCode,
   });
@@ -49,7 +49,7 @@ class HttpFailure extends Failure {
       return HttpFailure(
         message: message ?? 'errors.http.server_errors.5xx'.tr(),
         errorCode: errorCode,
-        comment: comment,
+        description: comment,
       );
     }
 
@@ -57,14 +57,14 @@ class HttpFailure extends Failure {
     if (errorId == errorTranslation) {
       return HttpFailure(
         message: errorMessage ?? 'errors.other.none'.tr(),
-        comment: comment,
+        description: comment,
       );
     }
 
     return HttpFailure(
       message: errorTranslation,
       errorCode: errorCode,
-      comment: comment,
+      description: comment,
     );
   }
 }
@@ -84,7 +84,7 @@ enum BiometricFailureType {
 class BiometricFailure extends Failure {
   const BiometricFailure({
     required super.message,
-    super.comment,
+    super.description,
   });
 }
 

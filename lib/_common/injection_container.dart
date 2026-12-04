@@ -18,9 +18,12 @@ void _initCommon() {
     () => AppRepository(),
   );
 
-  /// Camera
+  /// Camera & Scanner
   locator.registerLazySingleton(
     () => CameraBloc(),
+  );
+  locator.registerLazySingleton(
+    () => ScannerBloc(),
   );
   locator.registerLazySingleton(
     () => CameraRepository(),

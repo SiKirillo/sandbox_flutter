@@ -21,6 +21,7 @@ abstract class CustomBloc<E, S> extends Bloc<E, S> {
       if (_processingEvents.any((e) => e.runtimeType == event.runtimeType)) {
         return Stream<T>.empty();
       }
+
       _processingEvents.add(event);
       return mapper(event).transform(
         StreamTransformer<T, T>.fromHandlers(

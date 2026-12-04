@@ -2,21 +2,13 @@ part of '../common.dart';
 
 /// Abstract model of http request model based on [Dio] client
 abstract class CustomRemoteDatasource {
-  static String _apiUrl = '';
-  static DioTokenEntity? _tokenData;
+  static String apiUrl = '';
+  static DioTokenEntity? tokenData;
   static final _requestsNeedRetry = <_CustomInterceptorEntity>[];
 
-  static set tokenData(DioTokenEntity? tokenData) {
-    _tokenData = tokenData;
-  }
-
-  static DioTokenEntity? get tokenData => _tokenData;
-
-  static String get apiUrl => _apiUrl;
-
   static String generateUrl(String requestURL) {
-    if (_apiUrl.isEmpty) return requestURL;
-    return '$_apiUrl$requestURL';
+    if (apiUrl.isEmpty) return requestURL;
+    return '$apiUrl$requestURL';
   }
 
   static final client = Dio(BaseOptions(
@@ -27,14 +19,14 @@ abstract class CustomRemoteDatasource {
   ));
 
   /// Configures Dio client with logging and custom interceptor (token refresh, 5xx handler).
-  /// Call at app start. When [apiUrl] is set, relative paths are prefixed via [generateUrl].
+  /// Call at app start. When [url] is set, relative paths are prefixed via [generateUrl].
   static Future<void> init({
-    String? apiUrl,
+    String? url,
     Future<void> Function()? onRefreshToken,
     Future<void> Function()? onExpiredToken,
     void Function(String message)? onServerError,
   }) async {
-    _apiUrl = apiUrl ?? '';
+    apiUrl = url ?? '';
     client.interceptors.clear();
     client.interceptors.addAll([
       LoggerService.talkerDio,
@@ -218,7 +210,7 @@ abstract class CustomRemoteDatasource {
     ProgressCallback? onSendProgress,
     required dartz.Either<Failure, T> Function(Response) onResponse,
   }) async {
-    final url = isFullUrl || _apiUrl.isEmpty ? requestUrl : generateUrl(requestUrl);
+    final url = isFullUrl || apiUrl.isEmpty ? requestUrl : generateUrl(requestUrl);
     if (showRequestLogs == false) {
       LoggerService.addPathToIgnoreRequestLogs(url);
     }
@@ -261,12 +253,12 @@ abstract class CustomRemoteDatasource {
     } on Exception catch (e) {
       return dartz.Left(HttpFailure(
         message: 'errors.description.other.unknown'.tr(),
-        comment: e.toString(),
+        description: e.toString(),
       ));
     } on Error catch (e) {
       return dartz.Left(HttpFailure(
         message: 'errors.description.other.unknown'.tr(),
-        comment: e.toString(),
+        description: e.toString(),
       ));
     }
   }
@@ -301,7 +293,7 @@ abstract class CustomRemoteDatasource {
     if (errorType == DioExceptionType.connectionTimeout ||
         errorType == DioExceptionType.sendTimeout ||
         errorType == DioExceptionType.receiveTimeout) {
-      return HttpFailure(message: 'errors.http.server_errors.504'.tr(), comment: diagnosticComment);
+      return HttpFailure(message: 'errors.http.server_errors.504'.tr(), description: diagnosticComment);
     }
 
     try {
@@ -356,14 +348,14 @@ class _CustomHttpInterceptor extends Interceptor {
   bool _isBackendProcessing = false;
 
   String get _refreshPath {
-    final base = CustomRemoteDatasource._apiUrl;
+    final base = CustomRemoteDatasource.apiUrl;
     return base.isEmpty ? '/api/auth/refresh' : '$base/api/auth/refresh';
   }
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
-    if (CustomRemoteDatasource._tokenData != null && options.path != _refreshPath) {
-      options.headers['Authorization'] = 'Bearer ${CustomRemoteDatasource._tokenData?.token}';
+    if (CustomRemoteDatasource.tokenData != null && options.path != _refreshPath) {
+      options.headers['Authorization'] = 'Bearer ${CustomRemoteDatasource.tokenData?.token}';
     }
 
     return handler.next(options);
@@ -417,11 +409,11 @@ class _CustomHttpInterceptor extends Interceptor {
 
         final localRequests = [...CustomRemoteDatasource._requestsNeedRetry];
         for (final retry in localRequests) {
-          retry.error.requestOptions.headers['Authorization'] = 'Bearer ${CustomRemoteDatasource._tokenData?.token}';
+          retry.error.requestOptions.headers['Authorization'] = 'Bearer ${CustomRemoteDatasource.tokenData?.token}';
           retry.error.requestOptions.extra['authRetried'] = true;
           CustomRemoteDatasource._requestsNeedRetry.remove(retry);
 
-          if (CustomRemoteDatasource._tokenData?.token == null || CustomRemoteDatasource._tokenData?.token == '') {
+          if (CustomRemoteDatasource.tokenData?.token == null || CustomRemoteDatasource.tokenData?.token == '') {
             return handler.reject(DioException(requestOptions: error.requestOptions, type: DioExceptionType.cancel));
           }
 
