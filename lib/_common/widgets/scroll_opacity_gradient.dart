@@ -26,7 +26,7 @@ class CustomScrollOpacityGradient extends StatelessWidget {
         gradient: LinearGradient(
           begin: direction == Axis.vertical ? Alignment.topCenter : Alignment.centerLeft,
           end: direction == Axis.vertical ? Alignment.bottomCenter : Alignment.centerRight,
-          colors: colors.map((color) => color ?? ColorConstants.transparent).toList(),
+          colors: colors.map<Color>((color) => color ?? PaletteColors.transparent()).toList(),
           stops: stops,
         ),
       ),

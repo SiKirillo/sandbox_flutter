@@ -36,8 +36,8 @@ class InAppDialogsProvider {
           top: Radius.circular(24.0),
         ),
       ),
-      barrierColor: withBarrierColor ? null : ColorConstants.transparent,
-      backgroundColor: ColorConstants.transparent,
+      barrierColor: withBarrierColor ? null : PaletteColors.transparent(),
+      backgroundColor: PaletteColors.transparent(),
       isScrollControlled: true,
       enableDrag: isDraggable,
       useRootNavigator: true,
@@ -90,7 +90,7 @@ class InAppDialogsProvider {
     }
 
     return await showDialog<T>(
-      barrierColor: withBarrierColor ? null : ColorConstants.transparent,
+      barrierColor: withBarrierColor ? null : PaletteColors.transparent(),
       useRootNavigator: true,
       context: buildContext!,
       builder: (_) {

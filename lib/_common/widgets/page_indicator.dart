@@ -27,8 +27,8 @@ class CustomPageIndicator extends StatelessWidget {
         dotWidth: 6.0,
         spacing: 8.0,
         radius: 6.0,
-        activeDotColor: ColorConstants.pageIndicatorActive(),
-        dotColor: ColorConstants.pageIndicatorDisable(),
+        activeDotColor: PaletteColors.pageIndicatorActive(),
+        dotColor: PaletteColors.pageIndicatorDisable(),
       ),
     );
   }

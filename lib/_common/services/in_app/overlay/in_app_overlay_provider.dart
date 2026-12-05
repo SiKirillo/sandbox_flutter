@@ -34,7 +34,7 @@ class InAppOverlayProvider {
         return BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
           child: ColoredBox(
-            color: ColorConstants.overlay(),
+            color: PaletteColors.overlay(),
             child: Center(
               child: InAppOverlayPlaceholder(text: text),
             ),

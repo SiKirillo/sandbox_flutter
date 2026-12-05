@@ -172,7 +172,7 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
         text: _toast!.label,
         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
           fontWeight: FontWeight.w700,
-          color: ColorConstants.inAppToastText(),
+          color: PaletteColors.inAppToastText(),
         ),
         maxLines: 3,
         isVerticalCentered: false,
@@ -190,7 +190,7 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
           fontSize: 11.0,
           fontWeight: FontWeight.w500,
           height: 14.0 / 11.0,
-          color: ColorConstants.inAppToastText(),
+          color: PaletteColors.inAppToastText(),
         ),
         maxLines: 3,
         isVerticalCentered: false,
@@ -277,7 +277,7 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
                 child: Container(
                   padding: EdgeInsets.all(12.0),
                   decoration: BoxDecoration(
-                    color: ColorConstants.textFieldTextErrorBG(),
+                    color: PaletteColors.textFieldTextErrorBG(),
                     borderRadius: BorderRadius.all(Radius.circular(8.0)),
                   ),
                   child: _buildToastWidget(context),

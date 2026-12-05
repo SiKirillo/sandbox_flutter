@@ -82,50 +82,50 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
   Color _getBorderColor() {
     /// On disabled
     if (widget.isDisabled) {
-      return ColorConstants.dropdownBorder();
+      return PaletteColors.dropdownBorder();
     }
 
     /// On error
     if (widget.errorText != null) {
-      return ColorConstants.dropdownBorderError();
+      return PaletteColors.dropdownBorderError();
     }
 
     /// On focused
     if (_isExpanded) {
-      return ColorConstants.dropdownBorderFocused();
+      return PaletteColors.dropdownBorderFocused();
     }
 
     /// Default
-    return ColorConstants.dropdownBorder();
+    return PaletteColors.dropdownBorder();
   }
 
   Color _getIconColor() {
     /// On disabled
     if (widget.isDisabled) {
-      return ColorConstants.dropdownIconDisable();
+      return PaletteColors.dropdownIconDisable();
     }
 
-    return ColorConstants.dropdownIconActive();
+    return PaletteColors.dropdownIconActive();
   }
 
   TextStyle _getTextStyle() {
     final baseStyle = Theme.of(context).inputDecorationTheme.labelStyle ?? Theme.of(context).textTheme.bodyLarge ?? const TextStyle();
     final textStyle = baseStyle.copyWith(
-      color: ColorConstants.dropdownText(),
+      color: PaletteColors.dropdownText(),
       decorationThickness: 0.0,
     );
 
     /// On disabled
     if (widget.isDisabled) {
       return textStyle.copyWith(
-        color: ColorConstants.dropdownTextDisable(),
+        color: PaletteColors.dropdownTextDisable(),
       );
     }
 
     /// On empty value
     if (widget.value == null) {
       return textStyle.copyWith(
-        color: ColorConstants.dropdownTextHint(),
+        color: PaletteColors.dropdownTextHint(),
       );
     }
 
@@ -134,7 +134,7 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
 
   BoxDecoration _getButtonDecoration(BuildContext context) {
     return widget.options.decoration ?? BoxDecoration(
-      color: ColorConstants.dropdownBG(),
+      color: PaletteColors.dropdownBG(),
       border: Border.all(
         width: 1.0,
         color: _getBorderColor(),
@@ -145,7 +145,7 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
 
   BoxDecoration _getDropdownDecoration(BuildContext context) {
     return widget.options.dropdownDecoration ?? BoxDecoration(
-      color: ColorConstants.dropdownItemBG(),
+      color: PaletteColors.dropdownItemBG(),
       borderRadius: widget.options.dropdownBorderRadius,
       boxShadow: [
         BoxShadow(
@@ -165,7 +165,7 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
         horizontal: 12.0,
       ),
       decoration: BoxDecoration(
-        color: ColorConstants.textFieldTextErrorBG(),
+        color: PaletteColors.textFieldTextErrorBG(),
         borderRadius: BorderRadius.all(Radius.circular(6.0)),
       ),
       child: AnimatedDefaultTextStyle(
@@ -174,7 +174,7 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
           fontSize: 11.0,
           fontWeight: FontWeight.w500,
           height: 14.0 / 11.0,
-          color: ColorConstants.inAppToastText(),
+          color: PaletteColors.inAppToastText(),
         ),
         child: CustomText(
           text: widget.errorText!,

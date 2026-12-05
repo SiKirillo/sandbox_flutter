@@ -80,8 +80,8 @@ class _BarcodeManualBottomSheetState extends State<BarcodeManualBottomSheet> {
             child: CustomScrollOpacityGradient(
               size: 8.0,
               colors: [
-                ColorConstants.bottomSheetBG(),
-                ColorConstants.bottomSheetBG().withValues(alpha: 0.0),
+                PaletteColors.bottomSheetBG(),
+                PaletteColors.bottomSheetBG().withValues(alpha: 0.0),
               ],
             ),
           ),

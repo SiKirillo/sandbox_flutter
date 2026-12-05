@@ -15,7 +15,7 @@ class SplashScreen extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Container(
-              color: ColorConstants.splashBG(),
+              color: PaletteColors.splashBG(),
             ),
           ),
           Center(

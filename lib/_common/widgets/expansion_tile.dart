@@ -128,7 +128,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with SingleTi
           top: widget.options.contentBorderRadius,
           child: Container(
             decoration: BoxDecoration(
-              color: widget.options.contentColor ?? ColorConstants.cardBG(),
+              color: widget.options.contentColor ?? PaletteColors.cardBG(),
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(widget.options.contentBorderRadius),
                 bottomRight: Radius.circular(widget.options.contentBorderRadius),

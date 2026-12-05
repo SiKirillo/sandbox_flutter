@@ -76,11 +76,11 @@ class _PicturePreviewCardState extends State<PicturePreviewCard> {
   Color _getBorderColor() {
     if (widget.file != null || widget.bytes != null) {
       if (widget.isError) {
-        return ColorConstants.auditPhotoStatusError();
+        return PaletteColors.auditPhotoStatusError();
       }
 
       if (widget.isSuccess) {
-        return ColorConstants.auditPhotoStatusSuccess();
+        return PaletteColors.auditPhotoStatusSuccess();
       }
 
       return widget.isWhiteTheme
@@ -89,8 +89,8 @@ class _PicturePreviewCardState extends State<PicturePreviewCard> {
     }
 
     return widget.isWhiteTheme
-        ? ColorConstants.cameraPictureCardBorderWhite()
-        : ColorConstants.cameraPictureCardBorder();
+        ? PaletteColors.cameraPictureCardBorderWhite()
+        : PaletteColors.cameraPictureCardBorder();
   }
 
   Widget _buildImagePlaceholder() {
@@ -129,7 +129,7 @@ class _PicturePreviewCardState extends State<PicturePreviewCard> {
             height: widget.height,
             width: widget.width,
             decoration: BoxDecoration(
-              color: widget.isWhiteTheme ? ColorConstants.cameraPictureCardBGWhite() : ColorConstants.cameraPictureCardBG(),
+              color: widget.isWhiteTheme ? PaletteColors.cameraPictureCardBGWhite() : PaletteColors.cameraPictureCardBG(),
               borderRadius: BorderRadius.circular(12.0),
               border: !widget.isPreviewOnly ? Border.all(
                 color: _getBorderColor(),

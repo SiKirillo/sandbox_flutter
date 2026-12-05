@@ -135,7 +135,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             shape: options.withDivider
                 ? Border(
                     bottom: BorderSide(
-                      color: ColorConstants.appBarDivider(),
+                      color: PaletteColors.appBarDivider(),
                       width: 1.0,
                     ),
                   )
@@ -319,7 +319,7 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> with WidgetsBin
         shape: widget.options.withDivider
             ? Border(
                 bottom: BorderSide(
-                  color: ColorConstants.appBarDivider(),
+                  color: PaletteColors.appBarDivider(),
                   width: 1.0,
                 ),
               )

@@ -10,7 +10,7 @@ class CameraLoadingView extends StatelessWidget {
       children: [
         Positioned.fill(
           child: Container(
-            color: ColorConstants.cameraOverlayBG(),
+            color: PaletteColors.cameraOverlayBG(),
           ),
         ),
         Center(
@@ -36,7 +36,7 @@ class CameraNoCamerasErrorView extends StatelessWidget {
       children: [
         Positioned.fill(
           child: Container(
-            color: ColorConstants.cameraOverlayBG(),
+            color: PaletteColors.cameraOverlayBG(),
           ),
         ),
         Center(
@@ -48,7 +48,7 @@ class CameraNoCamerasErrorView extends StatelessWidget {
                 CustomText(
                   text: 'camera.no_cameras.label'.tr(),
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: ColorConstants.textWhite(),
+                    color: PaletteColors.textWhite(),
                   ),
                   textAlign: TextAlign.center,
                   maxLines: 3,
@@ -57,7 +57,7 @@ class CameraNoCamerasErrorView extends StatelessWidget {
                 CustomText(
                   text: 'camera.no_cameras.description'.tr(),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: ColorConstants.textWhite().withValues(alpha: 0.5),
+                    color: PaletteColors.textWhite().withValues(alpha: 0.5),
                   ),
                   textAlign: TextAlign.center,
                   maxLines: 3,
@@ -92,7 +92,7 @@ class CameraPermissionErrorView extends StatelessWidget {
       children: [
         Positioned.fill(
           child: Container(
-            color: ColorConstants.cameraOverlayBG(),
+            color: PaletteColors.cameraOverlayBG(),
           ),
         ),
         Center(
@@ -104,7 +104,7 @@ class CameraPermissionErrorView extends StatelessWidget {
                 CustomText(
                   text: 'camera.no_permission.label'.tr(),
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: ColorConstants.textWhite(),
+                    color: PaletteColors.textWhite(),
                   ),
                   textAlign: TextAlign.center,
                   maxLines: 3,
@@ -113,7 +113,7 @@ class CameraPermissionErrorView extends StatelessWidget {
                 CustomText(
                   text: 'camera.no_permission.description'.tr(),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: ColorConstants.textWhite().withValues(alpha: 0.5),
+                    color: PaletteColors.textWhite().withValues(alpha: 0.5),
                   ),
                   textAlign: TextAlign.center,
                   maxLines: 3,
@@ -163,7 +163,7 @@ class CameraTopOverlay extends StatelessWidget {
       padding: orientation == Orientation.portrait
           ? EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0)
           : EdgeInsets.fromLTRB(0.0, 12.0, 0.0, 12.0),
-      color: ColorConstants.cameraBG(),
+      color: PaletteColors.cameraBG(),
       child: Flex(
         direction: orientation == Orientation.portrait ? Axis.horizontal : Axis.vertical,
         children: [
@@ -171,13 +171,13 @@ class CameraTopOverlay extends StatelessWidget {
             content: Icon(
               flashIcon,
               size: 30.0,
-              color: ColorConstants.cameraButtonWhite(),
+              color: PaletteColors.cameraButtonWhite(),
             ),
             onTap: onToggleFlash,
             options: CustomButtonOptions(
               size: 48.0,
               padding: EdgeInsets.zero,
-              splashColor: ColorConstants.cameraButtonWhite().withValues(alpha: 0.2),
+              splashColor: PaletteColors.cameraButtonWhite().withValues(alpha: 0.2),
             ),
           ),
           if (showGridButton && onToggleGrid != null) ...[
@@ -186,13 +186,13 @@ class CameraTopOverlay extends StatelessWidget {
               content: Icon(
                 isGridShowed ? Icons.grid_on : Icons.grid_off,
                 size: 30.0,
-                color: ColorConstants.cameraButtonWhite(),
+                color: PaletteColors.cameraButtonWhite(),
               ),
               onTap: onToggleGrid!,
               options: CustomButtonOptions(
                 size: 48.0,
                 padding: EdgeInsets.zero,
-                splashColor: ColorConstants.cameraButtonWhite().withValues(alpha: 0.2),
+                splashColor: PaletteColors.cameraButtonWhite().withValues(alpha: 0.2),
               ),
             ),
           ],
@@ -205,14 +205,14 @@ class CameraTopOverlay extends StatelessWidget {
                 child: Icon(
                   isOrientationLocked ? Icons.sync_disabled : Icons.sync,
                   size: 30.0,
-                  color: ColorConstants.cameraButtonWhite(),
+                  color: PaletteColors.cameraButtonWhite(),
                 ),
               ),
               onTap: onToggleOrientation,
               options: CustomButtonOptions(
                 size: 48.0,
                 padding: EdgeInsets.zero,
-                splashColor: ColorConstants.cameraButtonWhite().withValues(alpha: 0.2),
+                splashColor: PaletteColors.cameraButtonWhite().withValues(alpha: 0.2),
               ),
             ),
           ],
@@ -246,7 +246,7 @@ class CameraBottomOverlay extends StatelessWidget {
       padding: orientation == Orientation.portrait
           ? EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0)
           : EdgeInsets.fromLTRB(0.0, 12.0, 0.0, 12.0),
-      color: ColorConstants.cameraBG(),
+      color: PaletteColors.cameraBG(),
       child: Transform.translate(
         offset: offset,
         child: LayoutBuilder(
@@ -356,7 +356,7 @@ class CameraActionButtonState extends State<CameraActionButton> with SingleTicke
                   height: widget.size,
                   width: widget.size,
                   decoration: BoxDecoration(
-                    color: ColorConstants.cameraButtonWhite(),
+                    color: PaletteColors.cameraButtonWhite(),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -364,7 +364,7 @@ class CameraActionButtonState extends State<CameraActionButton> with SingleTicke
                   height: widget.size - 8.0,
                   width: widget.size - 8.0,
                   decoration: BoxDecoration(
-                    color: ColorConstants.cameraButtonBlack(),
+                    color: PaletteColors.cameraButtonBlack(),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -372,7 +372,7 @@ class CameraActionButtonState extends State<CameraActionButton> with SingleTicke
                   height: widget.size - 16.0,
                   width: widget.size - 16.0,
                   decoration: BoxDecoration(
-                    color: ColorConstants.cameraButtonWhite(),
+                    color: PaletteColors.cameraButtonWhite(),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -444,7 +444,7 @@ class CameraFocusAreaState extends State<CameraFocusArea> with SingleTickerProvi
             width: CameraFocusArea.calculateSize,
             decoration: BoxDecoration(
               border: Border.all(
-                color: ColorConstants.cameraFocusArea().withValues(alpha: _opacityAnimation.value),
+                color: PaletteColors.cameraFocusArea().withValues(alpha: _opacityAnimation.value),
                 width: 2.0,
               ),
             ),
@@ -476,15 +476,15 @@ class CameraScannerAreaState extends State<CameraScannerArea> with SingleTickerP
 
     _colorAnimation = TweenSequence<Color?>([
       TweenSequenceItem(
-        tween: ColorTween(begin: ColorConstants.cameraScannerArea(), end: ColorConstants.cameraScannerSuccess()),
+        tween: ColorTween(begin: PaletteColors.cameraScannerArea(), end: PaletteColors.cameraScannerSuccess()),
         weight: 20.0,
       ),
       TweenSequenceItem(
-        tween: ColorTween(begin: ColorConstants.cameraScannerSuccess(), end: ColorConstants.cameraScannerSuccess()),
+        tween: ColorTween(begin: PaletteColors.cameraScannerSuccess(), end: PaletteColors.cameraScannerSuccess()),
         weight: 60.0,
       ),
       TweenSequenceItem(
-        tween: ColorTween(begin: ColorConstants.cameraScannerSuccess(), end: ColorConstants.cameraScannerArea()),
+        tween: ColorTween(begin: PaletteColors.cameraScannerSuccess(), end: PaletteColors.cameraScannerArea()),
         weight: 20.0,
       ),
     ]).animate(_animationController);
@@ -509,7 +509,7 @@ class CameraScannerAreaState extends State<CameraScannerArea> with SingleTickerP
           height: 200.0,
           width: 200.0,
           decoration: BoxDecoration(
-            border: Border.all(color: _colorAnimation.value ?? ColorConstants.cameraScannerArea(), width: 3.0),
+            border: Border.all(color: _colorAnimation.value ?? PaletteColors.cameraScannerArea(), width: 3.0),
             borderRadius: BorderRadius.all(Radius.circular(12.0)),
           ),
         );
@@ -546,7 +546,7 @@ class CameraGridOverlay extends StatelessWidget {
               rows: rows,
               cellHeight: cellHeight,
               cellWidth: cellWidth,
-              color: color ?? ColorConstants.cameraGridOverlay(),
+              color: color ?? PaletteColors.cameraGridOverlay(),
               strokeWidth: strokeWidth,
             ),
           );
@@ -672,7 +672,7 @@ class CameraBlurOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     return BackdropFilter(
       filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
-      child: Container(color: ColorConstants.cameraBlurOverlay()),
+      child: Container(color: PaletteColors.cameraBlurOverlay()),
     );
   }
 }
@@ -710,7 +710,7 @@ class CameraPicturePreviewOverlay extends StatelessWidget {
       padding: orientation == Orientation.portrait
           ? EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0)
           : EdgeInsets.fromLTRB(0.0, 12.0, 0.0, 12.0),
-      color: ColorConstants.cameraBG(),
+      color: PaletteColors.cameraBG(),
       child: Flex(
         direction: orientation == Orientation.portrait ? Axis.horizontal : Axis.vertical,
         children: [
@@ -723,14 +723,14 @@ class CameraPicturePreviewOverlay extends StatelessWidget {
                 child: Icon(
                   isOrientationLocked ? Icons.sync_disabled : Icons.sync,
                   size: 30.0,
-                  color: ColorConstants.cameraButtonWhite(),
+                  color: PaletteColors.cameraButtonWhite(),
                 ),
               ),
               onTap: onToggleOrientation,
               options: CustomButtonOptions(
                 size: 48.0,
                 padding: EdgeInsets.zero,
-                splashColor: ColorConstants.cameraButtonWhite().withValues(alpha: 0.2),
+                splashColor: PaletteColors.cameraButtonWhite().withValues(alpha: 0.2),
               ),
             ),
           ],
@@ -744,7 +744,7 @@ class CameraPicturePreviewOverlay extends StatelessWidget {
       padding: orientation == Orientation.portrait
           ? EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0)
           : EdgeInsets.fromLTRB(0.0, 12.0, 0.0, 12.0),
-      color: ColorConstants.cameraBG(),
+      color: PaletteColors.cameraBG(),
       child: Transform.translate(
         offset: offset,
         child: Flex(
@@ -829,7 +829,7 @@ class CameraPicturePreviewOverlay extends StatelessWidget {
       children: [
         Positioned.fill(
           child: Container(
-            color: ColorConstants.cameraBG(),
+            color: PaletteColors.cameraBG(),
           ),
         ),
         Positioned.fill(

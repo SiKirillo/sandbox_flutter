@@ -18,9 +18,9 @@ class CustomTabButton extends StatelessWidget {
     required this.onTap,
   });
 
-  Color get _buttonColor => isSelected ? ColorConstants.tabButtonActive() : buttonColorDisable ?? ColorConstants.tabButtonDisable();
-  Color get _buttonLengthColor => isSelected ? ColorConstants.tabButtonLengthActive() : ColorConstants.tabButtonLengthDisable();
-  Color get _buttonTextColor => isSelected ? ColorConstants.textWhite() : buttonTextColorDisable ?? ColorConstants.textGrey();
+  Color get _buttonColor => isSelected ? PaletteColors.tabButtonActive() : buttonColorDisable ?? PaletteColors.tabButtonDisable();
+  Color get _buttonLengthColor => isSelected ? PaletteColors.tabButtonLengthActive() : PaletteColors.tabButtonLengthDisable();
+  Color get _buttonTextColor => isSelected ? PaletteColors.textWhite() : buttonTextColorDisable ?? PaletteColors.textGrey();
 
   @override
   Widget build(BuildContext context) {

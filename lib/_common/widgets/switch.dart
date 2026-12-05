@@ -22,17 +22,17 @@ class CustomSwitch extends StatelessWidget {
         child: Switch(
           value: value,
           onChanged: onChanged,
-          activeThumbColor: ColorConstants.switchActiveThumb(),
-          activeTrackColor: ColorConstants.switchActiveBG(),
-          inactiveThumbColor: ColorConstants.switchInactiveThumb(),
-          inactiveTrackColor: ColorConstants.switchInactiveBG(),
+          activeThumbColor: PaletteColors.switchActiveThumb(),
+          activeTrackColor: PaletteColors.switchActiveBG(),
+          inactiveThumbColor: PaletteColors.switchInactiveThumb(),
+          inactiveTrackColor: PaletteColors.switchInactiveBG(),
           thumbIcon: WidgetStateProperty.all(null),
           trackOutlineColor: WidgetStateProperty.resolveWith<Color?>((states) {
             if (states.contains(WidgetState.selected)) {
-              return ColorConstants.switchActiveBG();
+              return PaletteColors.switchActiveBG();
             }
 
-            return ColorConstants.switchInactiveBG();
+            return PaletteColors.switchInactiveBG();
           }),
           trackOutlineWidth: WidgetStateProperty.all(0.0),
           padding: EdgeInsets.zero,

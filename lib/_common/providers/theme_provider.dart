@@ -1,6 +1,6 @@
 part of '../common.dart';
 
-/// Holds current theme mode and brightness; [isLight] drives [ColorConstants] and UI.
+/// Holds current theme mode and brightness; [isDark]/[isLight] drive [PaletteColors] and UI.
 class ThemeProvider with ChangeNotifier {
   ThemeMode _mode = ThemeMode.system;
   Brightness _brightness = Brightness.light;
@@ -8,6 +8,7 @@ class ThemeProvider with ChangeNotifier {
   ThemeMode get mode => _mode;
   Brightness get brightness => _brightness;
   bool get isLight => _mode == ThemeMode.light || (_mode == ThemeMode.system && _brightness == Brightness.light);
+  bool get isDark => !isLight;
 
   void init({ThemeMode? mode, Brightness? brightness}) {
     LoggerService.logTrace('ThemeProvider -> init(mode: $mode, brightness: $brightness)');

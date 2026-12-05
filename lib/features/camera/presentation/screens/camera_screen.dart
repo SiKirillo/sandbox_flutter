@@ -155,7 +155,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           builder: (_, state) {
             if (state.isCameraSwitching) {
               return Positioned.fill(
-                child: Container(color: ColorConstants.cameraBG()),
+                child: Container(color: PaletteColors.cameraBG()),
               );
             }
 
@@ -295,7 +295,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           builder: (_, state) {
             if (state.isCameraSwitching) {
               return Positioned.fill(
-                child: Container(color: ColorConstants.cameraBG()),
+                child: Container(color: PaletteColors.cameraBG()),
               );
             }
 
@@ -432,7 +432,7 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       options: ScaffoldWrapperOptions(
         safeArea: [SafeAreaType.all],
         withKeyboardResize: false,
-        backgroundColor: ColorConstants.cameraBG(),
+        backgroundColor: PaletteColors.cameraBG(),
       ),
       child: BlocBuilder<CameraBloc, CameraState>(
         buildWhen: (prev, current) {

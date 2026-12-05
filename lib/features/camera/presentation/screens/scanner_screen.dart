@@ -187,13 +187,13 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
                   content: Icon(
                     Icons.refresh,
                     size: 40.0,
-                    color: ColorConstants.cameraButtonWhite(),
+                    color: PaletteColors.cameraButtonWhite(),
                   ),
                   onTap: () => locator<ScannerBloc>().add(RestartScannerController_ScannerEvent()),
                   options: CustomButtonOptions(
                     size: 56.0,
                     padding: EdgeInsets.zero,
-                    splashColor: ColorConstants.cameraButtonWhite().withValues(alpha: 0.2),
+                    splashColor: PaletteColors.cameraButtonWhite().withValues(alpha: 0.2),
                   ),
                 ),
               );
@@ -323,7 +323,7 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
       options: ScaffoldWrapperOptions(
         safeArea: [SafeAreaType.all],
         withKeyboardResize: false,
-        backgroundColor: ColorConstants.cameraBG(),
+        backgroundColor: PaletteColors.cameraBG(),
       ),
       child: BlocBuilder<ScannerBloc, ScannerState>(
         buildWhen: (prev, current) {

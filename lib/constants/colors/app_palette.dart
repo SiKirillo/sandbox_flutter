@@ -1,0 +1,479 @@
+part of '../../_common/common.dart';
+
+final class PaletteColors {
+  static final light = _LightPaletteColors();
+  static final dark = _DarkPaletteColors();
+  static bool get _isDark => locator<ThemeProvider>().isDark;
+
+  static Color transparent() => _isDark ? dark.transparent : light.transparent;
+
+  /// Scaffold & dialogs
+  static Color scaffold() => _isDark ? dark.scaffold : light.scaffold;
+  static Color scaffoldGreen() => _isDark ? dark.green : light.green;
+  static Color dialog() => _isDark ? dark.dialog : light.dialog;
+  static Color dialogShadow() => _isDark ? dark.white125 : light.black125;
+
+  /// Nav bar
+  static Color navBar() => _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+  static Color navBarShadow() => _isDark ? dark.white25 : light.black25;
+  static Color navBarItemDisabled() => _isDark ? dark.gray : light.gray;
+  static Color navBarItemActive() => _isDark ? dark.green : light.green;
+
+  /// Text
+  static Color text() => _isDark ? dark.white : light.black;
+  static Color text75() => _isDark ? dark.white75 : light.black75;
+  static Color text50() => _isDark ? dark.white50 : light.black50;
+  static Color text25() => _isDark ? dark.white25 : light.black25;
+  static Color text125() => _isDark ? dark.white125 : light.black125;
+  static Color textAlternative() => _isDark ? dark.oase : light.darkAlternative;
+  static Color textRed() => _isDark ? dark.red : light.red;
+  static Color textOrange() => _isDark ? dark.orange : light.orange;
+  static Color textGreen() => _isDark ? dark.green : light.green;
+  static Color textBlack() => _isDark ? dark.black : light.black;
+  static Color textWhite() => _isDark ? dark.white : light.white;
+  static Color textGray() => _isDark ? dark.gray : light.gray;
+
+  /// Buttons (health-food CustomButtonTheme → sandbox CustomButtonType mapping)
+  /// primary→blue/green, secondary→white, warning→attention
+  static Color button(CustomButtonType type) {
+    switch (type) {
+      case CustomButtonType.blue:
+        return _isDark ? dark.green : light.green;
+      case CustomButtonType.white:
+        return _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+      case CustomButtonType.appbar:
+        return _isDark ? dark.green : light.green;
+      case CustomButtonType.attention:
+        return _isDark ? dark.red : light.red;
+    }
+  }
+
+  static Color buttonContent(CustomButtonType type) {
+    switch (type) {
+      case CustomButtonType.blue:
+      case CustomButtonType.appbar:
+        return _isDark ? dark.white : light.white;
+      case CustomButtonType.white:
+        return _isDark ? dark.white : light.black;
+      case CustomButtonType.attention:
+        return _isDark ? dark.red : light.red;
+    }
+  }
+
+  static Color buttonBorder() => _isDark ? dark.strokeAlternative : light.stroke;
+  static Color buttonBorderAlternative() => _isDark ? dark.stroke : light.strokeAlternative;
+  static Color buttonWarning() => _isDark ? dark.red : light.red;
+
+  /// Indicator
+  static Color pageIndicatorDisabled() => _isDark ? dark.white50 : light.gray25;
+  static Color pageIndicatorActive() => _isDark ? dark.green : light.green;
+  static Color progressIndicator() => _isDark ? dark.green : light.green;
+  static Color progressIndicatorBG() => _isDark ? dark.dialog : light.dialog;
+  static Color progressIndicatorShadow() => _isDark ? dark.white125 : light.black125;
+
+  /// Text field
+  static Color textField() => _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+  static Color textFieldCursor() => _isDark ? dark.green : light.green;
+  static Color textFieldRequired() => _isDark ? dark.red : light.red;
+  static Color textFieldError() => _isDark ? dark.red : light.red;
+  static Color textFieldFocused() => _isDark ? dark.green : light.green;
+  static Color textFieldText() => _isDark ? dark.white : light.black;
+  static Color textFieldTextHint() => _isDark ? dark.white75 : light.gray;
+
+  /// In app notification
+  static Color notification(InAppNotificationType theme) {
+    switch (theme) {
+      case InAppNotificationType.success:
+        return _isDark ? dark.green : light.green;
+      case InAppNotificationType.warning:
+        return _isDark ? dark.red : light.red;
+    }
+  }
+
+  static Color notificationContent(InAppNotificationType theme) {
+    switch (theme) {
+      case InAppNotificationType.success:
+      case InAppNotificationType.warning:
+        return _isDark ? dark.white : light.white;
+    }
+  }
+
+  static Color notificationShadow(InAppNotificationType theme) {
+    switch (theme) {
+      case InAppNotificationType.success:
+      case InAppNotificationType.warning:
+        return _isDark ? dark.white125 : light.black125;
+    }
+  }
+
+  static Color notificationCounter(bool onMainScreen, bool onNotificationScreen) {
+    if (onMainScreen && !onNotificationScreen) return _isDark ? dark.white : light.white;
+    if (onNotificationScreen) return _isDark ? dark.dialog : light.dialog;
+    return _isDark ? dark.dialog : light.dialog;
+  }
+
+  static Color notificationCounterBorder(bool onMainScreen) {
+    if (onMainScreen) return _isDark ? dark.green75 : light.green75;
+    return _isDark ? dark.white25 : light.black125;
+  }
+
+  static Color notificationCounterText(bool onMainScreen) {
+    if (onMainScreen) return _isDark ? dark.green : light.green;
+    return _isDark ? dark.white : light.black;
+  }
+
+  /// Divider
+  static Color divider() => _isDark ? dark.stroke : light.strokeAlternative;
+
+  /// Date picker
+  static Color datePickerText() => _isDark ? dark.white : light.black75;
+
+  /// Home appbar
+  static Color homeAppbarText() => _isDark ? dark.white : light.white;
+  static Color homeAppbarTextAlternative() => _isDark ? dark.black : light.black;
+
+  /// Card
+  static Color card() => _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+
+  /// Scanner
+  static Color scannerBG() => _isDark ? dark.black50 : light.black50;
+  static Color scannerAim() => _isDark ? dark.white : light.white;
+  static Color scannerButton() => _isDark ? dark.white : light.white;
+  static Color scannerButtonContent() => _isDark ? dark.black : light.black;
+
+  /// Reminders
+  static Color remindersGreen() => _isDark ? dark.remindersGreen : light.remindersGreen;
+  static Color remindersBlue() => _isDark ? dark.remindersBlue : light.remindersBlue;
+  static Color remindersDarkGreen() => _isDark ? dark.remindersDarkGreen : light.remindersDarkGreen;
+  static Color remindersOrange() => _isDark ? dark.remindersOrange : light.remindersOrange;
+  static Color remindersPurple() => _isDark ? dark.remindersPurple : light.remindersPurple;
+  static Color remindersRed() => _isDark ? dark.remindersRed : light.remindersRed;
+
+  // ---------------------------------------------------------------------------
+  // Sandbox-only API — no HF equivalent → transparent (previous color in comment)
+  // ---------------------------------------------------------------------------
+
+  /// was: Color(0xFFF9F9F9)
+  static Color scaffoldBG() => transparent();
+
+  /// was: Color(0xFF0C3480)
+  static Color splashBG() => transparent();
+
+  /// was: Color(0xFFFFFFFF).withValues(alpha: 0.4)
+  static Color overlay() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color overlayBG() => transparent();
+
+  /// was: Color(0xFFE0E0E0)
+  static Color overlayBorder() => transparent();
+
+  /// was: Color(0xA0B71C1C)
+  static Color loggerButton() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color loggerButtonContent() => transparent();
+
+  /// was: Color(0x7F000000)
+  static Color loggerButtonShadow() => transparent();
+
+  /// was: Color(0x80000000) barrier / Color(0xFFFFFFFF) bg
+  static Color dialogBG() => transparent();
+
+  /// was: Color(0xFFF13545)
+  static Color dialogAction() => transparent();
+
+  /// was: Color(0xFF00B0EB)
+  static Color dialogInfo() => transparent();
+
+  /// was: Color(0xFF202020)
+  static Color dialogCancel() => transparent();
+
+  /// was: Color(0xFFFCFCFC)
+  static Color bottomSheetBG() => transparent();
+
+  /// was: Color(0xFFD9D9D9)
+  static Color bottomSheetScrollTab() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color appBarBG() => transparent();
+
+  /// was: Color(0xFF000000).withValues(alpha: 0.1)
+  static Color appBarDivider() => transparent();
+
+  /// was: white→Color(0xFFFFFFFF), blue→Color(0xFF1245A5)
+  static Color navigationBarBG(CustomNavigationBarType type) => transparent();
+
+  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.5)
+  static Color navigationBarShadow() => transparent();
+
+  /// was: white→Color(0xFF1245A5), blue→Color(0xFFFFFFFF)
+  static Color navigationBarActive(CustomNavigationBarType type) => transparent();
+
+  /// was: white→Color(0xFFCACACA), blue→Color(0xFFFFFFFF).withValues(alpha: 0.5)
+  static Color navigationBarDisable(CustomNavigationBarType type) => transparent();
+
+  /// was: Color(0xFFFCFCFC)
+  static Color textGrey() => transparent();
+
+  /// was: Color(0xFFF9F9F9)
+  static Color textFieldBG() => transparent();
+
+  /// was: Color(0xFFF7F7F7)
+  static Color textFieldSearchBG() => transparent();
+
+  /// was: Color(0xFFE0E0E0)
+  static Color textFieldBorder() => transparent();
+
+  /// was: Color(0xFF00B0EB)
+  static Color textFieldBorderFocused() => transparent();
+
+  /// was: Color(0xFFF13545)
+  static Color textFieldBorderError() => transparent();
+
+  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.5)
+  static Color textFieldIcon() => transparent();
+
+  /// was: Color(0xFF4D4D4D)
+  static Color textFieldIconActive() => transparent();
+
+  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.4)
+  static Color textFieldIconDisable() => transparent();
+
+  /// was: Color(0xFFF13545).withValues(alpha: 0.86)
+  static Color textFieldIconError() => transparent();
+
+  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.4)
+  static Color textFieldTextDisable() => transparent();
+
+  /// was: Color(0xFF4D4D4D)
+  static Color textFieldLabel() => transparent();
+
+  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.86)
+  static Color textFieldTextHelper() => transparent();
+
+  /// was: Color(0xFFF13545).withValues(alpha: 0.08)
+  static Color textFieldTextErrorBG() => transparent();
+
+  /// was: Color(0xFFF13545)
+  static Color textFieldTextError() => transparent();
+
+  /// was: Color(0xFFF1F1F1)
+  static Color buttonDisable() => transparent();
+
+  /// was: blue→splashWhite, white→splashBlue, appbar→splashAppBar, attention→splashAttention
+  static Color buttonSplash(CustomButtonType type) => transparent();
+
+  /// was: Color(0x00000000)
+  static Color buttonText() => transparent();
+
+  /// was: Color(0xFFF1F1F1)
+  static Color buttonTextDisable() => transparent();
+
+  /// was: Color(0xFF5673AA)
+  static Color buttonTextSplash() => transparent();
+
+  /// was: Color(0xFF0C3480)
+  static Color buttonOutline() => transparent();
+
+  /// was: Color(0xFFF1F1F1)
+  static Color buttonOutlineDisable() => transparent();
+
+  /// was: Color(0xFF5673AA)
+  static Color buttonOutlineSplash() => transparent();
+
+  /// was: blue→Color(0xFF2853A3), white→Color(0xFFFFFFFF), appbar→blue, attention→Color(0xFFF13545)
+  static Color buttonSmall(CustomButtonType type) => transparent();
+
+  /// was: Color(0xFFF1F1F1) via buttonOutlineDisable
+  static Color buttonSmallDisable() => transparent();
+
+  /// was: type-specific splash alphas
+  static Color buttonSmallSplash(CustomButtonType type) => transparent();
+
+  /// was: same as buttonContent mapping
+  static Color buttonSmallContent(CustomButtonType type) => transparent();
+
+  /// was: Color(0xFF0C3480)
+  static Color buttonHyperlink() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color buttonContentWhite() => transparent();
+
+  /// was: Color(0xFF0C3480)
+  static Color buttonContentBlue() => transparent();
+
+  /// was: Color(0xFFF13545)
+  static Color buttonContentRed() => transparent();
+
+  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.3)
+  static Color buttonContentDisable() => transparent();
+
+  /// was: Color(0xFF4CAF50)
+  static Color switchActiveBG() => transparent();
+
+  /// was: Color(0xFFD1D5DB)
+  static Color switchInactiveBG() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color switchActiveThumb() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color switchInactiveThumb() => transparent();
+
+  /// was: Color(0xFF333333)
+  static Color popupMenuBG() => transparent();
+
+  /// was: Color(0xFF144662).withValues(alpha: 0.2)
+  static Color popupMenuShadow() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color popupMenuText() => transparent();
+
+  /// was: Color(0xFFF13545)
+  static Color popupMenuImportantText() => transparent();
+
+  /// was: appbar→Color(0xFFFFFFFF), card→Color(0xFF1A1A1A)
+  static Color popupMenuIcon(CustomPopupMenuType type) => transparent();
+
+  /// was: Color(0xFFF9F9F9)
+  static Color dropdownBG() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color dropdownItemBG() => transparent();
+
+  /// was: Color(0xFFE0E0E0)
+  static Color dropdownBorder() => transparent();
+
+  /// was: Color(0xFF00B0EB)
+  static Color dropdownBorderFocused() => transparent();
+
+  /// was: Color(0xFFF13545)
+  static Color dropdownBorderError() => transparent();
+
+  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.86)
+  static Color dropdownIconActive() => transparent();
+
+  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.4)
+  static Color dropdownIconDisable() => transparent();
+
+  /// was: Color(0xFF4D4D4D)
+  static Color dropdownText() => transparent();
+
+  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.4)
+  static Color dropdownTextDisable() => transparent();
+
+  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.86)
+  static Color dropdownTextHint() => transparent();
+
+  /// was: Color(0xFF5673AA) — alias of pageIndicatorDisabled HF API
+  static Color pageIndicatorDisable() => pageIndicatorDisabled();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color checkboxCheck() => transparent();
+
+  /// was: Color(0xFF0C3480)
+  static Color checkboxActive() => transparent();
+
+  /// was: Color(0xFFB8B8B8)
+  static Color checkboxBorder() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color sliderTrackActive() => transparent();
+
+  /// was: Color(0xFF3A60A7)
+  static Color sliderTrackDisable() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color sliderThumb() => transparent();
+
+  /// was: Color(0xFFFFFFFF).withValues(alpha: 0.2)
+  static Color sliderOverlay() => transparent();
+
+  /// was: Color(0xFF4FAF47)
+  static Color tabButtonActive() => transparent();
+
+  /// was: Color(0xFFF1F1F1)
+  static Color tabButtonDisable() => transparent();
+
+  /// was: Color(0xFFFFFFFF).withValues(alpha: 0.2)
+  static Color tabButtonLengthActive() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color tabButtonLengthDisable() => transparent();
+
+  /// was: Color(0xFFFFFFFF) — prefer [card]
+  static Color cardBG() => card();
+
+  /// was: Color(0xFFD1D5DB).withValues(alpha: 0.3)
+  static Color cardBorder() => transparent();
+
+  /// was: Color(0xFFF13545).withValues(alpha: 0.08)
+  static Color inAppToastBG() => transparent();
+
+  /// was: Color(0xFFF13545)
+  static Color inAppToastText() => transparent();
+
+  /// was: Color(0xFF000000).withValues(alpha: 0.8)
+  static Color inAppNotificationBG() => transparent();
+
+  /// was: Color(0xFFFFFFFF)
+  static Color inAppNotificationText() => transparent();
+
+  /// was: Color(0xFF000000) — prefer [scannerBG]
+  static Color cameraBG() => transparent();
+
+  /// was: Color(0xFF000000).withValues(alpha: 0.5)
+  static Color cameraPreviewBG() => transparent();
+
+  /// was: Color(0xFF000000).withValues(alpha: 0.5)
+  static Color cameraOverlayBG() => transparent();
+
+  /// was: Color(0x8AFFFFFF)
+  static Color cameraGridOverlay() => transparent();
+
+  /// was: Color(0x42000000)
+  static Color cameraBlurOverlay() => transparent();
+
+  /// was: Color(0xFFFFFFFF) — prefer [scannerButton]
+  static Color cameraButtonWhite() => transparent();
+
+  /// was: Color(0xFF000000) — prefer [scannerButtonContent]
+  static Color cameraButtonBlack() => transparent();
+
+  /// was: Color(0xFFEF7C00)
+  static Color cameraFocusArea() => transparent();
+
+  /// was: Color(0xFFFFFFFF) — prefer [scannerAim]
+  static Color cameraScannerArea() => transparent();
+
+  /// was: Color(0xFFAFCA0A)
+  static Color cameraScannerSuccess() => transparent();
+
+  /// was: Color(0xFF0D3787)
+  static Color cameraPictureCardBG() => transparent();
+
+  /// was: Color(0xFFF3F4F6)
+  static Color cameraPictureCardBGWhite() => transparent();
+
+  /// was: Color(0xFFFFFFFF).withValues(alpha: 0.5)
+  static Color cameraPictureCardBorder() => transparent();
+
+  /// was: Color(0xFF0A46B9).withValues(alpha: 0.1)
+  static Color cameraPictureCardBorderWhite() => transparent();
+
+  /// was: Color(0xFFF3F4F6)
+  static Color logoGreyLiteBG() => transparent();
+
+  /// was: Color(0xFFE53935)
+  static Color auditPhotoStatusError() => transparent();
+
+  /// was: Color(0xFF2E7D32)
+  static Color auditPhotoStatusSuccess() => transparent();
+
+  /// was: Color(0xFFAFCA0A)
+  static Color appbarIndicatorActive() => transparent();
+
+  /// was: Color(0xFFF9F9F9).withValues(alpha: 0.1)
+  static Color appbarIndicatorDisable() => transparent();
+}

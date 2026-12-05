@@ -8,10 +8,10 @@ class LoggerScreen extends StatefulWidget {
   static Widget button(VoidCallback onTap) {
     return Container(
       decoration: BoxDecoration(
-        color: ColorConstants.loggerButton(),
+        color: PaletteColors.loggerButton(),
         boxShadow: [
           BoxShadow(
-            color: ColorConstants.loggerButtonShadow(),
+            color: PaletteColors.loggerButtonShadow(),
             blurRadius: 6.0,
           ),
         ],
@@ -20,7 +20,7 @@ class LoggerScreen extends StatefulWidget {
       child: CustomIconButton(
         content: Icon(
           Icons.settings,
-          color: ColorConstants.loggerButtonContent(),
+          color: PaletteColors.loggerButtonContent(),
         ),
         onTap: onTap,
         options: CustomButtonOptions(

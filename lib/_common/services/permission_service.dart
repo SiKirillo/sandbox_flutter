@@ -152,7 +152,7 @@ class _CameraPermissionBottomSheet extends StatelessWidget {
           CustomText(
             text: 'permissions.camera.camera_not_granted.description'.tr(),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: ColorConstants.textBlack().withValues(alpha: 0.5),
+              color: PaletteColors.textBlack().withValues(alpha: 0.5),
             ),
             textAlign: TextAlign.center,
             maxLines: 10,
@@ -222,7 +222,7 @@ class _LocationServiceDisabledBottomSheetState extends State<_LocationServiceDis
           CustomText(
             text: 'permissions.location.location_disabled.description'.tr(),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: ColorConstants.textBlack().withValues(alpha: 0.5),
+              color: PaletteColors.textBlack().withValues(alpha: 0.5),
             ),
             textAlign: TextAlign.center,
             maxLines: 10,
@@ -279,7 +279,7 @@ class _LocationPermissionBottomSheet extends StatelessWidget {
           CustomText(
             text: 'permissions.location.location_not_granted.description'.tr(),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: ColorConstants.textBlack().withValues(alpha: 0.5),
+              color: PaletteColors.textBlack().withValues(alpha: 0.5),
             ),
             textAlign: TextAlign.center,
             maxLines: 10,

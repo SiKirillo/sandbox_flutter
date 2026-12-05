@@ -47,7 +47,7 @@ class _CustomPopupMenuState extends State<CustomPopupMenu> {
         ImageConstants.chevronDown,
         height: 24.0,
         width: 24.0,
-        colorFilter: ColorFilter.mode(ColorConstants.popupMenuIcon(widget.type), BlendMode.srcIn),
+        colorFilter: ColorFilter.mode(PaletteColors.popupMenuIcon(widget.type), BlendMode.srcIn),
       ),
     );
   }
@@ -57,7 +57,7 @@ class _CustomPopupMenuState extends State<CustomPopupMenu> {
     return ClipRRect(
       borderRadius: BorderRadius.all(Radius.circular(16.0)),
       child: Material(
-        color: ColorConstants.transparent,
+        color: PaletteColors.transparent(),
         child: _DefaultPopupMenuButton<CustomPopupMenuItem>(
           enabled: widget.items.isNotEmpty,
           iconPadding: EdgeInsets.zero,
@@ -80,8 +80,8 @@ class _CustomPopupMenuState extends State<CustomPopupMenu> {
                     text: item.value,
                     style: (widget.textStyle ?? Theme.of(context).textTheme.bodyMedium)?.copyWith(
                       color: item.isImportant
-                          ? ColorConstants.popupMenuImportantText()
-                          : ColorConstants.popupMenuText(),
+                          ? PaletteColors.popupMenuImportantText()
+                          : PaletteColors.popupMenuText(),
                     ),
                   ),
                 ),
@@ -89,8 +89,8 @@ class _CustomPopupMenuState extends State<CustomPopupMenu> {
             }).toList();
           },
           onSelected: widget.onTap,
-          color: ColorConstants.popupMenuBG(),
-          shadowColor: ColorConstants.popupMenuShadow(),
+          color: PaletteColors.popupMenuBG(),
+          shadowColor: PaletteColors.popupMenuShadow(),
           splashRadius: SizeConstants.defaultButtonIconSize,
           tooltip: '',
           clipBehavior: Clip.hardEdge,

@@ -25,14 +25,14 @@ class _CameraPicturePreviewScreenState extends State<CameraPicturePreviewScreen>
         options: CustomAppBarOptions(
           contentPadding: EdgeInsets.fromLTRB(12.0, 0.0, 36.0, 0.0),
           contentStyle: Theme.of(context).appBarTheme.titleTextStyle?.copyWith(
-            color: ColorConstants.textWhite(),
+            color: PaletteColors.textWhite(),
           ),
-          backgroundColor: ColorConstants.cameraPreviewBG(),
-          iconColor: ColorConstants.textWhite(),
+          backgroundColor: PaletteColors.cameraPreviewBG(),
+          iconColor: PaletteColors.textWhite(),
         ),
       ),
       options: ScaffoldWrapperOptions(
-        backgroundColor: ColorConstants.cameraBG(),
+        backgroundColor: PaletteColors.cameraBG(),
       ),
       child: Stack(
         children: [

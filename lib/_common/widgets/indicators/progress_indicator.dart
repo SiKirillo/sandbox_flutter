@@ -23,7 +23,7 @@ class CustomProgressIndicator extends StatelessWidget {
       dimension: size ?? 16.0,
       child: CircularProgressIndicator(
         value: value,
-        color: color ?? ColorConstants.progressIndicator(),
+        color: color ?? PaletteColors.progressIndicator(),
         strokeWidth: 2.5,
       ),
     );
@@ -36,13 +36,13 @@ class CustomProgressIndicator extends StatelessWidget {
       width: iconSize,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: iconColor ?? ColorConstants.progressIndicatorBG(),
+        color: iconColor ?? PaletteColors.progressIndicatorBG(),
         boxShadow: [
           if (withShadow)
             BoxShadow(
               offset: Offset(0.0, iconSize * 0.25),
               blurRadius: iconSize * 0.5,
-              color: ColorConstants.progressIndicatorShadow(),
+              color: PaletteColors.progressIndicatorShadow(),
             ),
         ],
       ),

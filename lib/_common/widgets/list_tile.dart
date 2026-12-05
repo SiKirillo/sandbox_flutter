@@ -69,7 +69,7 @@ class CustomListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: ColorConstants.transparent,
+      color: PaletteColors.transparent(),
       child: AbsorbPointer(
         absorbing: isDisabled,
         child: InkWell(

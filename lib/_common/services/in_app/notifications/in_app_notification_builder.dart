@@ -142,7 +142,7 @@ class _InAppNotificationWidget extends StatelessWidget {
       return CustomText(
         text: notification?.message,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: ColorConstants.inAppNotificationText(),
+          color: PaletteColors.inAppNotificationText(),
         ),
         overflow: TextOverflow.clip,
         maxLines: 3,
@@ -207,7 +207,7 @@ class _InAppNotificationWidget extends StatelessWidget {
           right: 24.0,
         ),
         decoration: BoxDecoration(
-          color: ColorConstants.inAppNotificationBG(),
+          color: PaletteColors.inAppNotificationBG(),
           borderRadius: BorderRadius.all(Radius.circular(12.0)),
         ),
         child: _buildNotificationWidget(context),

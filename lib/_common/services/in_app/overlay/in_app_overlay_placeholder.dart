@@ -13,8 +13,8 @@ class InAppOverlayPlaceholder extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(12.0),
       decoration: BoxDecoration(
-        color: ColorConstants.overlayBG(),
-        border: Border.all(color: ColorConstants.overlayBorder()),
+        color: PaletteColors.overlayBG(),
+        border: Border.all(color: PaletteColors.overlayBorder()),
         borderRadius: BorderRadius.all(Radius.circular(12.0)),
       ),
       child: Row(
@@ -29,7 +29,7 @@ class InAppOverlayPlaceholder extends StatelessWidget {
               text: text ?? 'button.processing'.tr(),
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 fontWeight: FontWeight.w400,
-                color: ColorConstants.textGrey(),
+                color: PaletteColors.textGrey(),
               ),
               maxLines: 1,
               isVerticalCentered: false,

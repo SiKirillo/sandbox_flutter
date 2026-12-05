@@ -23,10 +23,10 @@ class CustomSlider extends StatelessWidget {
   SliderThemeData _getThemeData(BuildContext context) {
     if (type == CustomSliderType.rectangle) {
       return SliderTheme.of(context).copyWith(
-        activeTrackColor: ColorConstants.sliderTrackActive(),
-        inactiveTrackColor: ColorConstants.sliderTrackDisable(),
-        thumbColor: ColorConstants.sliderThumb(),
-        overlayColor: ColorConstants.sliderOverlay(),
+        activeTrackColor: PaletteColors.sliderTrackActive(),
+        inactiveTrackColor: PaletteColors.sliderTrackDisable(),
+        thumbColor: PaletteColors.sliderThumb(),
+        overlayColor: PaletteColors.sliderOverlay(),
         trackHeight: 16.0,
         thumbShape: RoundSliderThumbShape(enabledThumbRadius: 0.0, pressedElevation: 0.0),
         overlayShape: RoundSliderOverlayShape(overlayRadius: 12.0),
@@ -35,10 +35,10 @@ class CustomSlider extends StatelessWidget {
     }
 
     return SliderTheme.of(context).copyWith(
-      activeTrackColor: ColorConstants.sliderTrackActive(),
-      inactiveTrackColor: ColorConstants.sliderTrackDisable(),
-      thumbColor: ColorConstants.sliderThumb(),
-      overlayColor: ColorConstants.sliderOverlay(),
+      activeTrackColor: PaletteColors.sliderTrackActive(),
+      inactiveTrackColor: PaletteColors.sliderTrackDisable(),
+      thumbColor: PaletteColors.sliderThumb(),
+      overlayColor: PaletteColors.sliderOverlay(),
       trackHeight: 4.0,
       thumbShape: RoundSliderThumbShape(enabledThumbRadius: 8.0),
       overlayShape: RoundSliderOverlayShape(overlayRadius: 12.0),

@@ -22,13 +22,13 @@ class CustomNavigationBar extends StatelessWidget {
       height: SizeConstants.defaultNavigationBarSize + MediaQuery.viewPaddingOf(context).bottom,
       padding: EdgeInsets.only(bottom: MediaQuery.viewPaddingOf(context).bottom),
       decoration: BoxDecoration(
-        color: ColorConstants.navigationBarBG(type),
+        color: PaletteColors.navigationBarBG(type),
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(16.0),
         ),
         boxShadow: [
           BoxShadow(
-            color: ColorConstants.navigationBarShadow(),
+            color: PaletteColors.navigationBarShadow(),
             offset: Offset(0.0, 2.0),
             blurRadius: 4.0,
           ),
@@ -166,14 +166,14 @@ class _NavigationBarItemState extends State<_NavigationBarItem> with SingleTicke
               minWidth: 74.0,
             ),
             child: Container(
-              color: ColorConstants.transparent,
+              color: PaletteColors.transparent(),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _NavigationBarIcon(
                     animation: ColorTween(
-                      begin: ColorConstants.navigationBarDisable(widget.type),
-                      end: ColorConstants.navigationBarActive(widget.type),
+                      begin: PaletteColors.navigationBarDisable(widget.type),
+                      end: PaletteColors.navigationBarActive(widget.type),
                     ).animate(_animationController),
                     item: widget.item,
                   ),
@@ -184,13 +184,13 @@ class _NavigationBarItemState extends State<_NavigationBarItem> with SingleTicke
                         fontSize: 10.0,
                         fontWeight: FontWeight.w600,
                         height: 12.0 / 10.0,
-                        color: ColorConstants.navigationBarDisable(widget.type),
+                        color: PaletteColors.navigationBarDisable(widget.type),
                       ),
                       end: TextStyle(
                         fontSize: 10.0,
                         fontWeight: FontWeight.w600,
                         height: 12.0 / 10.0,
-                        color: ColorConstants.navigationBarActive(widget.type),
+                        color: PaletteColors.navigationBarActive(widget.type),
                       ),
                     ).animate(_animationController),
                     item: widget.item,

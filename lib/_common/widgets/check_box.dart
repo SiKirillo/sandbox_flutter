@@ -23,7 +23,7 @@ class CustomCheckBox extends StatelessWidget {
     return BoxDecoration(
       borderRadius: BorderRadius.circular(options.borderRadius),
       border: Border.all(
-        color: options.borderColor ?? ColorConstants.checkboxBorder(),
+        color: options.borderColor ?? PaletteColors.checkboxBorder(),
         width: options.borderWidth,
       ),
     );
@@ -37,7 +37,7 @@ class CustomCheckBox extends StatelessWidget {
         child: Center(
           child: CustomProgressIndicator.simple(
             size: 10.0,
-            color: options.tappedColor ?? ColorConstants.checkboxActive(),
+            color: options.tappedColor ?? PaletteColors.checkboxActive(),
           ),
         ),
       );
@@ -48,13 +48,13 @@ class CustomCheckBox extends StatelessWidget {
         key: const ValueKey('isTapped'),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(options.borderRadius),
-          color: options.tappedColor ?? ColorConstants.checkboxActive(),
+          color: options.tappedColor ?? PaletteColors.checkboxActive(),
         ),
         child: Center(
           child: Icon(
             Icons.check,
             size: options.checkIconSize,
-            color: options.checkColor ?? ColorConstants.checkboxCheck(),
+            color: options.checkColor ?? PaletteColors.checkboxCheck(),
           ),
         ),
       );

@@ -229,7 +229,7 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
     return Column(
       children: [
         Container(
-          color: ColorConstants.transparent,
+          color: PaletteColors.transparent(),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -340,14 +340,14 @@ class _OtpCodeInputTextFieldState extends State<_OtpCodeInputTextField> {
 
   TextStyle _getTextStyle() {
     final textStyle = Theme.of(context).inputDecorationTheme.labelStyle!.copyWith(
-      color: ColorConstants.textFieldText(),
+      color: PaletteColors.textFieldText(),
       decorationThickness: 0.0,
     );
 
     /// On disabled
     if (widget.isDisabled) {
       return textStyle.copyWith(
-        color: ColorConstants.textFieldTextDisable(),
+        color: PaletteColors.textFieldTextDisable(),
       );
     }
 

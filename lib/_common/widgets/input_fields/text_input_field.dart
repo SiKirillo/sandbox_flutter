@@ -145,14 +145,14 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
 
   TextStyle _getTextStyle() {
     final textStyle = Theme.of(context).inputDecorationTheme.labelStyle!.copyWith(
-      color: ColorConstants.textFieldText(),
+      color: PaletteColors.textFieldText(),
       decorationThickness: 0.0,
     );
 
     /// On disabled
     if (widget.isDisabled) {
       return textStyle.copyWith(
-        color: ColorConstants.textFieldTextDisable(),
+        color: PaletteColors.textFieldTextDisable(),
       );
     }
 
@@ -169,21 +169,21 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
     /// On disabled
     if (widget.isDisabled) {
       return textStyle.copyWith(
-        color: ColorConstants.textFieldTextDisable(),
+        color: PaletteColors.textFieldTextDisable(),
       );
     }
 
     /// On error
     if (isLabelShown && widget.errorText != null) {
       return textStyle.copyWith(
-        color: ColorConstants.textFieldBorderError(),
+        color: PaletteColors.textFieldBorderError(),
       );
     }
 
     /// On focused
     if (isLabelShown && _isFocused) {
       return textStyle.copyWith(
-        color: ColorConstants.textFieldBorderFocused(),
+        color: PaletteColors.textFieldBorderFocused(),
       );
     }
 
@@ -200,28 +200,28 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
   Color _getIconColor({bool isProtected = false, bool isProcessing = false}) {
     /// On disabled
     if (widget.isDisabled) {
-      return ColorConstants.textFieldIconDisable();
+      return PaletteColors.textFieldIconDisable();
     }
 
     /// On disabled protected
     if (isProtected) {
       return _isProtected
-          ? ColorConstants.textFieldIcon()
-          : ColorConstants.textFieldIconActive();
+          ? PaletteColors.textFieldIcon()
+          : PaletteColors.textFieldIconActive();
     }
 
     /// On error
     if (widget.errorText != null) {
-      return ColorConstants.textFieldIconError();
+      return PaletteColors.textFieldIconError();
     }
 
     /// On focused processing
     if (isProcessing && widget.isProcessing && _isFocused) {
-      return ColorConstants.textFieldBorderFocused();
+      return PaletteColors.textFieldBorderFocused();
     }
 
     /// On focused & default
-    return ColorConstants.textFieldIconActive();
+    return PaletteColors.textFieldIconActive();
   }
 
   Widget? _buildLabelWidget() {
@@ -236,8 +236,8 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
               style: TextStyle(
                 height: 1.0,
                 color: widget.isDisabled
-                    ? ColorConstants.textFieldIconDisable()
-                    : ColorConstants.textFieldIconError(),
+                    ? PaletteColors.textFieldIconDisable()
+                    : PaletteColors.textFieldIconError(),
               ),
             ),
         ],
@@ -355,7 +355,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
               prefixIcon: _buildPrefixIconWidget(),
               suffixIcon: _buildSuffixIconWidget(),
               isDense: true,
-              fillColor: ColorConstants.textFieldBG(),
+              fillColor: PaletteColors.textFieldBG(),
               prefixIconConstraints: BoxConstraints(
                 minHeight: SizeConstants.defaultButtonIconSize,
               ),
@@ -577,7 +577,7 @@ class _TextInputFieldErrorState extends State<_TextInputFieldError> with SingleT
                 child: Container(
                   padding: EdgeInsets.all(12.0),
                   decoration: BoxDecoration(
-                    color: ColorConstants.textFieldTextErrorBG(),
+                    color: PaletteColors.textFieldTextErrorBG(),
                     borderRadius: BorderRadius.all(Radius.circular(8.0)),
                   ),
                   child: Row(

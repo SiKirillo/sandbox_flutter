@@ -40,33 +40,33 @@ class CustomButton extends StatelessWidget {
       case CustomButtonVariant.filled:
         return BoxDecoration(
           color: options.color ?? (isDisabled
-              ? ColorConstants.buttonDisable()
-              : ColorConstants.button(options.type)),
+              ? PaletteColors.buttonDisable()
+              : PaletteColors.button(options.type)),
           borderRadius: options.borderRadius,
         );
 
       case CustomButtonVariant.outline:
         return BoxDecoration(
-          color: isDisabled ? ColorConstants.buttonTextDisable() : null,
+          color: isDisabled ? PaletteColors.buttonTextDisable() : null,
           border: isDisabled
               ? null
-              : Border.all(color: options.color ?? ColorConstants.buttonOutline()),
+              : Border.all(color: options.color ?? PaletteColors.buttonOutline()),
           borderRadius: options.borderRadius,
         );
 
       case CustomButtonVariant.small:
         return BoxDecoration(
           color: options.color ?? (isDisabled
-              ? ColorConstants.buttonSmallDisable()
-              : ColorConstants.buttonSmall(options.type)),
+              ? PaletteColors.buttonSmallDisable()
+              : PaletteColors.buttonSmall(options.type)),
           borderRadius: options.borderRadius,
         );
 
       case CustomButtonVariant.text:
         return BoxDecoration(
           color: isDisabled
-              ? ColorConstants.buttonTextDisable()
-              : ColorConstants.buttonText(),
+              ? PaletteColors.buttonTextDisable()
+              : PaletteColors.buttonText(),
           borderRadius: options.borderRadius,
         );
     }
@@ -75,16 +75,16 @@ class CustomButton extends StatelessWidget {
   Color _getSplashColor() {
     switch (variant) {
       case CustomButtonVariant.filled:
-        return options.splashColor ?? ColorConstants.buttonSplash(options.type);
+        return options.splashColor ?? PaletteColors.buttonSplash(options.type);
 
       case CustomButtonVariant.outline:
-        return options.splashColor ?? ColorConstants.buttonOutlineSplash();
+        return options.splashColor ?? PaletteColors.buttonOutlineSplash();
 
       case CustomButtonVariant.small:
-        return options.splashColor ?? ColorConstants.buttonSmallSplash(options.type);
+        return options.splashColor ?? PaletteColors.buttonSmallSplash(options.type);
 
       case CustomButtonVariant.text:
-        return options.splashColor ?? ColorConstants.buttonTextSplash();
+        return options.splashColor ?? PaletteColors.buttonTextSplash();
     }
   }
 
@@ -94,26 +94,26 @@ class CustomButton extends StatelessWidget {
       switch (variant) {
         case CustomButtonVariant.filled:
           contentColor = options.color ?? (isDisabled
-              ? ColorConstants.buttonContentDisable()
-              : ColorConstants.buttonContent(options.type));
+              ? PaletteColors.buttonContentDisable()
+              : PaletteColors.buttonContent(options.type));
           break;
 
         case CustomButtonVariant.outline:
           contentColor = isDisabled
-              ? ColorConstants.buttonContentDisable()
-              : options.color ?? ColorConstants.buttonContentBlue();
+              ? PaletteColors.buttonContentDisable()
+              : options.color ?? PaletteColors.buttonContentBlue();
           break;
 
         case CustomButtonVariant.small:
           contentColor = isDisabled
-              ? ColorConstants.buttonContentDisable()
-              : ColorConstants.buttonSmallContent(options.type);
+              ? PaletteColors.buttonContentDisable()
+              : PaletteColors.buttonSmallContent(options.type);
           break;
 
         case CustomButtonVariant.text:
           contentColor = isDisabled
-              ? ColorConstants.buttonContentDisable()
-              : options.color ?? ColorConstants.buttonContentBlue();
+              ? PaletteColors.buttonContentDisable()
+              : options.color ?? PaletteColors.buttonContentBlue();
           break;
       }
 

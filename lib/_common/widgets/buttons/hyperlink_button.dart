@@ -17,9 +17,9 @@ class CustomHyperlinkButton extends StatelessWidget {
   Widget _buildContentWidget(BuildContext context) {
     if (content is String) {
       final textStyle = options.textStyle ?? Theme.of(context).textTheme.displaySmall?.copyWith(
-        color: ColorConstants.buttonHyperlink(),
+        color: PaletteColors.buttonHyperlink(),
         decoration: TextDecoration.underline,
-        decorationColor: ColorConstants.buttonHyperlink(),
+        decorationColor: PaletteColors.buttonHyperlink(),
       );
 
       return CustomText(

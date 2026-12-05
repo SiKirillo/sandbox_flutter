@@ -49,7 +49,7 @@ class DialogWrapper extends StatelessWidget {
       return CustomText(
         text: description!,
         style: options.descriptionStyle ?? Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: ColorConstants.textBlack().withValues(alpha: 0.5),
+          color: PaletteColors.textBlack().withValues(alpha: 0.5),
         ),
         textAlign: TextAlign.center,
         maxLines: 5,
@@ -125,7 +125,7 @@ class DialogWrapper extends StatelessWidget {
             width: 32.0,
             margin: EdgeInsets.only(top: 4.0),
             decoration: BoxDecoration(
-              color: ColorConstants.bottomSheetScrollTab(),
+              color: PaletteColors.bottomSheetScrollTab(),
               borderRadius: BorderRadius.all(Radius.circular(3.0)),
             ),
           ),

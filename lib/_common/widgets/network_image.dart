@@ -82,7 +82,7 @@ class _CustomNetworkImageState extends State<CustomNetworkImage> {
                 height: widget.placeholderHeight,
                 width: widget.placeholderWidth,
                 decoration: BoxDecoration(
-                  color: ColorConstants.textFieldBorder(),
+                  color: PaletteColors.textFieldBorder(),
                   borderRadius: widget.borderRadius,
                 ),
               );
@@ -105,7 +105,7 @@ class _CustomNetworkImageState extends State<CustomNetworkImage> {
             height: widget.placeholderHeight,
             width: widget.placeholderWidth,
             decoration: BoxDecoration(
-              color: ColorConstants.textFieldBorder(),
+              color: PaletteColors.textFieldBorder(),
               borderRadius: widget.borderRadius,
             ),
           ),

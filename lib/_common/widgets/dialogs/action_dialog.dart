@@ -124,24 +124,24 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
 
     /// Without color
     if (!isAction) {
-      return ColorConstants.dialogCancel();
+      return PaletteColors.dialogCancel();
     }
 
     /// Critical
     if (widget.isCriticalAction) {
-      return ColorConstants.dialogAction();
+      return PaletteColors.dialogAction();
     }
 
     /// Default
     switch (widget.type) {
       case CustomActionDialogType.error:
-        return ColorConstants.dialogAction();
+        return PaletteColors.dialogAction();
 
       case CustomActionDialogType.info:
-        return ColorConstants.dialogInfo();
+        return PaletteColors.dialogInfo();
 
       case CustomActionDialogType.none:
-        return ColorConstants.dialogCancel();
+        return PaletteColors.dialogCancel();
     }
   }
 
@@ -276,7 +276,7 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
     return TextButton(
       onPressed: onTap,
       style: ButtonStyle(
-        overlayColor: WidgetStateColor.resolveWith((states) => ColorConstants.transparent),
+        overlayColor: WidgetStateColor.resolveWith((states) => PaletteColors.transparent()),
       ),
       child: CustomText(
         text: text,
