@@ -1,146 +1,174 @@
 part of '../../common.dart';
 
-enum CustomButtonVariant {
+enum CustomButtonType {
   filled,
-  outline,
-  small,
+  bordered,
+  icon,
   text,
 }
 
-enum CustomButtonType {
-  blue,
-  white,
-  appbar,
-  attention,
+enum CustomButtonVariant {
+  primary, // green
+  secondary, // default
+  warning, // alarm
 }
 
 /// Styled button with [content], [onTap], [variant], and [CustomButtonOptions]; supports disabled/expanded.
 class CustomButton extends StatelessWidget {
-  final dynamic content;
-  final VoidCallback onTap;
+  final Object content;
   final CustomButtonOptions options;
-  final CustomButtonVariant variant;
+  final CustomButtonType type;
   final bool isExpanded;
   final bool isDisabled;
+  final bool isLoading;
+  final VoidCallback onTap;
 
   const CustomButton({
     super.key,
     required this.content,
-    required this.onTap,
     this.options = const CustomButtonOptions(),
-    this.variant = CustomButtonVariant.filled,
+    this.type = CustomButtonType.filled,
     this.isExpanded = true,
     this.isDisabled = false,
+    this.isLoading = false,
+    required this.onTap,
+  }) : assert(content is Widget || content is String);
+
+  const CustomButton.icon({
+    super.key,
+    required this.content,
+    this.options = const CustomButtonOptions(size: 48.0, borderRadius: BorderRadius.all(Radius.circular(48.0))),
+    this.type = CustomButtonType.icon,
+    this.isExpanded = false,
+    this.isDisabled = false,
+    this.isLoading = false,
+    required this.onTap,
+  }) : assert(content is Widget || content is String);
+
+  const CustomButton.text({
+    super.key,
+    required this.content,
+    this.options = const CustomButtonOptions(height: 32.0, padding: EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0)),
+    this.type = CustomButtonType.text,
+    this.isExpanded = false,
+    this.isDisabled = false,
+    this.isLoading = false,
+    required this.onTap,
   }) : assert(content is Widget || content is String);
 
   BoxDecoration _getButtonDecoration(BuildContext context) {
-    if (options.decoration != null) return options.decoration!;
-
-    switch (variant) {
-      case CustomButtonVariant.filled:
-        return BoxDecoration(
-          color: options.color ?? (isDisabled
-              ? PaletteColors.buttonDisable()
-              : PaletteColors.button(options.type)),
-          borderRadius: options.borderRadius,
-        );
-
-      case CustomButtonVariant.outline:
-        return BoxDecoration(
-          color: isDisabled ? PaletteColors.buttonTextDisable() : null,
-          border: isDisabled
-              ? null
-              : Border.all(color: options.color ?? PaletteColors.buttonOutline()),
-          borderRadius: options.borderRadius,
-        );
-
-      case CustomButtonVariant.small:
-        return BoxDecoration(
-          color: options.color ?? (isDisabled
-              ? PaletteColors.buttonSmallDisable()
-              : PaletteColors.buttonSmall(options.type)),
-          borderRadius: options.borderRadius,
-        );
-
-      case CustomButtonVariant.text:
-        return BoxDecoration(
-          color: isDisabled
-              ? PaletteColors.buttonTextDisable()
-              : PaletteColors.buttonText(),
-          borderRadius: options.borderRadius,
-        );
+    if (options.decoration != null) {
+      return options.decoration!;
     }
-  }
 
-  Color _getSplashColor() {
-    switch (variant) {
-      case CustomButtonVariant.filled:
-        return options.splashColor ?? PaletteColors.buttonSplash(options.type);
+    switch (type) {
+      case CustomButtonType.filled:
+        return BoxDecoration(
+          color: options.backgroundColor ?? PaletteColors.button(options.variant),
+          borderRadius: options.borderRadius,
+          boxShadow: options.boxShadow,
+        );
 
-      case CustomButtonVariant.outline:
-        return options.splashColor ?? PaletteColors.buttonOutlineSplash();
+      case CustomButtonType.bordered:
+        return BoxDecoration(
+          color: options.backgroundColor ?? PaletteColors.transparent(),
+          border: Border.all(color: options.borderColor ?? PaletteColors.buttonBorder()),
+          borderRadius: options.borderRadius,
+          boxShadow: options.boxShadow,
+        );
 
-      case CustomButtonVariant.small:
-        return options.splashColor ?? PaletteColors.buttonSmallSplash(options.type);
-
-      case CustomButtonVariant.text:
-        return options.splashColor ?? PaletteColors.buttonTextSplash();
+      default:
+        return BoxDecoration(
+          color: options.backgroundColor ?? PaletteColors.transparent(),
+          borderRadius: options.borderRadius,
+          boxShadow: options.boxShadow,
+        );
     }
   }
 
   Widget _buildContentWidget(BuildContext context) {
     if (content is String) {
       final Color contentColor;
-      switch (variant) {
-        case CustomButtonVariant.filled:
-          contentColor = options.color ?? (isDisabled
-              ? PaletteColors.buttonContentDisable()
-              : PaletteColors.buttonContent(options.type));
-          break;
-
-        case CustomButtonVariant.outline:
-          contentColor = isDisabled
-              ? PaletteColors.buttonContentDisable()
-              : options.color ?? PaletteColors.buttonContentBlue();
-          break;
-
-        case CustomButtonVariant.small:
-          contentColor = isDisabled
-              ? PaletteColors.buttonContentDisable()
-              : PaletteColors.buttonSmallContent(options.type);
-          break;
-
-        case CustomButtonVariant.text:
-          contentColor = isDisabled
-              ? PaletteColors.buttonContentDisable()
-              : options.color ?? PaletteColors.buttonContentBlue();
+      switch (type) {
+        default:
+          contentColor = options.contentColor ?? PaletteColors.buttonContent(options.variant);
           break;
       }
 
-      final textStyle = options.textStyle ?? Theme.of(context).textTheme.displayMedium?.copyWith(
-        color: contentColor,
-        fontSize: variant == CustomButtonVariant.small ? 13.0 : null,
-        height: variant == CustomButtonVariant.small ? 16.0 / 13.0 : null,
-      );
-
       return CustomText(
-        text: content,
-        style: textStyle,
-        maxLines: 1,
-        isVerticalCentered: false,
+        text: content as String,
+        style: options.textStyle ?? TextTypography.medium18().copyWith(height: 1.0, color: contentColor),
+        textAlign: TextAlign.center,
+        /// Without this text takes the full max width from parent constraints.
+        // textWidthBasis: hugContent ? TextWidthBasis.longestLine : null,
+        maxLines: 3,
+        isVerticalCentered: true,
       );
     }
 
-    return content;
+    if (content is Widget) return content as Widget;
+    throw ArgumentError.value(
+      content,
+      'content',
+      'Expected String or Widget',
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    /// TODO: remove old version
+    // final height = options.size ?? options.height;
+    // final explicitWidth = options.size ?? options.width;
+    // final hugContent = !isExpanded && explicitWidth == null;
+    // final width = isExpanded ? double.maxFinite : explicitWidth;
+
+    // Widget button = Stack(
+    //   children: [
+    //     Positioned.fill(child: DecoratedBox(decoration: _getButtonDecoration(context))),
+    //     Material(
+    //       color: Colors.transparent,
+    //       borderRadius: options.borderRadius,
+    //       child: InkWell(
+    //         onTap: onTap,
+    //         borderRadius: options.borderRadius,
+    //         splashColor: options.splashColor,
+    //         child: Container(
+    //           height: height,
+    //           width: width,
+    //           padding: options.padding,
+    //           alignment: options.contentAlignment,
+    //           child: isLoading
+    //               ? CustomProgressIndicator.circle(
+    //             size: options.progressSize,
+    //             color: options.contentColor ?? PaletteColors.buttonContent(options.buttonTheme),
+    //           )
+    //               : _buildContentWidget(context, hugContent: hugContent),
+    //         ),
+    //       ),
+    //     ),
+    //   ],
+    // );
+    //
+    // /// Text/Widget content otherwise expands to max width; IntrinsicWidth
+    // /// sizes to content, Align(widthFactor) reports that size even under stretch.
+    // if (hugContent) {
+    //   button = Align(widthFactor: 1, child: IntrinsicWidth(child: button));
+    // }
+    //
+    // return AbsorbPointer(
+    //   absorbing: isDisabled,
+    //   child: OpacityWrapper(isOpaque: isDisabled, opacity: 0.75, child: button),
+    // );
+
+    final isIcon = type == CustomButtonType.icon;
+    final height = isIcon ? options.size : options.height;
+    final width = isExpanded ? double.maxFinite : (isIcon ? options.size : options.width);
+
     return AbsorbPointer(
       absorbing: isDisabled,
       child: Container(
-        height: options.height,
-        width: isExpanded ? double.maxFinite : options.width,
+        height: height,
+        width: width,
         constraints: options.constraints,
         decoration: _getButtonDecoration(context),
         child: TextButton(
@@ -149,7 +177,7 @@ class CustomButton extends StatelessWidget {
             padding: options.padding,
             minimumSize: Size.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            foregroundColor: _getSplashColor(),
+            // foregroundColor: _getSplashColor(),
             shape: RoundedRectangleBorder(
               borderRadius: options.borderRadius,
             ),
@@ -161,135 +189,34 @@ class CustomButton extends StatelessWidget {
   }
 }
 
-/// Thin wrapper for outline style; delegates to [CustomButton] with [CustomButtonVariant.outline].
-class CustomOutlineButton extends StatelessWidget {
-  final dynamic content;
-  final VoidCallback onTap;
-  final CustomButtonOptions options;
-  final bool isExpanded;
-  final bool isDisabled;
-
-  const CustomOutlineButton({
-    super.key,
-    required this.content,
-    required this.onTap,
-    this.options = const CustomButtonOptions(),
-    this.isExpanded = true,
-    this.isDisabled = false,
-  }) : assert(content is Widget || content is String);
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomButton(
-      content: content,
-      onTap: onTap,
-      options: options,
-      variant: CustomButtonVariant.outline,
-      isExpanded: isExpanded,
-      isDisabled: isDisabled,
-    );
-  }
-}
-
-/// Thin wrapper for small style; delegates to [CustomButton] with [CustomButtonVariant.small].
-class CustomSmallButton extends StatelessWidget {
-  final dynamic content;
-  final VoidCallback onTap;
-  final CustomButtonOptions options;
-  final CustomButtonType type;
-  final bool isExpanded;
-  final bool isDisabled;
-
-  const CustomSmallButton({
-    super.key,
-    required this.content,
-    required this.onTap,
-    this.options = const CustomButtonOptions(
-      height: 32.0,
-      padding: EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-    ),
-    this.type = CustomButtonType.white,
-    this.isExpanded = false,
-    this.isDisabled = false,
-  }) : assert(content is Widget || content is String);
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomButton(
-      content: content,
-      onTap: onTap,
-      options: CustomButtonOptions(
-        height: options.height,
-        width: options.width,
-        constraints: options.constraints,
-        padding: options.padding,
-        borderRadius: options.borderRadius,
-        decoration: options.decoration,
-        color: options.color,
-        splashColor: options.splashColor,
-        textStyle: options.textStyle,
-        type: type,
-      ),
-      variant: CustomButtonVariant.small,
-      isExpanded: isExpanded,
-      isDisabled: isDisabled,
-    );
-  }
-}
-
-/// Thin wrapper for text style; delegates to [CustomButton] with [CustomButtonVariant.text].
-class CustomTextButton extends StatelessWidget {
-  final dynamic content;
-  final VoidCallback onTap;
-  final CustomButtonOptions options;
-  final bool isExpanded;
-  final bool isDisabled;
-
-  const CustomTextButton({
-    super.key,
-    required this.content,
-    required this.onTap,
-    this.options = const CustomButtonOptions(),
-    this.isExpanded = true,
-    this.isDisabled = false,
-  }) : assert(content is Widget || content is String);
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomButton(
-      content: content,
-      onTap: onTap,
-      options: options,
-      variant: CustomButtonVariant.text,
-      isExpanded: isExpanded,
-      isDisabled: isDisabled,
-    );
-  }
-}
-
 class CustomButtonOptions {
   final double? height, width;
   final double? size;
+  final double progressSize;
   final BoxConstraints? constraints;
   final EdgeInsets padding;
   final BorderRadiusGeometry borderRadius;
   final BoxDecoration? decoration;
-  final Color? color, splashColor;
+  final Color? backgroundColor, contentColor, borderColor, splashColor;
+  final List<BoxShadow>? boxShadow;
   final TextStyle? textStyle;
-  final CustomButtonType type;
+  final CustomButtonVariant variant;
 
   const CustomButtonOptions({
     this.height = SizeConstants.defaultButtonHeight,
     this.width,
     this.size = SizeConstants.defaultButtonIconSize,
+    this.progressSize = 20.0,
     this.constraints,
     this.padding = const EdgeInsets.fromLTRB(20.0, 0.0, 20.0, 0.0),
     this.borderRadius = const BorderRadius.all(Radius.circular(12.0)),
     this.decoration,
-    this.color,
+    this.backgroundColor,
+    this.contentColor,
+    this.borderColor,
     this.splashColor,
+    this.boxShadow,
     this.textStyle,
-    this.type = CustomButtonType.blue,
+    this.variant = CustomButtonVariant.primary,
   });
 }

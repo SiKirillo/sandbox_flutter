@@ -1,23 +1,23 @@
 part of '../../common.dart';
 
 class DialogWrapper extends StatelessWidget {
-  final dynamic label, description;
-  final Function(bool, dynamic)? onPopInvoked;
+  final Object? label, description;
   final VoidCallback? onClose;
   final DialogWrapperOptions options;
   final bool isProcessing;
   final bool isDisabled;
+  final Function(bool, dynamic)? onPopInvoked;
   final Widget child;
 
   const DialogWrapper({
     super.key,
     this.label,
     this.description,
-    this.onPopInvoked,
     this.onClose,
     this.options = const DialogWrapperOptions(),
     this.isProcessing = false,
     this.isDisabled = false,
+    this.onPopInvoked,
     required this.child,
   })  : assert(label is String || label is Widget || label == null),
         assert(description is String || description is Widget || description == null);
@@ -34,20 +34,25 @@ class DialogWrapper extends StatelessWidget {
   Widget? _buildLabelWidget(BuildContext context) {
     if (label is String) {
       return CustomText(
-        text: label!,
+        text: label as String,
         style: options.labelStyle ?? Theme.of(context).textTheme.headlineSmall,
         textAlign: TextAlign.center,
         maxLines: 2,
       );
     }
 
-    return label;
+    if (label is Widget) return label as Widget;
+    throw ArgumentError.value(
+      label,
+      'label',
+      'Expected String, Widget or null',
+    );
   }
 
   Widget? _buildDescriptionWidget(BuildContext context) {
     if (description is String) {
       return CustomText(
-        text: description!,
+        text: description as String,
         style: options.descriptionStyle ?? Theme.of(context).textTheme.bodyMedium?.copyWith(
           color: PaletteColors.textBlack().withValues(alpha: 0.5),
         ),
@@ -56,7 +61,12 @@ class DialogWrapper extends StatelessWidget {
       );
     }
 
-    return description;
+    if (description is Widget) return description as Widget;
+    throw ArgumentError.value(
+      description,
+      'description',
+      'Expected String, Widget or null',
+    );
   }
 
   Widget _buildDialogWidget(BuildContext context) {

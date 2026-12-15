@@ -183,7 +183,7 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
               );
 
               return Center(
-                child: CustomIconButton(
+                child: CustomButton.icon(
                   content: Icon(
                     Icons.refresh,
                     size: 40.0,

@@ -1,6 +1,6 @@
 part of '../../common.dart';
 
-/// Generic deep-link match result for [DeepLinkHost].
+/// Generic deep-link match result for [DeepLinkService].
 class DeepLinkMatch {
   final Uri uri;
   final String? id;

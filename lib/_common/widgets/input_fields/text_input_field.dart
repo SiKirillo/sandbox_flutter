@@ -144,7 +144,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
   }
 
   TextStyle _getTextStyle() {
-    final textStyle = Theme.of(context).inputDecorationTheme.labelStyle!.copyWith(
+    final textStyle = TextTypography.regular16().copyWith(
       color: PaletteColors.textFieldText(),
       decorationThickness: 0.0,
     );
@@ -152,7 +152,14 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
     /// On disabled
     if (widget.isDisabled) {
       return textStyle.copyWith(
-        color: PaletteColors.textFieldTextDisable(),
+        color: PaletteColors.textFieldTextHint(),
+      );
+    }
+
+    /// On error
+    if (widget.errorText != null) {
+      return textStyle.copyWith(
+        color: PaletteColors.textFieldError(),
       );
     }
 
@@ -161,29 +168,29 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
 
   TextStyle _getLabelTextStyle() {
     final isLabelShown = widget.controller.text.isNotEmpty || _isFocused;
-    final textStyle = Theme.of(context).inputDecorationTheme.labelStyle!.copyWith(
-      color: Theme.of(context).inputDecorationTheme.labelStyle!.color,
+    final textStyle = TextTypography.regular16().copyWith(
+      color: PaletteColors.textFieldText(),
       decorationThickness: 0.0,
     );
 
     /// On disabled
     if (widget.isDisabled) {
       return textStyle.copyWith(
-        color: PaletteColors.textFieldTextDisable(),
+        color: PaletteColors.textFieldTextHint(),
       );
     }
 
     /// On error
     if (isLabelShown && widget.errorText != null) {
       return textStyle.copyWith(
-        color: PaletteColors.textFieldBorderError(),
+        color: PaletteColors.textFieldError(),
       );
     }
 
     /// On focused
     if (isLabelShown && _isFocused) {
       return textStyle.copyWith(
-        color: PaletteColors.textFieldBorderFocused(),
+        color: PaletteColors.textFieldFocused(),
       );
     }
 
@@ -191,8 +198,8 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
   }
 
   TextStyle _getHintTextStyle() {
-    return Theme.of(context).inputDecorationTheme.hintStyle!.copyWith(
-      color: Theme.of(context).inputDecorationTheme.labelStyle!.color,
+    return TextTypography.regular16().copyWith(
+      color: PaletteColors.textFieldTextHint(),
       decorationThickness: 0.0,
     );
   }
@@ -200,28 +207,41 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
   Color _getIconColor({bool isProtected = false, bool isProcessing = false}) {
     /// On disabled
     if (widget.isDisabled) {
-      return PaletteColors.textFieldIconDisable();
+      return PaletteColors.textFieldTextHint();
     }
 
-    /// On disabled protected
+    /// On protected toggle
     if (isProtected) {
-      return _isProtected
-          ? PaletteColors.textFieldIcon()
-          : PaletteColors.textFieldIconActive();
+      return _isProtected ? PaletteColors.textFieldTextHint() : PaletteColors.textFieldText();
     }
 
     /// On error
     if (widget.errorText != null) {
-      return PaletteColors.textFieldIconError();
+      return PaletteColors.textFieldError();
     }
 
     /// On focused processing
     if (isProcessing && widget.isProcessing && _isFocused) {
-      return PaletteColors.textFieldBorderFocused();
+      return PaletteColors.textFieldFocused();
     }
 
     /// On focused & default
-    return PaletteColors.textFieldIconActive();
+    return PaletteColors.textFieldTextHint();
+  }
+
+  InputBorder _getBorderDecoration({bool isFocused = false, bool isDisabled = false}) {
+    Color? color;
+    if (isDisabled) color ??= PaletteColors.textField();
+    if (widget.errorText != null) color ??= PaletteColors.textFieldError();
+    if (isFocused) color ??= PaletteColors.textFieldFocused();
+
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.all(Radius.circular(16.0)),
+      borderSide: BorderSide(
+        width: 1.0,
+        color: color ?? PaletteColors.textField(),
+      ),
+    );
   }
 
   Widget? _buildLabelWidget() {
@@ -236,8 +256,8 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
               style: TextStyle(
                 height: 1.0,
                 color: widget.isDisabled
-                    ? PaletteColors.textFieldIconDisable()
-                    : PaletteColors.textFieldIconError(),
+                    ? PaletteColors.textFieldTextHint()
+                    : PaletteColors.textFieldRequired(),
               ),
             ),
         ],
@@ -258,8 +278,8 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
   }
 
   Widget? _buildSuffixIconWidget() {
-    final textStyle = Theme.of(context).inputDecorationTheme.labelStyle;
-    final suffixIconBottomPadding = (textStyle?.fontSize ?? 0.0) * (textStyle?.height ?? 0.0);
+    final textStyle = _getTextStyle();
+    final suffixIconBottomPadding = (textStyle.fontSize ?? 0.0) * (textStyle.height ?? 0.0);
 
     return Padding(
       padding: EdgeInsets.only(
@@ -272,7 +292,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           if (widget.options.withClearButton && !_isFieldEmpty && _isFocused)
-            CustomIconButton(
+            CustomButton.icon(
               content: SvgPicture.asset(
                 ImageConstants.closeCircle,
                 height: 16.0,
@@ -286,7 +306,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
             ),
           if (widget.isValidField) ...[
             SizedBox(width: 4.0),
-            CustomIconButton(
+            CustomButton.icon(
               content: SvgPicture.asset(
                 ImageConstants.check,
                 height: 16.0,
@@ -310,7 +330,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
           if (widget.isProtectedField) ...[
             if (widget.options.withClearButton && !_isFieldEmpty && _isFocused)
               SizedBox(width: 4.0),
-            CustomIconButton(
+            CustomButton.icon(
               content: SvgPicture.asset(
                 ImageConstants.eye,
                 height: 16.0,
@@ -355,25 +375,18 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
               prefixIcon: _buildPrefixIconWidget(),
               suffixIcon: _buildSuffixIconWidget(),
               isDense: true,
-              fillColor: PaletteColors.textFieldBG(),
+              fillColor: PaletteColors.textField(),
+              contentPadding: SizeConstants.defaultTextInputPadding,
               prefixIconConstraints: BoxConstraints(
                 minHeight: SizeConstants.defaultButtonIconSize,
               ),
               suffixIconConstraints: BoxConstraints(
                 minHeight: SizeConstants.defaultButtonIconSize,
               ),
-              border: Theme.of(context).inputDecorationTheme.border,
-              enabledBorder: widget.errorText != null
-                  ? Theme.of(context).inputDecorationTheme.errorBorder
-                  : Theme.of(context).inputDecorationTheme.border?.copyWith(
-                      borderSide: BorderSide(
-                        color: Colors.white.withValues(alpha: 0.1),
-                      ),
-                    ),
-              focusedBorder: widget.errorText != null
-                  ? Theme.of(context).inputDecorationTheme.errorBorder
-                  : null,
-              disabledBorder: Theme.of(context).inputDecorationTheme.disabledBorder,
+              border: _getBorderDecoration(),
+              enabledBorder: _getBorderDecoration(),
+              focusedBorder: _getBorderDecoration(isFocused: true),
+              disabledBorder: _getBorderDecoration(isDisabled: true),
             ),
             inputFormatters: [
               ...widget.formatters ?? [],
@@ -383,9 +396,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
                 UncommonSymbolsInputFormatter(),
               LengthLimitingTextInputFormatter(widget.options.maxLength),
             ],
-            cursorColor: widget.errorText != null
-                ? Theme.of(context).inputDecorationTheme.errorBorder?.borderSide.color
-                : Theme.of(context).inputDecorationTheme.focusedBorder?.borderSide.color,
+            cursorColor: _getBorderDecoration(isFocused: true).borderSide.color,
             cursorWidth: 1.0,
             cursorOpacityAnimates: !kIsWeb,
             maxLengthEnforcement: widget.options.maxLengthEnforcement,
@@ -464,7 +475,9 @@ class _TextInputFieldHelperState extends State<_TextInputFieldHelper> with Singl
     if (_helperText != null && _helperText != '') {
       return CustomText(
         text: _helperText!,
-        style: Theme.of(context).inputDecorationTheme.helperStyle,
+        style: TextTypography.regular14().copyWith(
+          color: PaletteColors.textFieldTextHint(),
+        ),
         maxLines: Theme.of(context).inputDecorationTheme.helperMaxLines,
       );
     }
@@ -550,7 +563,9 @@ class _TextInputFieldErrorState extends State<_TextInputFieldError> with SingleT
     if (_errorText != null && _errorText != '') {
       return CustomText(
         text: _errorText!,
-        style: Theme.of(context).inputDecorationTheme.errorStyle,
+        style: TextTypography.regular14().copyWith(
+          color: PaletteColors.notificationContent(InAppNotificationType.warning),
+        ),
         maxLines: Theme.of(context).inputDecorationTheme.errorMaxLines,
         isVerticalCentered: false,
       );
@@ -577,8 +592,8 @@ class _TextInputFieldErrorState extends State<_TextInputFieldError> with SingleT
                 child: Container(
                   padding: EdgeInsets.all(12.0),
                   decoration: BoxDecoration(
-                    color: PaletteColors.textFieldTextErrorBG(),
-                    borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                    color: PaletteColors.textFieldError(),
+                    borderRadius: BorderRadius.all(Radius.circular(16.0)),
                   ),
                   child: Row(
                     children: [

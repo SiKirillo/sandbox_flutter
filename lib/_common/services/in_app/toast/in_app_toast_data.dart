@@ -3,8 +3,8 @@ part of 'in_app_toast_provider.dart';
 class InAppToastData {
   final int id;
   final ValueKey<String> key;
-  final dynamic label;
-  final dynamic description;
+  final Object? label;
+  final Object description;
   final String? actionText;
   final VoidCallback? onAction;
 
@@ -20,8 +20,8 @@ class InAppToastData {
 
   factory InAppToastData.custom({
     required ValueKey<String> key,
-    dynamic label,
-    required dynamic description,
+    Object? label,
+    required Object description,
     String? actionText,
     VoidCallback? onAction,
   }) {
@@ -37,7 +37,7 @@ class InAppToastData {
 
   factory InAppToastData.failure({
     required ValueKey<String> key,
-    dynamic label,
+    Object? label,
     required Failure failure,
     String? actionText,
     VoidCallback? onAction,

@@ -140,7 +140,7 @@ class _InAppNotificationWidget extends StatelessWidget {
   Widget _buildMessageWidget(BuildContext context) {
     if (notification?.message is String) {
       return CustomText(
-        text: notification?.message,
+        text: notification?.message as String,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
           color: PaletteColors.inAppNotificationText(),
         ),
@@ -151,7 +151,8 @@ class _InAppNotificationWidget extends StatelessWidget {
       );
     }
 
-    return notification?.message ?? SizedBox();
+    if (notification?.message is Widget) return notification?.message as Widget;
+    return SizedBox();
   }
 
   Widget _buildNotificationWidget(BuildContext context) {

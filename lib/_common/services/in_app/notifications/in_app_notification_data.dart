@@ -3,11 +3,12 @@ part of 'in_app_notification_provider.dart';
 enum InAppNotificationType {
   warning,
   success,
+  info,
 }
 
 class InAppNotificationData {
   final int id;
-  final dynamic message;
+  final Object message;
   final InAppNotificationType type;
   final bool isImportant;
   final bool isIgnored;
@@ -37,7 +38,7 @@ class InAppNotificationData {
   }
 
   factory InAppNotificationData.warning({
-    required dynamic message,
+    required Object message,
     bool isImportant = false,
     bool isIgnored = false,
   }) {
@@ -52,11 +53,26 @@ class InAppNotificationData {
   }
 
   factory InAppNotificationData.success({
-    required dynamic message,
+    required Object message,
     bool isImportant = false,
     bool isIgnored = false,
   }) {
     final type = InAppNotificationType.success;
+    return InAppNotificationData(
+      id: Object.hash(message, type, isImportant, isIgnored),
+      message: message,
+      type: type,
+      isImportant: isImportant,
+      isIgnored: isIgnored,
+    );
+  }
+
+  factory InAppNotificationData.info({
+    required Object message,
+    bool isImportant = false,
+    bool isIgnored = false,
+  }) {
+    final type = InAppNotificationType.info;
     return InAppNotificationData(
       id: Object.hash(message, type, isImportant, isIgnored),
       message: message,

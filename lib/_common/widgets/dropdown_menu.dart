@@ -4,11 +4,11 @@ class CustomDropdownMenu<T> extends StatefulWidget {
   final List<T> items;
   final T? value;
   final String? hintText, errorText;
-  final ValueChanged<T?>? onChanged;
-  final String Function(T)? valueFormatter;
   final CustomDropdownOptions options;
   final bool isExpanded;
   final bool isDisabled;
+  final ValueChanged<T?>? onChanged;
+  final String Function(T)? valueFormatter;
 
   const CustomDropdownMenu({
     super.key,
@@ -16,11 +16,11 @@ class CustomDropdownMenu<T> extends StatefulWidget {
     this.value,
     this.hintText,
     this.errorText,
-    this.onChanged,
-    this.valueFormatter,
     this.options = const CustomDropdownOptions(),
     this.isExpanded = true,
     this.isDisabled = false,
+    this.onChanged,
+    this.valueFormatter,
   });
 
   @override

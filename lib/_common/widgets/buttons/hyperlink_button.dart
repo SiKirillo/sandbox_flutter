@@ -1,17 +1,17 @@
 part of '../../common.dart';
 
 class CustomHyperlinkButton extends StatelessWidget {
-  final dynamic content;
-  final VoidCallback onTap;
+  final Object content;
   final CustomButtonOptions options;
+  final VoidCallback onTap;
 
   const CustomHyperlinkButton({
     super.key,
     required this.content,
-    required this.onTap,
     this.options = const CustomButtonOptions(
       padding: EdgeInsets.all(2.0),
     ),
+    required this.onTap,
   }) : assert(content is Widget || content is String);
 
   Widget _buildContentWidget(BuildContext context) {
@@ -23,7 +23,7 @@ class CustomHyperlinkButton extends StatelessWidget {
       );
 
       return CustomText(
-        text: content,
+        text: content as String,
         style: textStyle,
         maxLines: 2,
         textAlign: TextAlign.center,
@@ -31,7 +31,12 @@ class CustomHyperlinkButton extends StatelessWidget {
       );
     }
 
-    return content;
+    if (content is Widget) return content as Widget;
+    throw ArgumentError.value(
+      content,
+      'content',
+      'Expected String or Widget',
+    );
   }
 
   @override

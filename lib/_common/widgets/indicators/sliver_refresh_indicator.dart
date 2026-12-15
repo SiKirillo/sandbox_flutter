@@ -1,13 +1,13 @@
 part of '../../common.dart';
 
 class SliverRefreshIndicator extends StatelessWidget {
-  final Future<void> Function() onRefresh;
   final double size;
+  final Future<void> Function() onRefresh;
 
   const SliverRefreshIndicator({
     super.key,
-    required this.onRefresh,
     this.size = 30.0,
+    required this.onRefresh,
   }) : assert(size > 0.0);
 
   final _kActivityIndicatorRadius = 14.0;

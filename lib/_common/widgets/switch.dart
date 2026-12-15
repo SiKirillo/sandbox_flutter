@@ -2,14 +2,14 @@ part of '../common.dart';
 
 class CustomSwitch extends StatelessWidget {
   final bool value;
-  final ValueChanged<bool> onChanged;
   final Size size;
+  final ValueChanged<bool> onChanged;
 
   const CustomSwitch({
     super.key,
     required this.value,
-    required this.onChanged,
     this.size = const Size(32.0, 18.0),
+    required this.onChanged,
   });
 
   @override

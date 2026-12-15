@@ -4,18 +4,16 @@ typedef CustomNetworkImageCallback = Future<dartz.Either<Failure, File>> Functio
 typedef CustomNetworkImageOnFinish = void Function(File?, Size);
 
 class CustomNetworkImage extends StatefulWidget {
-  final CustomNetworkImageCallback onRequest;
-  final CustomNetworkImageOnFinish? onFinish;
   final double? height, width;
   final BoxConstraints? constraints;
   final double placeholderHeight, placeholderWidth;
   final BorderRadiusGeometry borderRadius;
   final BoxFit? fit;
+  final CustomNetworkImageCallback onRequest;
+  final CustomNetworkImageOnFinish? onFinish;
 
   const CustomNetworkImage({
     super.key,
-    required this.onRequest,
-    this.onFinish,
     this.height,
     this.width,
     this.constraints,
@@ -23,6 +21,8 @@ class CustomNetworkImage extends StatefulWidget {
     this.placeholderWidth = 54.0,
     this.borderRadius = const BorderRadius.all(Radius.circular(10.0)),
     this.fit = BoxFit.contain,
+    required this.onRequest,
+    this.onFinish,
   });
 
   @override

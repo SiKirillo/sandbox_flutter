@@ -12,7 +12,7 @@ extension DateTimeExtension on DateTime? {
 }
 
 extension DurationExtension on Duration? {
-  /// Formats as 'MM:SS'; [isShort] omits leading zero for minutes. Returns '00:00' if null.
+  /// Formats as 'MM:SS'. [isShort] omits leading zero for minutes. Returns '00:00' if null.
   String toMinutesAndSeconds({bool isShort = false}) {
     if (this == null) return '00:00';
     final time = this!.toString().split('.').first.padLeft(8, '0');

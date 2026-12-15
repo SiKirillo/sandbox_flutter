@@ -105,4 +105,38 @@ class InAppDialogsProvider {
       },
     );
   }
+
+  /// Full-screen route with a customizable transition (fade by default).
+  /// Use for overlays that must sit above an open bottom sheet / dialog.
+  Future<T?> showGeneralDialogCustom<T>({
+    required Widget child,
+    BuildContext? context,
+    bool barrierDismissible = false,
+    String barrierLabel = 'dismiss',
+    Color? barrierColor,
+    Duration transitionDuration = const Duration(milliseconds: 400),
+    RouteTransitionsBuilder? transitionBuilder,
+  }) async {
+    LoggerService.logTrace('InAppDialogsProvider -> showGeneralDialogCustom()');
+    final buildContext = context ?? _key.currentContext;
+    if (buildContext == null) {
+      LoggerService.logWarning('InAppDialogsProvider -> showGeneralDialogCustom(): build context is null');
+    }
+
+    return await showGeneralDialog<T>(
+      context: buildContext!,
+      useRootNavigator: true,
+      barrierDismissible: barrierDismissible,
+      barrierLabel: barrierLabel,
+      barrierColor: barrierColor ?? PaletteColors.transparent(),
+      transitionDuration: transitionDuration,
+      pageBuilder: (dialogContext, animation, secondaryAnimation) => child,
+      transitionBuilder: transitionBuilder ?? (context, animation, secondaryAnimation, child) {
+        return FadeTransition(
+          opacity: CurvedAnimation(parent: animation, curve: Curves.easeInOut),
+          child: child,
+        );
+      },
+    );
+  }
 }

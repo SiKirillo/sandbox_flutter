@@ -169,7 +169,7 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
   Widget _buildLabelWidget(BuildContext context) {
     if (_toast?.label is String) {
       return CustomText(
-        text: _toast!.label,
+        text: _toast!.label as String,
         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
           fontWeight: FontWeight.w700,
           color: PaletteColors.inAppToastText(),
@@ -179,13 +179,14 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
       );
     }
 
-    return _toast?.label ?? SizedBox();
+    if (_toast?.label is Widget) return _toast?.label as Widget;
+    return SizedBox();
   }
 
   Widget _buildDescriptionWidget(BuildContext context) {
     if (_toast?.description is String) {
       return CustomText(
-        text: _toast!.description,
+        text: _toast!.description as String,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
           fontSize: 11.0,
           fontWeight: FontWeight.w500,
@@ -197,7 +198,12 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
       );
     }
 
-    return _toast?.description ?? SizedBox();
+    if (_toast?.description is Widget) return _toast?.description as Widget;
+    throw ArgumentError.value(
+      _toast?.description,
+      'description',
+      'Expected String or Widget',
+    );
   }
 
   Widget _buildToastWidget(BuildContext context) {
@@ -227,14 +233,20 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
                 _buildDescriptionWidget(context),
                 if (_toast?.actionText != null) ...[
                   SizedBox(height: 16.0),
-                  CustomSmallButton(
+                  CustomButton(
                     content: _toast!.actionText!,
                     onTap: () {
                       if (_toast?.onAction != null) {
                         _toast!.onAction!();
                       }
                     },
-                    type: CustomButtonType.attention,
+                    isExpanded: false,
+                    options: const CustomButtonOptions(
+                      height: 32.0,
+                      padding: EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                      variant: CustomButtonVariant.warning,
+                    ),
                   ),
                 ],
               ],

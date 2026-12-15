@@ -17,7 +17,7 @@ class LoggerScreen extends StatefulWidget {
         ],
         shape: BoxShape.circle,
       ),
-      child: CustomIconButton(
+      child: CustomButton.icon(
         content: Icon(
           Icons.settings,
           color: PaletteColors.loggerButtonContent(),

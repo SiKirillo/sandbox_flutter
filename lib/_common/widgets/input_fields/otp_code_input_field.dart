@@ -1,5 +1,6 @@
 part of '../../common.dart';
 
+/// TODO: refactoring needed, use only one textfield
 class CustomOtpCodeInputField extends StatefulWidget {
   final String? initialValue;
   final String? errorText;
@@ -242,9 +243,9 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
             child: Center(
               child: CustomText(
                 text: widget.errorText!,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                style: TextTypography.regular14().copyWith(
                   height: 1.0,
-                  color: Theme.of(context).inputDecorationTheme.errorBorder?.borderSide.color,
+                  color: PaletteColors.textFieldError(),
                 ),
               ),
             ),
@@ -339,7 +340,7 @@ class _OtpCodeInputTextFieldState extends State<_OtpCodeInputTextField> {
   }
 
   TextStyle _getTextStyle() {
-    final textStyle = Theme.of(context).inputDecorationTheme.labelStyle!.copyWith(
+    final textStyle = TextTypography.regular16().copyWith(
       color: PaletteColors.textFieldText(),
       decorationThickness: 0.0,
     );
@@ -347,11 +348,26 @@ class _OtpCodeInputTextFieldState extends State<_OtpCodeInputTextField> {
     /// On disabled
     if (widget.isDisabled) {
       return textStyle.copyWith(
-        color: PaletteColors.textFieldTextDisable(),
+        color: PaletteColors.textFieldTextHint(),
       );
     }
 
     return textStyle;
+  }
+
+  InputBorder _getBorderDecoration({bool isFocused = false, bool isDisabled = false}) {
+    Color? color;
+    if (isDisabled) color ??= PaletteColors.textField();
+    if (widget.isOnError) color ??= PaletteColors.textFieldError();
+    if (isFocused) color ??= PaletteColors.textFieldFocused();
+
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.all(Radius.circular(16.0)),
+      borderSide: BorderSide(
+        width: 1.0,
+        color: color ?? PaletteColors.textField(),
+      ),
+    );
   }
 
   @override
@@ -367,15 +383,12 @@ class _OtpCodeInputTextFieldState extends State<_OtpCodeInputTextField> {
         style: _getTextStyle(),
         decoration: InputDecoration(
           isDense: true,
-          border: Theme.of(context).inputDecorationTheme.border,
-          enabledBorder: widget.isOnError
-              ? Theme.of(context).inputDecorationTheme.errorBorder
-              : null,
-          focusedBorder: widget.isOnError
-              ? Theme.of(context).inputDecorationTheme.errorBorder
-              : null,
-          disabledBorder: Theme.of(context).inputDecorationTheme.disabledBorder,
+          border: _getBorderDecoration(),
+          enabledBorder: _getBorderDecoration(),
+          focusedBorder: _getBorderDecoration(isFocused: true),
+          disabledBorder: _getBorderDecoration(isDisabled: true),
           contentPadding: SizeConstants.defaultTextInputOtpPadding,
+          fillColor: PaletteColors.textField(),
         ),
         /// Don't ruin formatters order
         inputFormatters: [
@@ -389,8 +402,8 @@ class _OtpCodeInputTextFieldState extends State<_OtpCodeInputTextField> {
           LengthLimitingTextInputFormatter(1),
         ],
         cursorColor: widget.isOnError
-            ? Theme.of(context).inputDecorationTheme.errorBorder?.borderSide.color
-            : Theme.of(context).inputDecorationTheme.focusedBorder?.borderSide.color,
+            ? PaletteColors.textFieldError()
+            : PaletteColors.textFieldCursor(),
         cursorWidth: 1.0,
         cursorOpacityAnimates: !kIsWeb,
         maxLines: 1,

@@ -10,7 +10,9 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:app_integrity_checker/app_integrity_checker.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:crypto/crypto.dart' as crypto;
 import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:dartz/dartz.dart' as dartz;
 import 'package:device_info_plus/device_info_plus.dart';
@@ -89,6 +91,9 @@ part 'extensions/numbers.dart';
 part 'extensions/phone_numbers.dart';
 part 'extensions/strings.dart';
 
+/// Utils
+part 'utils/debouncer.dart';
+
 /// Providers
 part 'providers/network_provider.dart';
 part 'providers/theme_provider.dart';
@@ -98,12 +103,13 @@ part 'services/biometric_service.dart';
 part 'services/device_service.dart';
 part 'services/locale_service.dart';
 part 'services/location_service.dart';
-part 'services/navigation_guard.dart';
+part 'services/signing_certificate_service.dart';
+part 'utils/navigation_guard.dart';
 part 'services/permission_service.dart';
-part 'services/router_tracker.dart';
+part 'utils/router_tracker.dart';
 
 part 'services/deep_link/deep_link_parser.dart';
-part 'services/deep_link/deep_link_host.dart';
+part 'services/deep_link/deep_link_service.dart';
 
 part 'services/offline_first/pending_operation.dart';
 part 'services/offline_first/outbox_hive_storage.dart';
@@ -118,7 +124,6 @@ part 'widgets/animations/cross_fade_animation.dart';
 
 part 'widgets/buttons/button.dart';
 part 'widgets/buttons/hyperlink_button.dart';
-part 'widgets/buttons/icon_button.dart';
 part 'widgets/buttons/tab_button.dart';
 
 part 'widgets/dialogs/action_dialog.dart';

@@ -2,11 +2,8 @@ part of '../../common.dart';
 
 /// Modal dialog with [title], [content], and optional cancel/action buttons; [onPopInvoked] for result.
 class CustomActionDialog extends StatefulWidget {
-  final dynamic title;
-  final dynamic content;
+  final Object title, content;
   final String? cancelText, actionText;
-  final Function()? onCancel, onAction;
-  final Function(bool, dynamic)? onPopInvoked;
   final bool isCanPop;
   final CustomActionDialogType type;
   final BorderRadiusGeometry borderRadius;
@@ -14,6 +11,8 @@ class CustomActionDialog extends StatefulWidget {
   final bool isCriticalAction;
   final bool isHorizontalPosition;
   final bool isReversedPosition;
+  final Function()? onCancel, onAction;
+  final Function(bool, dynamic)? onPopInvoked;
 
   const CustomActionDialog({
     super.key,
@@ -21,9 +20,6 @@ class CustomActionDialog extends StatefulWidget {
     required this.content,
     this.cancelText,
     this.actionText,
-    this.onCancel,
-    this.onAction,
-    this.onPopInvoked,
     this.isCanPop = true,
     this.type = CustomActionDialogType.none,
     this.borderRadius = const BorderRadius.all(Radius.circular(24.0)),
@@ -32,8 +28,11 @@ class CustomActionDialog extends StatefulWidget {
     this.isCriticalAction = false,
     this.isHorizontalPosition = false,
     this.isReversedPosition = false,
+    this.onCancel,
+    this.onAction,
+    this.onPopInvoked,
   })  : assert(title is Widget || title is String),
-        assert(content is Widget || content is String || content == null);
+        assert(content is Widget || content is String);
 
   @override
   State<CustomActionDialog> createState() => _CustomActionDialogState();
@@ -151,13 +150,13 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
     if (widget.title is String) {
       if (_isMaterialDesign) {
         title = CustomText(
-          text: widget.title,
+          text: widget.title as String,
           style: Theme.of(context).dialogTheme.titleTextStyle,
           maxLines: 3,
         );
       } else {
         title = CustomText(
-          text: widget.title,
+          text: widget.title as String,
           style: Theme.of(context).dialogTheme.titleTextStyle?.copyWith(
             fontFamily: 'OpenSans',
             fontSize: 16.0,
@@ -168,8 +167,14 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
           maxLines: 3,
         );
       }
+    } else if (widget.title is Widget)  {
+      title = widget.title as Widget;
     } else {
-      title = widget.title;
+      throw ArgumentError.value(
+        widget.title,
+        'title',
+        'Expected String or Widget',
+      );
     }
 
     final showIcon = includeIcon && _isMaterialDesign && widget.type != CustomActionDialogType.none;
@@ -196,14 +201,14 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
     if (widget.content is String) {
       if (_isMaterialDesign) {
         return CustomText(
-          text: widget.content!,
+          text: widget.content as String,
           style: Theme.of(context).dialogTheme.contentTextStyle,
           maxLines: 10,
         );
       }
 
       return CustomText(
-        text: widget.content!,
+        text: widget.content as String,
         style: Theme.of(context).dialogTheme.contentTextStyle?.copyWith(
           fontFamily: 'OpenSans',
           fontSize: 13.0,
@@ -214,7 +219,15 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       );
     }
 
-    return widget.content;
+    if (widget.content is Widget)  {
+      return widget.content as Widget;
+    } else {
+      throw ArgumentError.value(
+        widget.content,
+        'content',
+        'Expected String or Widget',
+      );
+    }
   }
 
   Widget _buildActionsWidget() {
@@ -310,13 +323,11 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
               padding: EdgeInsets.symmetric(horizontal: 24.0),
               child: _buildTitleWidget(),
             ),
-            if (widget.content != null) ...[
-              SizedBox(height: 12.0),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.0),
-                child: _buildContentWidget(),
-              ),
-            ],
+            SizedBox(height: 12.0),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.0),
+              child: _buildContentWidget(),
+            ),
             if (withActions) ...[
               SizedBox(height: 16.0),
               Padding(
@@ -344,7 +355,7 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       ),
       child: cupertino.CupertinoAlertDialog(
         title: _buildTitleWidget(includeIcon: false),
-        content: widget.content != null ? _buildContentWidget() : null,
+        content: _buildContentWidget(),
         actions: widget.isReversedPosition ? buttons.reversed.toList() : buttons,
       ),
     );

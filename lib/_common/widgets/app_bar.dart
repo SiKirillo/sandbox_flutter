@@ -3,15 +3,15 @@ part of '../common.dart';
 /// This is custom implementation of basic [AppBar] with morphing animation
 /// Based on [MorphingAppBar] widget, to learn more visit https://pub.dev/packages/swipeable_page_route
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final dynamic content;
+  final Object? content;
   final Widget? leading;
   final Widget? actions;
   final Widget? bottomContent;
-  final VoidCallback? onGoBack;
   @override
   final Size preferredSize;
   final CustomAppBarOptions options;
   final bool isDisabled;
+  final VoidCallback? onGoBack;
 
   const CustomAppBar({
     super.key,
@@ -19,18 +19,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.leading,
     this.actions,
     this.bottomContent,
-    this.onGoBack,
     this.preferredSize = const Size.fromHeight(SizeConstants.defaultAppBarSize),
     this.options = const CustomAppBarOptions(),
     this.isDisabled = false,
+    this.onGoBack,
   }) : assert(content is String || content is Widget || content == null);
 
   static Widget buildContentWidget(
-    dynamic content, {
+    Object? content, {
     required BuildContext context,
     CustomAppBarOptions? options,
   }) {
-    assert(content is String || content is Widget || content == null);
     if (content is String) {
       return CustomText(
         text: content,
@@ -41,7 +40,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       );
     }
 
-    return content ?? SizedBox.shrink();
+    if (content is Widget) return content;
+    return SizedBox.shrink();
   }
 
   static Widget buildLeadingWidget(
@@ -51,7 +51,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     CustomAppBarOptions? options,
   }) {
     if (options?.withBackButton == true) {
-      return CustomIconButton(
+      return CustomButton.icon(
         content: SvgPicture.asset(
           ImageConstants.arrowLeft,
           colorFilter: options?.iconColor != null ? ColorFilter.mode(options!.iconColor!, BlendMode.srcIn) : null,
@@ -65,7 +65,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     }
 
     if (options?.withCloseButton == true) {
-      return CustomIconButton(
+      return CustomButton.icon(
         content: SvgPicture.asset(
           ImageConstants.close,
           colorFilter: options?.iconColor != null ? ColorFilter.mode(options!.iconColor!, BlendMode.srcIn) : null,
@@ -153,13 +153,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 /// Used only in some scrollable widgets like [ScrollableWrapper]
 /// Based on [MorphingSliverAppBar] widget, to learn more visit https://pub.dev/packages/swipeable_page_route
 class CustomSliverAppBar extends StatefulWidget implements PreferredSizeWidget {
-  final dynamic content;
+  final Object? content;
   final Widget? leading;
   final Widget? actions;
-  final VoidCallback? onGoBack;
   @override
   final Size preferredSize;
   final CustomAppBarOptions options;
+  final VoidCallback? onGoBack;
 
   /// You can use automatic responsive size calculator instead of setting const [flexibleSize] value
   /// Works well with static sized widgets, but can be some problematic with animated widgets
@@ -174,13 +174,13 @@ class CustomSliverAppBar extends StatefulWidget implements PreferredSizeWidget {
     this.content,
     this.leading,
     this.actions,
-    this.onGoBack,
     this.preferredSize = const Size.fromHeight(SizeConstants.defaultAppBarSize),
     this.options = const CustomAppBarOptions(),
     this.flexibleContentKey,
     this.flexibleContent,
     this.flexibleSize,
     this.isDisabled = false,
+    this.onGoBack,
   }) : assert(content is String || content is Widget || content == null);
 
   @override

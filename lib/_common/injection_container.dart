@@ -67,6 +67,9 @@ void _initCommon() {
   locator.registerLazySingleton(
     () => RouteTracker(),
   );
+  locator.registerLazySingleton(
+    () => SigningCertificateService(),
+  );
 
   /// Widgets
   locator.registerLazySingleton(

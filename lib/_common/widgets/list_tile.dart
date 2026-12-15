@@ -1,11 +1,12 @@
 part of '../common.dart';
 
 class CustomListTile extends StatelessWidget {
-  final dynamic title, subtitle;
+  final Object title;
+  final Object? subtitle;
   final Widget? leading, trailing;
-  final VoidCallback? onTap;
   final bool isDisabled;
   final CustomListTileOptions options;
+  final VoidCallback? onTap;
 
   const CustomListTile({
     super.key,
@@ -13,9 +14,9 @@ class CustomListTile extends StatelessWidget {
     this.subtitle,
     this.leading,
     this.trailing,
-    this.onTap,
     this.isDisabled = false,
     this.options = const CustomListTileOptions(),
+    this.onTap,
   })  : assert(title is String || title is Widget),
         assert(subtitle is String || subtitle is Widget || subtitle == null);
 
@@ -23,26 +24,32 @@ class CustomListTile extends StatelessWidget {
     if (title is String) {
       if (title == '') return null;
       return CustomText(
-        text: title,
+        text: title as String,
         style: options.titleStyle ?? Theme.of(context).textTheme.headlineSmall,
         isVerticalCentered: false,
       );
     }
 
-    return title;
+    if (title is Widget) return title as Widget;
+    throw ArgumentError.value(
+      title,
+      'title',
+      'Expected String or Widget',
+    );
   }
 
   Widget? _buildSubtitleWidget(BuildContext context) {
     if (subtitle is String) {
       if (subtitle == '') return null;
       return CustomText(
-        text: subtitle!,
+        text: subtitle as String,
         style: options.subtitleStyle ?? Theme.of(context).textTheme.bodyMedium,
         isVerticalCentered: false,
       );
     }
 
-    return subtitle;
+    if (subtitle is Widget) return subtitle as Widget;
+    return null;
   }
 
   Widget _buildTitleAndSubtitleWidget(BuildContext context) {
@@ -57,7 +64,7 @@ class CustomListTile extends StatelessWidget {
       mainAxisAlignment: options.titleAndSubtitleAlignment,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        if (titleWidget != null) titleWidget,
+        ?titleWidget,
         if (subtitleWidget != null) ...[
           SizedBox(height: options.titleIndent),
           subtitleWidget,

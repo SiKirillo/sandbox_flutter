@@ -29,8 +29,8 @@ class CustomTabButton extends StatelessWidget {
         children: [
           CustomText(
             text: label,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              height: 16.0 / 13.0,
+            style: TextTypography.medium18().copyWith(
+              height: 1.0,
               color: _buttonTextColor,
             ),
             maxLines: 1,
@@ -52,10 +52,7 @@ class CustomTabButton extends StatelessWidget {
               child: Center(
                 child: CustomText(
                   text: length!.toFormattedWithDots(),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: _buttonTextColor,
-                  ),
+                  style: TextTypography.semiBold16().copyWith(color: _buttonTextColor),
                   maxLines: 1,
                 ),
               ),
@@ -71,7 +68,7 @@ class CustomTabButton extends StatelessWidget {
           horizontal: 8.0,
         ),
         borderRadius: BorderRadius.all(Radius.circular(8.0)),
-        color: _buttonColor,
+        backgroundColor: _buttonColor,
       ),
       isExpanded: false,
     );

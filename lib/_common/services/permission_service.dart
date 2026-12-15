@@ -237,7 +237,7 @@ class _LocationServiceDisabledBottomSheetState extends State<_LocationServiceDis
             content: 'button.cancel'.tr(),
             onTap: _onCancelHandler,
             options: CustomButtonOptions(
-              type: CustomButtonType.white,
+              variant: CustomButtonVariant.secondary,
             ),
           ),
         ],
@@ -292,7 +292,7 @@ class _LocationPermissionBottomSheet extends StatelessWidget {
           SizedBox(height: 8.0),
           CustomButton(
             content: 'button.prohibit'.tr(),
-            options: CustomButtonOptions(type: CustomButtonType.white),
+            options: CustomButtonOptions(variant: CustomButtonVariant.secondary),
             onTap: () {
               AppRouter.configs.pop(false);
             },

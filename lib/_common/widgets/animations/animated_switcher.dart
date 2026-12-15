@@ -34,7 +34,7 @@ class CustomAnimatedSwitcher extends StatelessWidget {
           alignment: alignment,
           children: <Widget>[
             ...previousChildren,
-            if (child != null) child,
+            ?child,
           ],
         );
       },

@@ -29,4 +29,19 @@ class AppPreferencesStorage extends CustomPreferencesDatasource {
     await write('locale.language_code', locale.languageCode);
     await write('locale.script_code', locale.scriptCode);
   }
+
+  Future<ThemeMode?> readThemeMode() async {
+    LoggerService.logTrace('AppPreferencesStorage -> readThemeMode()');
+    final saved = await read('${CustomPreferencesDatasource.safeKey}theme_mode') as String?;
+    if (saved == null || saved.isEmpty) return null;
+    for (final mode in ThemeMode.values) {
+      if (mode.name == saved) return mode;
+    }
+    return null;
+  }
+
+  Future<void> writeThemeMode(ThemeMode mode) async {
+    LoggerService.logTrace('AppPreferencesStorage -> writeThemeMode($mode)');
+    await write('${CustomPreferencesDatasource.safeKey}theme_mode', mode.name);
+  }
 }

@@ -1,14 +1,14 @@
 part of '../../common.dart';
 
 class CustomPullToRefreshIndicator extends StatelessWidget {
-  final Future<void> Function() onRefresh;
   final double size;
+  final Future<void> Function() onRefresh;
   final Widget child;
 
   const CustomPullToRefreshIndicator({
     super.key,
-    required this.onRefresh,
     this.size = 30.0,
+    required this.onRefresh,
     required this.child,
   }) : assert(size > 0.0);
 

@@ -104,18 +104,15 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
   }
 
   TextStyle _getTextStyle() {
-    final textStyle = Theme.of(context).inputDecorationTheme.labelStyle!.copyWith(
-      fontSize: 13.0,
-      fontWeight: FontWeight.w500,
-      height: 16.0 / 13.0,
-      color: PaletteColors.textBlack().withValues(alpha: 0.7),
+    final textStyle = TextTypography.medium12().copyWith(
+      color: PaletteColors.textFieldText(),
       decorationThickness: 0.0,
     );
 
     /// On disabled
     if (widget.isDisabled) {
       return textStyle.copyWith(
-        color: PaletteColors.textFieldTextDisable(),
+        color: PaletteColors.textFieldTextHint(),
       );
     }
 
@@ -124,25 +121,22 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
 
   TextStyle _getLabelTextStyle() {
     final isLabelShown = widget.controller.text.isNotEmpty || _isFocused;
-    final textStyle = Theme.of(context).inputDecorationTheme.labelStyle!.copyWith(
-      fontSize: 13.0,
-      fontWeight: FontWeight.w500,
-      height: 16.0 / 13.0,
-      color: PaletteColors.textBlack().withValues(alpha: 0.7),
+    final textStyle = TextTypography.medium12().copyWith(
+      color: PaletteColors.textFieldText(),
       decorationThickness: 0.0,
     );
 
     /// On disabled
     if (widget.isDisabled) {
       return textStyle.copyWith(
-        color: PaletteColors.textFieldTextDisable(),
+        color: PaletteColors.textFieldTextHint(),
       );
     }
 
     /// On focused
     if (isLabelShown && _isFocused) {
       return textStyle.copyWith(
-        color: PaletteColors.textFieldBorderFocused(),
+        color: PaletteColors.textFieldFocused(),
       );
     }
 
@@ -150,10 +144,8 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
   }
 
   TextStyle _getHintTextStyle() {
-    return Theme.of(context).inputDecorationTheme.hintStyle!.copyWith(
-      fontSize: 13.0,
-      fontWeight: FontWeight.w500,
-      height: 16.0 / 13.0,
+    return TextTypography.medium12().copyWith(
+      color: PaletteColors.textFieldTextHint(),
       decorationThickness: 0.0,
     );
   }
@@ -161,24 +153,24 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
   Color _getIconColor({bool isProcessing = false}) {
     /// On disabled
     if (widget.isDisabled) {
-      return PaletteColors.textFieldIconDisable();
+      return PaletteColors.textFieldTextHint();
     }
 
     /// On focused processing
     if (isProcessing && widget.isProcessing && _isFocused) {
-      return PaletteColors.textFieldBorderFocused();
+      return PaletteColors.textFieldFocused();
     }
 
     /// On focused & default
-    return PaletteColors.textFieldIconActive();
+    return PaletteColors.textFieldTextHint();
   }
 
   InputBorder _getBorderStyle() {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(8.0)),
+      borderRadius: BorderRadius.all(Radius.circular(16.0)),
       borderSide: BorderSide(
         width: 1.0,
-        color: _isFocused ? PaletteColors.textFieldBorderFocused() : PaletteColors.textFieldSearchBG(),
+        color: _isFocused ? PaletteColors.textFieldFocused() : PaletteColors.textField(),
       ),
     );
   }
@@ -195,8 +187,8 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
               style: TextStyle(
                 height: 1.0,
                 color: widget.isDisabled
-                    ? PaletteColors.textFieldIconDisable()
-                    : PaletteColors.textFieldIconError(),
+                    ? PaletteColors.textFieldTextHint()
+                    : PaletteColors.textFieldRequired(),
               ),
             ),
         ],
@@ -214,7 +206,7 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          CustomIconButton(
+          CustomButton.icon(
             content: SvgPicture.asset(
               ImageConstants.search,
               height: 20.0,
@@ -238,8 +230,8 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
   }
 
   Widget? _buildSuffixIconWidget() {
-    final textStyle = Theme.of(context).inputDecorationTheme.labelStyle;
-    final suffixIconBottomPadding = (textStyle?.fontSize ?? 0.0) * (textStyle?.height ?? 0.0);
+    final textStyle = _getTextStyle();
+    final suffixIconBottomPadding = (textStyle.fontSize ?? 0.0) * (textStyle.height ?? 0.0);
 
     return Padding(
       padding: EdgeInsets.only(
@@ -252,7 +244,7 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           if (widget.options.withClearButton && !_isFieldEmpty && _isFocused)
-            CustomIconButton(
+            CustomButton.icon(
               content: SvgPicture.asset(
                 ImageConstants.closeCircle,
                 height: 16.0,
@@ -309,7 +301,7 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
           enabledBorder: _getBorderStyle(),
           focusedBorder: _getBorderStyle(),
           disabledBorder: _getBorderStyle(),
-          fillColor: PaletteColors.textFieldSearchBG(),
+          fillColor: PaletteColors.textField(),
         ),
         inputFormatters: [
           ...widget.formatters ?? [],
@@ -319,7 +311,7 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
             UncommonSymbolsInputFormatter(),
           LengthLimitingTextInputFormatter(widget.options.maxLength),
         ],
-        cursorColor: Theme.of(context).inputDecorationTheme.focusedBorder?.borderSide.color,
+        cursorColor: PaletteColors.textFieldCursor(),
         cursorWidth: 1.0,
         cursorOpacityAnimates: !kIsWeb,
         maxLengthEnforcement: widget.options.maxLengthEnforcement,

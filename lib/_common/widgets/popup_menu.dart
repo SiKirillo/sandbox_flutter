@@ -19,20 +19,20 @@ class CustomPopupMenuItem {
 
 class CustomPopupMenu extends StatefulWidget {
   final List<CustomPopupMenuItem> items;
-  final ValueChanged<CustomPopupMenuItem> onTap;
   final CustomPopupMenuType type;
   final Widget? icon;
   final TextStyle? textStyle;
   final bool isVertical;
+  final ValueChanged<CustomPopupMenuItem> onTap;
 
   const CustomPopupMenu({
     super.key,
     required this.items,
-    required this.onTap,
     this.type = CustomPopupMenuType.card,
     this.icon,
     this.textStyle,
     this.isVertical = true,
+    required this.onTap,
   });
 
   @override
@@ -113,17 +113,12 @@ const _kMenuVerticalPadding = 0.0;
 class _DefaultPopupMenuButton<T> extends StatefulWidget {
   final PopupMenuItemBuilder<T> itemBuilder;
   final T? initialValue;
-  final VoidCallback? onOpened;
-  final PopupMenuItemSelected<T>? onSelected;
-  final PopupMenuCanceled? onCanceled;
   final String? tooltip;
   final double? elevation;
   final Color? shadowColor;
   final Color? surfaceTintColor;
   final EdgeInsetsGeometry iconPadding;
   final double? splashRadius;
-  final Widget? child;
-  final Widget? icon;
   final Offset offset;
   final bool enabled;
   final ShapeBorder? shape;
@@ -134,22 +129,22 @@ class _DefaultPopupMenuButton<T> extends StatefulWidget {
   final BoxConstraints? constraints;
   final PopupMenuPosition? position;
   final Clip clipBehavior;
+  final VoidCallback? onOpened;
+  final PopupMenuItemSelected<T>? onSelected;
+  final PopupMenuCanceled? onCanceled;
+  final Widget? icon;
+  final Widget? child;
 
   const _DefaultPopupMenuButton({
     super.key,
     required this.itemBuilder,
     this.initialValue,
-    this.onOpened,
-    this.onSelected,
-    this.onCanceled,
     this.tooltip,
     this.elevation,
     this.shadowColor,
     this.surfaceTintColor,
     this.iconPadding = const EdgeInsets.all(8.0),
-    this.child,
     this.splashRadius,
-    this.icon,
     this.iconSize,
     this.offset = Offset.zero,
     this.enabled = true,
@@ -160,6 +155,11 @@ class _DefaultPopupMenuButton<T> extends StatefulWidget {
     this.constraints,
     this.position,
     this.clipBehavior = Clip.none,
+    this.onOpened,
+    this.onSelected,
+    this.onCanceled,
+    this.icon,
+    this.child,
   }) : assert(
     !(child != null && icon != null),
     'You can only pass [child] or [icon], not both.',

@@ -2,15 +2,15 @@ part of '../common.dart';
 
 /// A scrollbar wrapping [CupertinoScrollbar] with optional visibility and shared [controller].
 class CustomScrollbar extends StatelessWidget {
+  final ScrollController? controller;
   final bool isScrollbarVisible;
   final Widget child;
-  final ScrollController? controller;
 
   const CustomScrollbar({
     super.key,
+    this.controller,
     this.isScrollbarVisible = false,
     required this.child,
-    this.controller,
   });
 
   @override

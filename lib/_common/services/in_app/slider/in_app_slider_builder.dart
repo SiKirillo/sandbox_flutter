@@ -3,18 +3,18 @@ part of 'in_app_slider_provider.dart';
 class InAppSlider extends StatefulWidget {
   final Object? sliderKey;
   final PageController? controller;
-  final Function(int)? onPageChanged;
-  final InAppSliderOptions options;
   final int? itemCount;
+  final InAppSliderOptions options;
   final Widget Function(BuildContext, int)? itemBuilder;
+  final Function(int)? onPageChanged;
   final List<Widget>? children;
 
   const InAppSlider({
     super.key,
     this.sliderKey,
     this.controller,
-    this.onPageChanged,
     this.options = const InAppSliderOptions(),
+    this.onPageChanged,
     required this.children,
   })  : itemBuilder = null,
         itemCount = null;
@@ -23,10 +23,10 @@ class InAppSlider extends StatefulWidget {
     super.key,
     this.sliderKey,
     this.controller,
-    this.onPageChanged,
-    this.options = const InAppSliderOptions(),
     required this.itemCount,
+    this.options = const InAppSliderOptions(),
     required this.itemBuilder,
+    this.onPageChanged,
   })  : children = null;
 
   @override

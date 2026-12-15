@@ -63,7 +63,7 @@ class CameraNoCamerasErrorView extends StatelessWidget {
                   maxLines: 3,
                 ),
                 SizedBox(height: 20.0),
-                CustomTextButton(
+                CustomButton.text(
                   content: 'camera.no_cameras.button'.tr(),
                   onTap: onRequestPermission,
                   isExpanded: false,
@@ -119,7 +119,7 @@ class CameraPermissionErrorView extends StatelessWidget {
                   maxLines: 3,
                 ),
                 SizedBox(height: 20.0),
-                CustomTextButton(
+                CustomButton.text(
                   content: 'camera.no_permission.button'.tr(),
                   onTap: onRequestPermission,
                   isExpanded: false,
@@ -167,7 +167,7 @@ class CameraTopOverlay extends StatelessWidget {
       child: Flex(
         direction: orientation == Orientation.portrait ? Axis.horizontal : Axis.vertical,
         children: [
-          CustomIconButton(
+          CustomButton.icon(
             content: Icon(
               flashIcon,
               size: 30.0,
@@ -182,7 +182,7 @@ class CameraTopOverlay extends StatelessWidget {
           ),
           if (showGridButton && onToggleGrid != null) ...[
             SizedBox.square(dimension: 12.0),
-            CustomIconButton(
+            CustomButton.icon(
               content: Icon(
                 isGridShowed ? Icons.grid_on : Icons.grid_off,
                 size: 30.0,
@@ -199,7 +199,7 @@ class CameraTopOverlay extends StatelessWidget {
           Spacer(),
           if (showOrientationButton) ...[
             SizedBox.square(dimension: 20.0),
-            CustomIconButton(
+            CustomButton.icon(
               content: Transform.rotate(
                 angle: isOrientationLocked ? 0.0 : math.pi / 4.0,
                 child: Icon(
@@ -272,7 +272,7 @@ class CameraBottomOverlay extends StatelessWidget {
                       final borderSize = confirmButtonBorderSize ?? shortestSide.clamp(80.0, 100.0);
                       final buttonSize = borderSize * 0.6;
 
-                      return CustomIconButton(
+                      return CustomButton.icon(
                         content: SvgPicture.asset(
                           ImageConstants.success,
                           height: buttonSize,
@@ -717,7 +717,7 @@ class CameraPicturePreviewOverlay extends StatelessWidget {
           Spacer(),
           if (showOrientationButton) ...[
             SizedBox.square(dimension: 20.0),
-            CustomIconButton(
+            CustomButton.icon(
               content: Transform.rotate(
                 angle: isOrientationLocked ? 0.0 : math.pi / 4.0,
                 child: Icon(
@@ -751,7 +751,7 @@ class CameraPicturePreviewOverlay extends StatelessWidget {
           direction: orientation == Orientation.portrait ? Axis.horizontal : Axis.vertical,
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            CustomIconButton(
+            CustomButton.icon(
               content: SvgPicture.asset(
                 ImageConstants.alertTriangle,
                 height: borderSize * 0.6,
@@ -764,7 +764,7 @@ class CameraPicturePreviewOverlay extends StatelessWidget {
                 padding: EdgeInsets.zero,
               ),
             ),
-            CustomIconButton(
+            CustomButton.icon(
               content: SvgPicture.asset(
                 ImageConstants.success,
                 height: borderSize * 0.6,

@@ -2,16 +2,16 @@ part of '../common.dart';
 
 class CustomNavigationBar extends StatelessWidget {
   final List<NavigationBarData> items;
-  final ValueChanged<int> onSelect;
   final int currentIndex;
   final CustomNavigationBarType type;
+  final ValueChanged<int> onSelect;
 
   const CustomNavigationBar({
     super.key,
     required this.items,
-    required this.onSelect,
     this.currentIndex = 0,
     this.type = CustomNavigationBarType.white,
+    required this.onSelect,
   })  : assert(items.length >= 1),
         assert(currentIndex >= 0),
         assert(currentIndex < items.length);
@@ -91,7 +91,7 @@ enum CustomNavigationBarType {
 
 class NavigationBarData {
   final String label;
-  final dynamic icon;
+  final Object icon;
   final bool showNotificationPoint;
   final int? countNotifications;
 
@@ -236,20 +236,21 @@ class _NavigationBarIcon extends AnimatedWidget {
     if (item.icon is String) {
       if ((item.icon as String).contains(ImageConstants.svgPrefix)) {
         return SvgPicture.asset(
-          item.icon,
+          item.icon as String,
           colorFilter: ColorFilter.mode(_animation.value, BlendMode.srcIn),
         );
       } else {
         return Image.asset(
-          item.icon,
+          item.icon as String,
           color: _animation.value,
         );
       }
     }
 
-    return Image.asset(
+    throw ArgumentError.value(
       item.icon,
-      color: _animation.value,
+      'icon',
+      'Expected String, Icon or Image',
     );
   }
 

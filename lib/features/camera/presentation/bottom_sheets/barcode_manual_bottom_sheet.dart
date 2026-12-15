@@ -66,7 +66,7 @@ class _BarcodeManualBottomSheetState extends State<BarcodeManualBottomSheet> {
                   content: 'button.save'.tr(),
                   onTap: _onSaveBarcodeHandler,
                   options: CustomButtonOptions(
-                    type: CustomButtonType.blue,
+                    variant: CustomButtonVariant.primary,
                   ),
                   isDisabled: _isButtonDisabled,
                 ),

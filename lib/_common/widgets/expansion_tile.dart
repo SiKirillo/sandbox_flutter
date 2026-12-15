@@ -1,21 +1,20 @@
 part of '../common.dart';
 
 class CustomExpansionTile extends StatefulWidget {
-  final dynamic label;
-  final dynamic content;
-  final ValueChanged<bool>? onTap;
+  final Object label, content;
   final CustomExpansionTileOptions options;
   final bool isExpanded;
   final bool isDisabled;
+  final ValueChanged<bool>? onTap;
 
   const CustomExpansionTile({
     super.key,
     required this.label,
     required this.content,
-    this.onTap,
     this.options = const CustomExpansionTileOptions(),
     this.isExpanded = false,
     this.isDisabled = false,
+    this.onTap,
   })  : assert(label is Widget || label is String),
         assert(content is Widget || content is String);
 
@@ -88,37 +87,43 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with SingleTi
   Widget _buildLabelWidget() {
     if (widget.label is String) {
       final theme = Theme.of(context).textTheme;
-      final textStyle = widget.options.buttonTextStyle ??
-          theme.displayMedium ??
-          theme.bodyLarge ??
-          const TextStyle();
+      final textStyle = widget.options.buttonTextStyle ?? theme.displayMedium ?? theme.bodyLarge ?? const TextStyle();
+
       return CustomText(
-        text: widget.label,
+        text: widget.label as String,
         style: textStyle,
         maxLines: 100,
         isVerticalCentered: false,
       );
     }
 
-    return widget.label;
+    if (widget.label is Widget) return widget.label as Widget;
+    throw ArgumentError.value(
+      widget.label,
+      'label',
+      'Expected String or Widget',
+    );
   }
 
   Widget _buildContentWidget() {
     if (widget.content is String) {
       final theme = Theme.of(context).textTheme;
-      final textStyle = widget.options.contentTextStyle ??
-          theme.displayMedium ??
-          theme.bodyLarge ??
-          const TextStyle();
+      final textStyle = widget.options.contentTextStyle ?? theme.displayMedium ?? theme.bodyLarge ?? const TextStyle();
+
       return CustomText(
-        text: widget.content,
+        text: widget.content as String,
         style: textStyle,
         maxLines: 100,
         isVerticalCentered: false,
       );
     }
 
-    return widget.content;
+    if (widget.content is Widget) return widget.content as Widget;
+    throw ArgumentError.value(
+      widget.content,
+      'content',
+      'Expected String or Widget',
+    );
   }
 
   Widget _buildExpansionButton(BuildContext context, Widget? child) {
@@ -153,7 +158,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with SingleTi
                     minHeight: SizeConstants.defaultButtonHeight,
                   ),
                   padding: widget.options.buttonPadding,
-                  color: widget.options.buttonColor,
+                  backgroundColor: widget.options.buttonColor,
                 ),
                 isDisabled: widget.isDisabled,
               ),

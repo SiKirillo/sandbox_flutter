@@ -33,29 +33,25 @@ final class PaletteColors {
   static Color textWhite() => _isDark ? dark.white : light.white;
   static Color textGray() => _isDark ? dark.gray : light.gray;
 
-  /// Buttons (health-food CustomButtonTheme → sandbox CustomButtonType mapping)
-  /// primary→blue/green, secondary→white, warning→attention
-  static Color button(CustomButtonType type) {
-    switch (type) {
-      case CustomButtonType.blue:
+  /// Buttons
+  static Color button(CustomButtonVariant variant) {
+    switch (variant) {
+      case CustomButtonVariant.primary:
         return _isDark ? dark.green : light.green;
-      case CustomButtonType.white:
+      case CustomButtonVariant.secondary:
         return _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
-      case CustomButtonType.appbar:
-        return _isDark ? dark.green : light.green;
-      case CustomButtonType.attention:
+      case CustomButtonVariant.warning:
         return _isDark ? dark.red : light.red;
     }
   }
 
-  static Color buttonContent(CustomButtonType type) {
-    switch (type) {
-      case CustomButtonType.blue:
-      case CustomButtonType.appbar:
+  static Color buttonContent(CustomButtonVariant variant) {
+    switch (variant) {
+      case CustomButtonVariant.primary:
         return _isDark ? dark.white : light.white;
-      case CustomButtonType.white:
+      case CustomButtonVariant.secondary:
         return _isDark ? dark.white : light.black;
-      case CustomButtonType.attention:
+      case CustomButtonVariant.warning:
         return _isDark ? dark.red : light.red;
     }
   }
@@ -87,6 +83,8 @@ final class PaletteColors {
         return _isDark ? dark.green : light.green;
       case InAppNotificationType.warning:
         return _isDark ? dark.red : light.red;
+      case InAppNotificationType.info:
+        return _isDark ? dark.green : light.green;
     }
   }
 
@@ -94,6 +92,7 @@ final class PaletteColors {
     switch (theme) {
       case InAppNotificationType.success:
       case InAppNotificationType.warning:
+      case InAppNotificationType.info:
         return _isDark ? dark.white : light.white;
     }
   }
@@ -102,6 +101,7 @@ final class PaletteColors {
     switch (theme) {
       case InAppNotificationType.success:
       case InAppNotificationType.warning:
+      case InAppNotificationType.info:
         return _isDark ? dark.white125 : light.black125;
     }
   }

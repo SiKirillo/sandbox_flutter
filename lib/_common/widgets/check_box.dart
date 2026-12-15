@@ -2,16 +2,16 @@ part of '../common.dart';
 
 class CustomCheckBox extends StatelessWidget {
   final bool value;
-  final ValueChanged<bool> onTap;
   final bool isProcessing;
   final CustomCheckBoxOptions options;
+  final ValueChanged<bool> onTap;
 
   const CustomCheckBox({
     super.key,
     required this.value,
-    required this.onTap,
     this.isProcessing = false,
     this.options = const CustomCheckBoxOptions(),
+    required this.onTap,
   });
 
   void _onPressedHandler() {

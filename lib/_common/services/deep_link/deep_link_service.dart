@@ -4,8 +4,8 @@ part of '../../common.dart';
 ///
 /// Optional [readyWhen]: gate opens until the predicate is true (e.g. main route).
 /// Cold start waits [startupDelay] before attempting navigation.
-class DeepLinkHost extends StatefulWidget {
-  const DeepLinkHost({
+class DeepLinkService extends StatefulWidget {
+  const DeepLinkService({
     super.key,
     required this.child,
     required this.parser,
@@ -25,10 +25,10 @@ class DeepLinkHost extends StatefulWidget {
   final Duration dedupeWindow;
 
   @override
-  State<DeepLinkHost> createState() => _DeepLinkHostState();
+  State<DeepLinkService> createState() => _DeepLinkServiceState();
 }
 
-class _DeepLinkHostState extends State<DeepLinkHost> {
+class _DeepLinkServiceState extends State<DeepLinkService> {
   final AppLinks _appLinks = AppLinks();
   StreamSubscription<Uri>? _subscription;
   DeepLinkMatch? _pending;

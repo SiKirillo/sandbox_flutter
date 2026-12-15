@@ -4,9 +4,9 @@ class ScaffoldWrapper extends StatelessWidget {
   final CustomAppBar? appBar;
   final Widget? navigationBar;
   final Widget? drawer, endDrawer;
-  final Function(bool, dynamic)? onPopInvoked;
   final ScaffoldWrapperOptions options;
   final bool isDisabled;
+  final Function(bool, dynamic)? onPopInvoked;
   final Widget child;
 
   const ScaffoldWrapper({
@@ -15,9 +15,9 @@ class ScaffoldWrapper extends StatelessWidget {
     this.navigationBar,
     this.drawer,
     this.endDrawer,
-    this.onPopInvoked,
     this.options = const ScaffoldWrapperOptions(),
     this.isDisabled = false,
+    this.onPopInvoked,
     required this.child,
   });
 

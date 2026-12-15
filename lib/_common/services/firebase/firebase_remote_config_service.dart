@@ -78,7 +78,7 @@ class FirebaseRemoteConfigService {
   }
 
   static Map<String, dynamic> _getFlavorModeSettings(FlavorMode flavor) {
-    // Same defaults per flavor for now; extend per product as needed.
+    /// Same defaults per flavor for now; extend per product as needed.
     switch (flavor) {
       case FlavorMode.prod:
       case FlavorMode.staging:
@@ -99,6 +99,6 @@ enum FirebaseRemoteFlag {
 
 extension FirebaseRemoteFlagExtension on FirebaseRemoteFlag {
   String get key => switch (this) {
-        FirebaseRemoteFlag.commonSelectLanguage => 'select_language_enabled',
-      };
+    FirebaseRemoteFlag.commonSelectLanguage => 'select_language_enabled',
+  };
 }

@@ -108,6 +108,9 @@ Future<void> _init() async {
   EasyLocalization.logger.enableBuildModes = [];
   await locator<LocaleProvider>().init();
 
+  /// Init theme (needs prefs from above)
+  await locator<ThemeProvider>().init();
+
   /// Init navigation
   GoRouter.optionURLReflectsImperativeAPIs = true;
 
