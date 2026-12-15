@@ -59,6 +59,16 @@ class AppRouter {
           LoggerScreen(),
         ),
       ),
+      /// Health Connect
+      GoRoute(
+        path: HealthConnectScreen.routePath,
+        name: HealthConnectScreen.routePath,
+        pageBuilder: (_, state) => defaultSwipeablePageBuilder(
+          state.pageKey,
+          HealthConnectScreen.routePath,
+          const HealthConnectScreen(),
+        ),
+      ),
     ],
   );
 

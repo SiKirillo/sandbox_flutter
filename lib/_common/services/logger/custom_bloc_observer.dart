@@ -217,9 +217,9 @@ class _BlocErrorLog extends TalkerLog {
   _BlocErrorLog({
     required this.bloc,
     required String message,
-    Object? exception,
-    StackTrace? stackTrace,
-  }) : super('${bloc.runtimeType} -> onError(): $message', exception: exception, stackTrace: stackTrace);
+    super.exception,
+    super.stackTrace,
+  }) : super('${bloc.runtimeType} -> onError(): $message');
 
   static const logKey = 'bloc_error_key';
   static final logColor = Color(0xFFFF0000);

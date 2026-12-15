@@ -240,8 +240,8 @@ class GifController extends ChangeNotifier {
     this.onStart,
     this.onFrame,
     this.isLoop = true,
-    bool isInverted = false,
-  }) : _isInverted = isInverted;
+    this._isInverted = false,
+  });
 
   final _frames = <GifFrameItem>[];
   int _currentIndex = 0;

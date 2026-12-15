@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:developer' as developer;
 import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:talker_bloc_logger/talker_bloc_logger.dart';
@@ -14,13 +16,14 @@ import '../../common.dart';
 
 part 'logger_provider.dart';
 part 'logger_screen.dart';
+part 'log_file_history.dart';
 part 'custom_bloc_observer.dart';
 part 'custom_dio_observer.dart';
 part 'custom_route_observer.dart';
 
 /// Central logging via Talker: [init] configures Dio/Bloc/Route observers; use log* for custom messages.
 class LoggerService {
-  static final _talker = TalkerFlutter.init();
+  static late final Talker _talker;
   static late final CustomDioLogger _talkerDio;
   static late final CustomBlocObserver _talkerBloc;
   static late final CustomRouteObserver _talkerRoute;
@@ -32,13 +35,45 @@ class LoggerService {
 
   static final _pathsForIgnoreRequestLogs = <String>[];
   static final _pathsForIgnoreResponseLogs = <String>[];
+  static bool _isReady = false;
 
-  static void init({bool isEnabled = true}) {
-    _talker.configure(
-      settings: TalkerSettings(
-        enabled: isEnabled,
-      ),
+  /// [isPreviousNotesEnabled] loads logs saved on disk during previous sessions.
+  /// New logs are still written to the file when this flag is off.
+  static Future<void> init({
+    bool isEnabled = true,
+    bool isPreviousNotesEnabled = false,
+    int maxHistoryItems = 1000,
+  }) async {
+    final settings = TalkerSettings(
+      enabled: isEnabled,
+      maxHistoryItems: maxHistoryItems,
     );
+
+    _LogFileStore? store;
+    List<TalkerData> restored = [];
+    Object? fileError;
+    StackTrace? fileStack;
+    try {
+      store = await _LogFileStore.open(maxItems: settings.maxHistoryItems);
+      restored = isPreviousNotesEnabled ? store.readLogs() : const <TalkerData>[];
+    } catch (error, stackTrace) {
+      fileError = error;
+      fileStack = stackTrace;
+    }
+
+    _talker = Talker(
+      logger: TalkerLogger(output: _flutterLogOutput),
+      settings: settings,
+      history: store == null
+          ? DefaultTalkerHistory(settings)
+          : _PersistentTalkerHistory(
+              settings: settings,
+              initial: restored,
+              store: store,
+            ),
+    );
+
+    _isReady = true;
 
     _talkerDio = CustomDioLogger(
       talker: _talker,
@@ -62,26 +97,65 @@ class LoggerService {
     _talkerRoute = CustomRouteObserver(
       talker: _talker,
     );
+
+    if (fileError != null) {
+      logWarning('Failed to open persisted logs', exception: fileError, stackTrace: fileStack);
+    } else if (isPreviousNotesEnabled && restored.isNotEmpty) {
+      logInfo('Restored ${restored.length} logs from previous sessions');
+    }
+  }
+
+  static void _flutterLogOutput(String message) {
+    if (kIsWeb) {
+      /// ignore: avoid_print
+      print(message);
+      return;
+    }
+
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.iOS:
+      case TargetPlatform.macOS:
+        developer.log(message, name: 'Talker');
+        break;
+      default:
+        debugPrint(message);
+    }
   }
 
   static void logError(String message, {Object? exception, StackTrace? stackTrace}) {
-    _talker.logCustom(_ErrorLog(message: message, exception: exception, stackTrace: stackTrace));
+    _emit(
+      _ErrorLog(message: message, exception: exception, stackTrace: stackTrace),
+      '$message\n$exception\n$stackTrace',
+    );
   }
 
   static void logWarning(String message, {Object? exception, StackTrace? stackTrace}) {
-    _talker.logCustom(_WarningLog(message: message, exception: exception, stackTrace: stackTrace));
+    _emit(
+      _WarningLog(message: message, exception: exception, stackTrace: stackTrace),
+      '$message\n$exception\n$stackTrace',
+    );
   }
 
   static void logSuccess(String message) {
-    _talker.logCustom(_SuccessLog(message: message));
+    _emit(_SuccessLog(message: message), message);
   }
 
   static void logInfo(String message) {
-    _talker.logCustom(_InfoLog(message: message));
+    _emit(_InfoLog(message: message), message);
   }
 
   static void logTrace(String message) {
-    _talker.logCustom(_TraceLog(message: message));
+    _emit(_TraceLog(message: message), message);
+  }
+
+  /// Background isolates and errors during startup have no Talker instance yet.
+  static void _emit(TalkerLog log, String fallback) {
+    if (!_isReady) {
+      debugPrint(fallback);
+      return;
+    }
+
+    _talker.logCustom(log);
   }
 
   static Future<File?> getLogFile(DeviceData deviceData) async {

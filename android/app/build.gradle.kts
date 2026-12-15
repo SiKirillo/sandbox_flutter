@@ -28,6 +28,32 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    applicationVariants.all {
+        val variant = this
+        variant.outputs.map { it as com.android.build.gradle.internal.api.BaseVariantOutputImpl }.forEach { output ->
+            // Получаем flavor (если есть) и тип билда
+            val flavor = variant.flavorName ?: "noflavor"
+            val buildType = variant.buildType.name
+            val versionName = variant.versionName
+            val applicationId = variant.applicationId
+
+            val appIdSanitized = applicationId.replace(".", "-")
+
+            // Формируем имя APK
+            val outputFileName = if (flavor.contains("prod")) {
+                "$appIdSanitized-prod-$buildType-$versionName.apk"
+            } else {
+                "$appIdSanitized-$buildType-$versionName.apk"
+            }
+
+            // Лог для отладки
+            println("OutputFileName: $outputFileName")
+
+            // Устанавливаем имя выходного файла
+            output.outputFileName = outputFileName
+        }
+    }
 }
 
 kotlin {

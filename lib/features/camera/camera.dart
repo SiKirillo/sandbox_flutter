@@ -21,11 +21,8 @@ export 'package:mobile_scanner/mobile_scanner.dart' show BarcodeFormat;
 
 import '../../_common/common.dart';
 import '../../_common/services/logger/logger_service.dart';
-import '../../_common/services/logger/photo_trace_logger.dart';
 import '../../_common/services/in_app/notifications/in_app_notification_provider.dart';
 import '../../_common/services/in_app/overlay/in_app_overlay_provider.dart';
-
-part 'data/models/outlet_qr_dto_data.dart';
 
 part 'domain/entities/camera_settings_options.dart';
 part 'domain/entities/camera_size_entity.dart';

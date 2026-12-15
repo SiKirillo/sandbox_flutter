@@ -169,22 +169,12 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     emit(state.copyWith(isProcessing: true));
 
     try {
-      PhotoTraceLogger.log('capture.start');
-      final captureSw = Stopwatch()..start();
       final file = await state.controller!.takePicture();
-      captureSw.stop();
-      PhotoTraceLogger.log(
-        'capture.done',
-        bytes: await File(file.path).length(),
-        elapsedMs: captureSw.elapsedMilliseconds,
-      );
       state.controller?.pausePreview();
       emit(state.updatePhoto(imageFile: file));
     } on Exception catch (e) {
-      PhotoTraceLogger.log('capture.error', details: e.toString());
       LoggerService.logError('Error while taking photo: $e');
     } finally {
-      PhotoTraceLogger.log('capture.finalized');
       emit(state.copyWith(isProcessing: false));
     }
   }

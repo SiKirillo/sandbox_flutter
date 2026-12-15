@@ -56,8 +56,8 @@ class SwipeablePageRoute<T> extends CupertinoPageRoute<T> {
     this.canOnlySwipeFromEdge = false,
     this.backGestureDetectionWidth = kMinInteractiveDimension,
     this.backGestureDetectionStartOffset = 0.0,
-    Duration? transitionDuration,
-    Duration? reverseTransitionDuration,
+    this._transitionDuration,
+    this._reverseTransitionDuration,
     SwipeableTransitionBuilder? transitionBuilder,
     required super.builder,
     super.title,
@@ -66,9 +66,7 @@ class SwipeablePageRoute<T> extends CupertinoPageRoute<T> {
     super.fullscreenDialog,
     super.allowSnapshotting,
     super.barrierDismissible,
-  })  : _transitionDuration = transitionDuration,
-        _reverseTransitionDuration = reverseTransitionDuration,
-        transitionBuilder = transitionBuilder ?? _defaultTransitionBuilder(fullscreenDialog);
+  })  : transitionBuilder = transitionBuilder ?? _defaultTransitionBuilder(fullscreenDialog);
 
   /// {@template swipeable_page_route.SwipeablePageRoute.canSwipe}
   /// Whether the user can swipe to navigate back.

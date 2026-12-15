@@ -43,7 +43,6 @@ class CameraRepository {
     required int maxShortestPx,
     required String caller,
   }) async {
-    final totalSw = Stopwatch()..start();
     final sourceFile = await _ensureLocalFile(xFile);
     final originalBytesLength = await sourceFile.length();
     final maxBytes = (maxSizeMB * 1024 * 1024).round();
@@ -51,22 +50,12 @@ class CameraRepository {
     /// Header-only read for WxH / EXIF orientation — avoids full bitmap decode.
     final headerBytes = await _readFilePrefix(sourceFile, maxBytes: 128 * 1024);
     final size = _readImageSizeCheap(headerBytes);
-    final bounds = size != null
-        ? _targetBoundsForOrientation(
-            width: size.width,
-            height: size.height,
-            maxLongestPx: maxLongestPx,
-            maxShortestPx: maxShortestPx,
-          )
-        : (maxWidth: maxShortestPx, maxHeight: maxLongestPx);
-
-    PhotoTraceLogger.log(
-      '$caller.start',
-      bytes: originalBytesLength,
-      details: 'maxSizeMB=$maxSizeMB maxPixels=${maxLongestPx}x$maxShortestPx '
-          'source=${size != null ? '${size.width}x${size.height}' : 'unknown'} '
-          'target=${bounds.maxWidth}x${bounds.maxHeight} engine=FlutterImageCompress',
-    );
+    final bounds = size != null ? _targetBoundsForOrientation(
+      width: size.width,
+      height: size.height,
+      maxLongestPx: maxLongestPx,
+      maxShortestPx: maxShortestPx,
+    ) : (maxWidth: maxShortestPx, maxHeight: maxLongestPx);
 
     LoggerService.logInfo(
       'CameraRepository -> $caller() before compressing -> '
@@ -81,13 +70,7 @@ class CameraRepository {
     // if (originalBytesLength <= maxBytes) {
     //   final skippedPath = _uniqueTempJpgPath(tempDir);
     //   await sourceFile.copy(skippedPath);
-    //   PhotoTraceLogger.log(
-    //     '$caller.done',
-    //     bytes: originalBytesLength,
-    //     elapsedMs: totalSw.elapsedMilliseconds,
-    //     details: 'skipped=size_within_limit quality=100 engine=FlutterImageCompress '
-    //         'target=${bounds.maxWidth}x${bounds.maxHeight}',
-    //   );
+    //
     //   LoggerService.logInfo(
     //     'CameraRepository -> $caller() after compressing -> '
     //     'size: ${(originalBytesLength / 1024 / 1024).toStringAsFixed(2)} MB, '
@@ -132,14 +115,6 @@ class CameraRepository {
     }
 
     final compressedBytesLength = compressedFile.lengthSync();
-    PhotoTraceLogger.log(
-      '$caller.done',
-      bytes: compressedBytesLength,
-      elapsedMs: totalSw.elapsedMilliseconds,
-      details: 'quality=$quality engine=FlutterImageCompress '
-          'target=${bounds.maxWidth}x${bounds.maxHeight}',
-    );
-
     LoggerService.logInfo(
       'CameraRepository -> $caller() after compressing -> '
       'size: ${(compressedBytesLength / 1024 / 1024).toStringAsFixed(2)} MB, '

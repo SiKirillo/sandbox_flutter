@@ -99,7 +99,7 @@ dependencies:
   sms_autofill: ^2.6.1
 
   # Health
-  health: ^14.0.0 # todo: implement
+  health: ^14.0.0
 
   # Utilities
   uuid: ^4.6.0

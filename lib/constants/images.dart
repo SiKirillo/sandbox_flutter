@@ -4,7 +4,8 @@ part of '../_common/common.dart';
 class ImageConstants {
   static const svgPrefix = '.svg';
 
-  static bool get _isLightTheme => locator<ThemeProvider>().isLight;
+  static const _base = 'assets/icons';
+  static bool get _isDark => locator<ThemeProvider>().isDark;
 
   /// Preloads SVG and image assets used in the app to avoid first-frame jank.
   static void precacheAssets(BuildContext context) {
@@ -20,29 +21,29 @@ class ImageConstants {
   }
 
   /// Service
-  static const alertTriangle = 'assets/icons/alert-triangle.svg';
-  static const arrowLeft = 'assets/icons/arrow-left.svg';
-  static const arrowRight = 'assets/icons/arrow-right.svg';
-  static const calendar = 'assets/icons/calendar.svg';
-  static const check = 'assets/icons/check.svg';
-  static const chevronDown = 'assets/icons/chevron-down.svg';
-  static const chevronRight = 'assets/icons/chevron-right.svg';
-  static const circle = 'assets/icons/circle.svg';
-  static const close = 'assets/icons/close.svg';
-  static const closeCircle = 'assets/icons/close-circle.svg';
-  static const eye = 'assets/icons/eye.svg';
-  static const eyeOff = 'assets/icons/eye-off.svg';
-  static const fileText = 'assets/icons/file-text.svg';
-  static const globe = 'assets/icons/globe.svg';
-  static const info = 'assets/icons/info.svg';
-  static const mail = 'assets/icons/mail.svg';
-  static const minus = 'assets/icons/minus.svg';
-  static const plus = 'assets/icons/plus.svg';
-  static const search = 'assets/icons/search.svg';
-  static const settings = 'assets/icons/settings.svg';
-  static const slidersHorizontal = 'assets/icons/sliders-horizontal.svg';
-  static const success = 'assets/icons/success.svg';
-  static const trash = 'assets/icons/trash.svg';
-  static const trendingUp = 'assets/icons/trending-up.svg';
-  static const user = 'assets/icons/user.svg';
+  static const alertTriangle = '$_base/alert-triangle.svg';
+  static const arrowLeft = '$_base/arrow-left.svg';
+  static const arrowRight = '$_base/arrow-right.svg';
+  static const calendar = '$_base/calendar.svg';
+  static const check = '$_base/check.svg';
+  static const chevronDown = '$_base/chevron-down.svg';
+  static const chevronRight = '$_base/chevron-right.svg';
+  static const circle = '$_base/circle.svg';
+  static const close = '$_base/close.svg';
+  static const closeCircle = '$_base/close-circle.svg';
+  static const eye = '$_base/eye.svg';
+  static const eyeOff = '$_base/eye-off.svg';
+  static const fileText = '$_base/file-text.svg';
+  static const globe = '$_base/globe.svg';
+  static const info = '$_base/info.svg';
+  static const mail = '$_base/mail.svg';
+  static const minus = '$_base/minus.svg';
+  static const plus = '$_base/plus.svg';
+  static const search = '$_base/search.svg';
+  static const settings = '$_base/settings.svg';
+  static const slidersHorizontal = '$_base/sliders-horizontal.svg';
+  static const success = '$_base/success.svg';
+  static const trash = '$_base/trash.svg';
+  static const trendingUp = '$_base/trending-up.svg';
+  static const user = '$_base/user.svg';
 }

@@ -1,1 +1,30 @@
-{}
+{
+  "health": {
+    "title": "Health Connect",
+    "auto_import": "Auto-import activities",
+    "ensure_ready": "Connect Health Connect",
+    "open_app": "Open Health Connect",
+    "refresh_candidates": "Refresh list",
+    "import_all": "Import new",
+    "ready": "Ready",
+    "candidates_loaded": "Found entries: {count}",
+    "no_candidates": "No import candidates",
+    "imported": "Imported",
+    "ready_to_import": "Ready",
+    "unresolved": "Unresolved",
+    "android_only": "Health Connect is Android-only",
+    "android_version": "Android 9 or newer is required",
+    "sdk_update_required": "Update Health Connect",
+    "sdk_unavailable": "Health Connect is unavailable",
+    "permission_denied": "Health Connect permission denied",
+    "connect_failed": "Failed to connect Health Connect: {error}",
+    "import_in_progress": "Import already in progress",
+    "import_error": "Health Connect import failed",
+    "import_error_details": "Import error: {error}",
+    "import_success": "Imported activities: {count}",
+    "import_empty": "No new activities found",
+    "daily_activity": "Daily activity",
+    "source_current_app": "This app",
+    "source_smart_device": "Smart device"
+  }
+}

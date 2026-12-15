@@ -1,13 +1,16 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' ;
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart' as material_ui;
 import 'package:provider/provider.dart';
 
 import '_common/common.dart';
+import '_common/services/firebase/firebase_core_service.dart';
 import '_common/services/logger/logger_service.dart';
 import '_common/services/in_app/dialogs/in_app_dialogs_provider.dart';
 import '_common/services/in_app/notifications/in_app_notification_provider.dart';
@@ -21,12 +24,15 @@ Future<void> main() async {
     () async {
       try {
         await _init();
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          unawaited(_verifySignatureAfterFirstFrame());
+        });
+
         runApp(
           EasyLocalization(
             supportedLocales: LocaleProvider.supportedLocales,
             startLocale: locator<LocaleProvider>().language.toLocale(),
             fallbackLocale: Locale('en'),
-            assetLoader: RootBundleAssetLoader(),
             // assetLoader: MergedAssetLoader(),
             path: 'assets/translations',
             useOnlyLangCode: true,
@@ -39,25 +45,70 @@ Future<void> main() async {
         LoggerService.logError('Init failed', exception: error, stackTrace: stackTrace);
         runApp(
           MaterialApp(
-            home: Scaffold(
-              body: Center(
-                child: Text('Something went wrong. Please restart the app.'),
+            home: material_ui.MaterialUiCompatibilityBridge(
+              child: Material(
+                type: MaterialType.transparency,
+                child: ScaffoldWrapper(
+                  child: Center(
+                    child: CustomText(text: 'Something went wrong. Please restart the app.'),
+                  ),
+                ),
               ),
             ),
           ),
         );
       }
     },
-    (error, stacktrace) {
-      LoggerService.logError('Uncaught app exception', exception: error, stackTrace: stacktrace);
-      // FirebaseCrashlyticsService.recordError(error: error, stackTrace: stacktrace);
-      locator<InAppOverlayProvider>().hide();
-    },
+    _reportStartupError,
   );
+}
+
+/// Release-only. Runs after the first frame. Crashlytics is already initialized in [_init].
+Future<void> _verifySignatureAfterFirstFrame() async {
+  if (!Platform.isAndroid) return;
+  if (locator<DeviceService>().getBuildMode() != BuildMode.release) return;
+
+  final device = locator<DeviceService>();
+  final result = await locator<SigningCertificateService>().inspect(BuildMode.release);
+  final raw = result.raw?.trim() ?? '';
+  final normalized = result.normalized ?? '';
+  final message = 'SigningCertificate flavor=${device.getFlavorMode().toStringSuffix()} raw="$raw" normalized=$normalized valid=${result.isValid} error=${result.error ?? ''}';
+
+  debugPrint(message);
+  if (result.isValid) {
+    LoggerService.logInfo(message);
+    return;
+  }
+
+  LoggerService.logError(message);
+  try {
+    await FirebaseCrashlyticsService.recordInvalidSignature(
+      message: message,
+      normalized: normalized,
+    ).timeout(const Duration(seconds: 10));
+  } on Object catch (error, stackTrace) {
+    _reportStartupError(error, stackTrace);
+  }
+
+  exit(0);
+}
+
+void _reportStartupError(Object error, StackTrace stackTrace) {
+  try {
+    LoggerService.logError('Uncaught app exception', exception: error, stackTrace: stackTrace);
+    if (!locator<DeviceService>().showExperimentalFeatures) {
+      FirebaseCrashlyticsService.recordError(error: error, stackTrace: stackTrace);
+    }
+
+    locator<InAppOverlayProvider>().hide();
+  } on Object {
+    /// Locator or Crashlytics may still be uninitialized.
+  }
 }
 
 Future<void> _init() async {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   /// Init services
   initLocator();
@@ -68,7 +119,7 @@ Future<void> _init() async {
   ]);
 
   /// Init logger
-  LoggerService.init(isEnabled: locator<DeviceService>().getBuildMode() != BuildMode.release);
+  await LoggerService.init(isEnabled: locator<DeviceService>().getBuildMode() != BuildMode.release);
   Bloc.observer = LoggerService.talkerBloc;
 
   /// Init remote datasource
@@ -83,8 +134,6 @@ Future<void> _init() async {
       },
     ),
   ]);
-
-  // FirebaseMessagingService.registerBackgroundMessageHandler();
 
   /// Init Firebase
   // final firebase = await FirebaseCoreService.init(
@@ -102,6 +151,8 @@ Future<void> _init() async {
   //   FirebaseCrashlyticsService.init(),
   //   FirebaseRemoteConfigService.init(locator<DeviceService>().getFlavorMode(), firebase),
   // ]);
+  //
+  // FirebaseMessagingService.registerBackgroundMessageHandler();
 
   /// Init localization
   await EasyLocalization.ensureInitialized();
@@ -150,56 +201,64 @@ class FlutterApp extends StatelessWidget {
             theme: ThemeConstants.light,
             darkTheme: ThemeConstants.dark,
             themeMode: context.watch<ThemeProvider>().mode,
-            localizationsDelegates: context.localizationDelegates,
+            localizationsDelegates: [
+              EasyLocalization.of(context)!.delegate,
+              ...material_ui.GlobalMaterialLocalizations.delegates,
+            ],
             supportedLocales: context.supportedLocales,
             locale: context.locale,
             routerConfig: AppRouter.configs,
             builder: (context, screen) {
-              return AnnotatedRegion<SystemUiOverlayStyle>(
-                value: SystemUiOverlayStyle(
-                  statusBarBrightness: context.watch<ThemeProvider>().brightness,
-                ),
-                child: MediaQuery(
-                  /// To prevent system text scaling
-                  data: MediaQuery.of(context).copyWith(
-                    textScaler: TextScaler.linear(1.0),
-                  ),
-                  child: DefaultTextStyle(
-                    style: Theme.of(context).textTheme.bodyMedium!,
-                    child: GestureDetector(
-                      /// To hide keyboard if we touch the screen
-                      onTap: () {
-                        FocusManager.instance.primaryFocus?.unfocus();
-                      },
-                      child: Stack(
-                        children: <Widget>[
-                          Positioned.fill(
-                            child: Container(
-                              color: Theme.of(context).scaffoldBackgroundColor,
-                            ),
-                          ),
-                          if (screen != null)
-                            Positioned.fill(
-                              child: ScreenBuilder(child: screen),
-                            ),
-                          SafeArea(
-                            child: InAppNotificationBuilder(),
-                          ),
-                          if (locator<DeviceService>().getFlavorMode() != FlavorMode.prod)
-                            Positioned(
-                              bottom: 0.0,
-                              right: 0.0,
-                              child: DevBuildVersionPlaceholder(),
-                            ),
-                          if (locator<DeviceService>().showExperimentalFeatures && !context.watch<LoggerProvider>().isOpened)
-                            Positioned(
-                              bottom: 60.0,
-                              right: 4.0,
-                              child: LoggerScreen.button(
-                                () => AppRouter.configs.pushNamed(LoggerScreen.routePath),
+              return material_ui.MaterialUiCompatibilityBridge(
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: AnnotatedRegion<SystemUiOverlayStyle>(
+                    value: SystemUiOverlayStyle(
+                      statusBarBrightness: context.watch<ThemeProvider>().brightness,
+                    ),
+                    child: MediaQuery(
+                      /// To prevent system text scaling
+                      data: MediaQuery.of(context).copyWith(
+                        textScaler: TextScaler.linear(1.0),
+                      ),
+                      child: DefaultTextStyle(
+                        style: Theme.of(context).textTheme.bodyMedium!,
+                        child: GestureDetector(
+                          /// To hide keyboard if we touch the screen
+                          onTap: () {
+                            FocusManager.instance.primaryFocus?.unfocus();
+                          },
+                          child: Stack(
+                            children: <Widget>[
+                              Positioned.fill(
+                                child: Container(
+                                  color: Theme.of(context).scaffoldBackgroundColor,
+                                ),
                               ),
-                            ),
-                        ],
+                              if (screen != null)
+                                Positioned.fill(
+                                  child: ScreenBuilder(child: screen),
+                                ),
+                              SafeArea(
+                                child: InAppNotificationBuilder(),
+                              ),
+                              if (locator<DeviceService>().getFlavorMode() != FlavorMode.prod)
+                                Positioned(
+                                  bottom: 0.0,
+                                  right: 0.0,
+                                  child: DevBuildVersionPlaceholder(),
+                                ),
+                              if (locator<DeviceService>().showExperimentalFeatures && !context.watch<LoggerProvider>().isOpened)
+                                Positioned(
+                                  bottom: 60.0,
+                                  right: 4.0,
+                                  child: LoggerScreen.button(
+                                    () => AppRouter.configs.pushNamed(LoggerScreen.routePath),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),

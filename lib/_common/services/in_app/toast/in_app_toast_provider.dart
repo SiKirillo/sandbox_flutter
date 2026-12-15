@@ -16,7 +16,7 @@ class InAppToastProvider with ChangeNotifier {
     LoggerService.logTrace('InAppToastProvider -> addToast()');
     InAppToastData formattedToast = toast;
 
-    if (formattedToast.description == null || formattedToast.description.toString().isEmpty) {
+    if (formattedToast.description.toString().isEmpty) {
       LoggerService.logWarning('InAppToastProvider -> addToast(): toast description is empty');
       formattedToast = InAppToastData(
         id: formattedToast.id,

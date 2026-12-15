@@ -29,7 +29,7 @@ class InAppNotificationProvider with ChangeNotifier {
     }
 
     InAppNotificationData formattedNotification = notification;
-    if (formattedNotification.message == null || formattedNotification.message.toString().isEmpty) {
+    if (formattedNotification.message.toString().isEmpty) {
       LoggerService.logWarning('InAppNotificationProvider -> addNotification(): notification message is empty');
       formattedNotification = InAppNotificationData(
         id: formattedNotification.id,

@@ -45,6 +45,7 @@ import 'package:sms_autofill/sms_autofill.dart' as sms;
 import 'package:uuid/uuid.dart';
 
 import '../features/camera/camera.dart';
+import '../features/health/health.dart';
 import 'services/logger/logger_service.dart';
 import 'services/in_app/dialogs/in_app_dialogs_provider.dart';
 import 'services/in_app/notifications/in_app_notification_provider.dart';

@@ -106,7 +106,7 @@ class DialogWrapper extends StatelessWidget {
                           SizedBox(
                             height: options.labelIndent,
                           ),
-                        if (descriptionWidget != null) descriptionWidget,
+                        ?descriptionWidget,
                       ],
                     ),
                   ),

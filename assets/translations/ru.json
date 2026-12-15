@@ -201,5 +201,33 @@
   "other": {
     "unknown": "Неизвестно",
     "technical_error": "Произошла техническая ошибка"
+  },
+  "health": {
+    "title": "Health Connect",
+    "auto_import": "Автоимпорт активностей",
+    "ensure_ready": "Подключить Health Connect",
+    "open_app": "Открыть Health Connect",
+    "refresh_candidates": "Обновить список",
+    "import_all": "Импортировать новые",
+    "ready": "Готово к работе",
+    "candidates_loaded": "Найдено записей: {count}",
+    "no_candidates": "Нет кандидатов для импорта",
+    "imported": "Импортировано",
+    "ready_to_import": "Готово",
+    "unresolved": "Без каталога",
+    "android_only": "Health Connect доступен только на Android",
+    "android_version": "Нужен Android 9 или новее",
+    "sdk_update_required": "Обновите Health Connect",
+    "sdk_unavailable": "Health Connect недоступен",
+    "permission_denied": "Нет доступа к данным Health Connect",
+    "connect_failed": "Не удалось подключить Health Connect: {error}",
+    "import_in_progress": "Импорт уже выполняется",
+    "import_error": "Ошибка импорта из Health Connect",
+    "import_error_details": "Ошибка импорта: {error}",
+    "import_success": "Импортировано активностей: {count}",
+    "import_empty": "Новых активностей не найдено",
+    "daily_activity": "Активность за день",
+    "source_current_app": "Это приложение",
+    "source_smart_device": "Умное устройство"
   }
 }

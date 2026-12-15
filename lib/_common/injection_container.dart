@@ -29,6 +29,14 @@ void _initCommon() {
     () => CameraRepository(),
   );
 
+  /// Health Connect
+  locator.registerLazySingleton(
+    () => HealthActivityRepository(),
+  );
+  locator.registerLazySingleton(
+    () => HealthConnectService(),
+  );
+
   /// Providers
   locator.registerLazySingleton(
     () => ThemeProvider(),
