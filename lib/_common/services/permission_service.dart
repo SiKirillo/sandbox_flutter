@@ -1,7 +1,27 @@
 part of '../common.dart';
 
+enum AppPermissionStatus {
+  granted,
+  limited,
+  denied,
+  permanentlyDenied,
+  serviceDisabled,
+  cancelled,
+}
+
+final class AppPermissionResult {
+  final AppPermissionStatus status;
+
+  const AppPermissionResult(this.status);
+
+  bool get isGranted => status == AppPermissionStatus.granted || status == AppPermissionStatus.limited;
+  bool get isPermanentlyDenied => status == AppPermissionStatus.permanentlyDenied;
+  bool get isCancelled => status == AppPermissionStatus.cancelled;
+  bool get isServiceDisabled => status == AppPermissionStatus.serviceDisabled;
+}
+
 /// Camera and location permission checks and requests; shows custom dialogs/bottom sheets.
-class PermissionService {
+final class PermissionService {
   Future<bool> isCameraGranted() async {
     final status = await Permission.camera.status;
     return status == PermissionStatus.granted || status == PermissionStatus.limited;
@@ -13,14 +33,25 @@ class PermissionService {
     return serviceStatus == ServiceStatus.enabled && (status == PermissionStatus.granted || status == PermissionStatus.limited);
   }
 
-  Future<bool> requestCameraPermission({BuildContext? context}) async {
+  AppPermissionStatus mapPermissionStatus(PermissionStatus status) {
+    return switch (status) {
+      PermissionStatus.granted => AppPermissionStatus.granted,
+      PermissionStatus.limited => AppPermissionStatus.limited,
+      PermissionStatus.provisional => AppPermissionStatus.limited,
+      PermissionStatus.permanentlyDenied => AppPermissionStatus.permanentlyDenied,
+      PermissionStatus.restricted => AppPermissionStatus.permanentlyDenied,
+      PermissionStatus.denied => AppPermissionStatus.denied,
+    };
+  }
+
+  Future<AppPermissionResult> requestCameraPermission({BuildContext? context}) async {
     LoggerService.logTrace('PermissionService -> requestCameraPermission()');
     final response = await locator<InAppDialogsProvider>().showBottomSheetCustom(
       child: _CameraPermissionBottomSheet(),
     );
 
     if (response != true) {
-      return false;
+      return const AppPermissionResult(AppPermissionStatus.cancelled);
     }
 
     PermissionStatus status = await Permission.camera.status;
@@ -28,7 +59,8 @@ class PermissionService {
       status = await Permission.camera.request();
     }
 
-    if (status != PermissionStatus.granted && status != PermissionStatus.limited) {
+    final result = AppPermissionResult(mapPermissionStatus(status));
+    if (!result.isGranted) {
       await locator<InAppDialogsProvider>().showDialogCustom(
         child: CustomActionDialog(
           title: 'permissions.camera.camera_disabled.label'.tr(),
@@ -46,10 +78,10 @@ class PermissionService {
       );
     }
 
-    return status == PermissionStatus.granted || status == PermissionStatus.limited;
+    return result;
   }
 
-  Future<bool> requestLocationPermission({BuildContext? context}) async {
+  Future<AppPermissionResult> requestLocationPermission({BuildContext? context}) async {
     LoggerService.logTrace('PermissionService -> requestLocationPermission()');
     /// Without location package
     // ServiceStatus serviceStatus = await Permission.location.serviceStatus;
@@ -79,22 +111,22 @@ class PermissionService {
         await _checkIfPermissionDenied(status, context);
         status = await Permission.location.request();
       } else {
-        return false;
+        return const AppPermissionResult(AppPermissionStatus.cancelled);
       }
     }
 
-    bool isLocationPermissionProvided = status == PermissionStatus.granted || status == PermissionStatus.limited;
-    if (isLocationPermissionProvided) {
+    final result = AppPermissionResult(mapPermissionStatus(status));
+    if (result.isGranted) {
       bool isServiceEnabled = await locator<LocationService>().isLocationServiceGranted();
       if (!isServiceEnabled) {
         isServiceEnabled = await locator<LocationService>().requestLocationServicePermission();
         if (!isServiceEnabled) {
-          return false;
+          return const AppPermissionResult(AppPermissionStatus.serviceDisabled);
         }
       }
     }
 
-    return isLocationPermissionProvided;
+    return result;
   }
 
   Future<void> _checkIfPermissionDenied(PermissionStatus status, BuildContext? context) async {

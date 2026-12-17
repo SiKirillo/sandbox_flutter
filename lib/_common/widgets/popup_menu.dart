@@ -399,7 +399,20 @@ class _DefaultCheckedPopupMenuItemState<T> extends _DefaultPopupMenuItemState<T,
     super.initState();
     _controller = AnimationController(duration: _fadeDuration, vsync: this)
       ..value = widget.checked ? 1.0 : 0.0
-      ..addListener(() => setState(() {}));
+      ..addListener(_onAnimationTick);
+  }
+
+  void _onAnimationTick() {
+    if (mounted) {
+      setState(() {});
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_onAnimationTick);
+    _controller.dispose();
+    super.dispose();
   }
 
   @override

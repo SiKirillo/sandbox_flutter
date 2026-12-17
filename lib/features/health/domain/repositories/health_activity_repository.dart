@@ -1,7 +1,7 @@
 part of '../../health.dart';
 
 /// In-memory catalog + diary days for Health Connect sandbox flows.
-class HealthActivityRepository {
+final class HealthActivityRepository {
   final List<HealthActivityEntity> _catalog = [
     _catalogItem(1, 'Бег', 'Кардио на открытом воздухе или дорожке', 300),
     _catalogItem(2, 'Ходьба', 'Пешая активность и шаги за день', 180),

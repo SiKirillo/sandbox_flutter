@@ -1,6 +1,6 @@
 part of '../../camera.dart';
 
-class CameraSettingsOptions {
+final class CameraSettingsOptions {
   final double maxSizeMB;
   final int maxLongestPx, maxShortestPx;
 

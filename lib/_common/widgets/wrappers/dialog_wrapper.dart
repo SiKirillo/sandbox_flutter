@@ -194,7 +194,7 @@ class DialogWrapper extends StatelessWidget {
   }
 }
 
-class DialogWrapperOptions {
+final class DialogWrapperOptions {
   final EdgeInsets labelPadding, contentPadding, closeButtonPadding;
   final double labelIndent;
   final CrossAxisAlignment labelAlignment;

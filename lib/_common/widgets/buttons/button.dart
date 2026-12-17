@@ -189,7 +189,7 @@ class CustomButton extends StatelessWidget {
   }
 }
 
-class CustomButtonOptions {
+final class CustomButtonOptions {
   final double? height, width;
   final double? size;
   final double progressSize;

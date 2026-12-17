@@ -20,6 +20,7 @@ class _BarcodeManualBottomSheetState extends State<BarcodeManualBottomSheet> {
   @override
   void dispose() {
     _controller.removeListener(_checkButtonDisability);
+    _controller.dispose();
     super.dispose();
   }
 

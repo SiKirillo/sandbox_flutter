@@ -1,8 +1,17 @@
 part of 'firebase_core_service.dart';
 
 class FirebaseCrashlyticsService {
+  static bool get _isFirebaseReady => Firebase.apps.isNotEmpty;
+
   static Future<void> init() async {
     LoggerService.logTrace('FirebaseCrashlyticsService -> init()');
+    if (!_isFirebaseReady) {
+      LoggerService.logWarning(
+        'FirebaseCrashlyticsService -> init() skipped: Firebase not initialized',
+      );
+      return;
+    }
+
     await Future.wait([
       FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true),
       FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true),
@@ -22,6 +31,15 @@ class FirebaseCrashlyticsService {
     required dynamic stackTrace,
     bool isFatal = false,
   }) async {
+    if (!_isFirebaseReady) {
+      LoggerService.logError(
+        'FirebaseCrashlyticsService -> recordError() skipped: Firebase not initialized',
+        exception: error is Object ? error : null,
+        stackTrace: stackTrace is StackTrace ? stackTrace : null,
+      );
+      return;
+    }
+
     await FirebaseCrashlytics.instance.recordError(error, stackTrace, fatal: isFatal);
   }
 
@@ -30,6 +48,14 @@ class FirebaseCrashlyticsService {
     required String message,
     required String normalized,
   }) async {
+    if (!_isFirebaseReady) {
+      LoggerService.logError(
+        'FirebaseCrashlyticsService -> recordInvalidSignature() skipped: Firebase not initialized\n'
+        '$message\nsigning_certificate=$normalized',
+      );
+      return;
+    }
+
     await Future.wait([
       FirebaseCrashlytics.instance.log(message),
       FirebaseCrashlytics.instance.setCustomKey('signing_certificate', normalized),
@@ -39,6 +65,13 @@ class FirebaseCrashlyticsService {
   }
 
   static Future<void> crash() async {
+    if (!_isFirebaseReady) {
+      LoggerService.logWarning(
+        'FirebaseCrashlyticsService -> crash() skipped: Firebase not initialized',
+      );
+      return;
+    }
+
     await FirebaseCrashlytics.instance.log('FirebaseCrashlyticsService -> crash()');
     FirebaseCrashlytics.instance.crash();
   }

@@ -65,10 +65,38 @@ class _HealthConnectScreenState extends State<HealthConnectScreen> {
     });
   }
 
+  void _notifyImportResult(HealthImportResult result) {
+    final notifications = locator<InAppNotificationProvider>();
+    if (!result.isSuccess) {
+      notifications.addNotification(
+        InAppNotificationData.warning(
+          message: result.errorMessage ?? 'health.import_error'.tr(),
+        ),
+      );
+      return;
+    }
+
+    notifications.addNotification(
+      InAppNotificationData.success(
+        message: result.importedCount > 0
+            ? 'health.import_success'.tr(namedArgs: {'count': '${result.importedCount}'})
+            : 'health.import_empty'.tr(),
+      ),
+    );
+  }
+
+  String? get _currentPackageName {
+    if (!locator.isRegistered<DeviceService>()) {
+      return null;
+    }
+    
+    return locator<DeviceService>().packageData.packageName;
+  }
+
   Future<void> _onImportAll() async {
     await _run(() async {
       final result = await _service.importNewCandidates();
-      result.notify();
+      _notifyImportResult(result);
       setState(() {
         _statusMessage = result.isSuccess
             ? 'health.import_success'.tr(namedArgs: {'count': '${result.count}'})
@@ -154,7 +182,7 @@ class _HealthConnectScreenState extends State<HealthConnectScreen> {
                           final candidate = _candidates[index];
                           return CustomListTile(
                             title: candidate.activityTypeLabel,
-                            subtitle: '${candidate.displaySourceName}\n${candidate.start} → ${candidate.end}',
+                            subtitle: '${candidate.displaySourceName(currentPackageName: _currentPackageName)}\n${candidate.start} → ${candidate.end}',
                             trailing: CustomText(
                               text: candidate.alreadyImported
                                   ? 'health.imported'.tr()

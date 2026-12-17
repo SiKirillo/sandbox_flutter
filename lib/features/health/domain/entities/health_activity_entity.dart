@@ -9,7 +9,7 @@ enum HealthActivitySource {
   const HealthActivitySource(this.value);
 }
 
-class HealthActivityEntity {
+final class HealthActivityEntity {
   final int id;
   final int elementId;
   final String name;
@@ -57,7 +57,7 @@ class HealthActivityEntity {
   }
 }
 
-class HealthDayEntity {
+final class HealthDayEntity {
   final DateTime date;
   final List<HealthActivityEntity> activities;
 

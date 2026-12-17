@@ -331,7 +331,7 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> with WidgetsBin
   }
 }
 
-class CustomAppBarOptions {
+final class CustomAppBarOptions {
   /// Reserved for future MorphingAppBar use; not passed to [AppBar] / [SliverAppBar] yet.
   final String heroTag;
   final EdgeInsets appBarPadding;

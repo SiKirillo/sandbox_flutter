@@ -35,12 +35,14 @@ class InAppSlider extends StatefulWidget {
 
 class _InAppSliderState extends State<InAppSlider> {
   late final PageController _controller;
+  late final bool _ownsController;
   bool get _isBuilder => widget.itemBuilder != null;
   int get _length => _isBuilder ? widget.itemCount! : widget.children!.length;
 
   @override
   void initState() {
     super.initState();
+    _ownsController = widget.controller == null;
     _controller = widget.controller ?? PageController();
     locator<InAppSliderProvider>().init(
       sliderKey: widget.sliderKey,
@@ -61,6 +63,10 @@ class _InAppSliderState extends State<InAppSlider> {
   @override
   void dispose() {
     locator<InAppSliderProvider>().remove(widget.sliderKey);
+    if (_ownsController) {
+      _controller.dispose();
+    }
+
     super.dispose();
   }
 
@@ -173,7 +179,7 @@ class _InAppSliderState extends State<InAppSlider> {
   }
 }
 
-class InAppSliderOptions {
+final class InAppSliderOptions {
   final Duration duration;
   final Curve animation;
   final ScrollPhysics physics;

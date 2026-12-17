@@ -1,7 +1,7 @@
 part of '../_common/common.dart';
 
 /// Generic failure for non-HTTP/non-network errors (e.g. validation, local logic).
-class CommonFailure extends Failure {
+final class CommonFailure extends Failure {
   const CommonFailure({
     required super.message,
     super.description,
@@ -9,7 +9,7 @@ class CommonFailure extends Failure {
 }
 
 /// Failure when device has no internet (wifi/ethernet/mobile).
-class NetworkFailure extends Failure {
+final class NetworkFailure extends Failure {
   NetworkFailure() : super(
     message: 'errors.other.no_internet'.tr(),
     description: null,
@@ -17,7 +17,7 @@ class NetworkFailure extends Failure {
 }
 
 /// HTTP/API failure; use [HttpFailure.get] to build from request/response/status.
-class HttpFailure extends Failure {
+final class HttpFailure extends Failure {
   final String? errorCode;
 
   const HttpFailure({
@@ -81,7 +81,7 @@ enum BiometricFailureType {
 }
 
 /// Failure from biometric authentication (see [BiometricFailureType]).
-class BiometricFailure extends Failure {
+final class BiometricFailure extends Failure {
   const BiometricFailure({
     required super.message,
     super.description,

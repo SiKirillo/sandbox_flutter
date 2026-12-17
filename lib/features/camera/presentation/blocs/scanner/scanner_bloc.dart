@@ -53,7 +53,7 @@ class ScannerBloc extends CustomBloc<ScannerBlocEvent, ScannerState> {
   }
 
   Future<void> _onInit(Init_ScannerEvent event, Emitter<ScannerState> emit) async {
-    await releasePhotoCamera();
+    final photoCameraReleased = await releasePhotoCamera();
     await Future.delayed(OtherConstants.defaultAnimationDuration);
 
     final isPermissionGranted = await locator<PermissionService>().isCameraGranted();
@@ -63,11 +63,11 @@ class ScannerBloc extends CustomBloc<ScannerBlocEvent, ScannerState> {
       settings: event.settings,
       orientations: supportedOrientations,
       isPermissionGranted: isPermissionGranted,
-      isPhotoCameraReleased: true,
+      isPhotoCameraReleased: photoCameraReleased,
       isReady: true,
     ));
 
-    if (isPermissionGranted) {
+    if (isPermissionGranted && photoCameraReleased) {
       add(InitScannerController_ScannerEvent());
     }
   }
@@ -82,7 +82,7 @@ class ScannerBloc extends CustomBloc<ScannerBlocEvent, ScannerState> {
   }
 
   Future<void> _onRestartScannerController(RestartScannerController_ScannerEvent event, Emitter<ScannerState> emit) async {
-    await releasePhotoCamera();
+    final photoCameraReleased = await releasePhotoCamera();
 
     final oldController = state.controller;
     if (oldController != null) {
@@ -92,8 +92,9 @@ class ScannerBloc extends CustomBloc<ScannerBlocEvent, ScannerState> {
     if (isClosed) return;
 
     emit(state.copyWithForced(controller: null));
+    emit(state.copyWith(isPhotoCameraReleased: photoCameraReleased));
 
-    if (!state.isPermissionGranted) {
+    if (!state.isPermissionGranted || !photoCameraReleased) {
       return;
     }
 
@@ -210,7 +211,7 @@ class ScannerBloc extends CustomBloc<ScannerBlocEvent, ScannerState> {
     final isPermissionGranted = event.isPermissionGranted ?? await locator<PermissionService>().isCameraGranted();
     emit(state.copyWith(isPermissionGranted: isPermissionGranted));
 
-    if (isPermissionGranted && state.controller == null) {
+    if (isPermissionGranted && state.isPhotoCameraReleased && state.controller == null) {
       add(InitScannerController_ScannerEvent());
     }
   }
@@ -231,28 +232,20 @@ class ScannerBloc extends CustomBloc<ScannerBlocEvent, ScannerState> {
   }
 
   /// Releases the photo [CameraController] so [mobile_scanner] can use the device camera.
-  Future<void> releasePhotoCamera({
+  /// Ownership stays in [CameraBloc] — waits for state clear, init quiescence, and native dispose.
+  /// Returns `false` when release is not confirmed (caller must not open the scanner).
+  Future<bool> releasePhotoCamera({
     Duration settleDelay = const Duration(milliseconds: 500),
   }) async {
-    final controller = locator<CameraBloc>().state.controller;
-    if (controller == null) {
-      return;
-    }
-
-    try {
-      if (controller.value.isInitialized) {
-        await controller.pausePreview();
-      }
-      await controller.dispose();
-    } on Exception catch (e, stackTrace) {
+    final cameraBloc = locator<CameraBloc>();
+    final released = await cameraBloc.ensureHardwareReleased();
+    if (!released) {
       LoggerService.logWarning(
-        'ScannerBloc -> releasePhotoCamera() dispose failed',
-        exception: e,
-        stackTrace: stackTrace,
+        'ScannerBloc -> releasePhotoCamera() did not confirm camera hardware release',
       );
     }
 
-    locator<CameraBloc>().add(Reset_CameraEvent());
     await Future.delayed(settleDelay);
+    return released;
   }
 }

@@ -1,7 +1,7 @@
 part of '../../common.dart';
 
 /// Generic deep-link match result for [DeepLinkService].
-class DeepLinkMatch {
+final class DeepLinkMatch {
   final Uri uri;
   final String? id;
 
@@ -9,7 +9,7 @@ class DeepLinkMatch {
 }
 
 /// Configurable parser: custom scheme and/or https host + path prefix.
-class DeepLinkParser {
+final class DeepLinkParser {
   final String? customScheme;
   final String? httpsHost;
   final String pathPrefix;

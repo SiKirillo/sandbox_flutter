@@ -3,7 +3,7 @@ part of '../_common/common.dart';
 /// GoRouter configuration: routes (splash, camera, logger), [key], and [configs].
 /// Use [init] to merge feature/shell routes. Use [defaultSwipeablePageBuilder]
 /// for swipe-back page construction. Prefer [AppNavigation] for guarded pushes.
-class AppRouter {
+final class AppRouter {
   static GlobalKey<NavigatorState> get key => _rootRouterKey;
   static final _rootRouterKey = GlobalKey<NavigatorState>();
   static final _routingConfig = ValueNotifier<RoutingConfig>(_initialConfig);

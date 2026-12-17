@@ -8,7 +8,7 @@ enum HealthConnectReadyStatus {
   permissionDenied,
 }
 
-class HealthConnectReadyResult {
+final class HealthConnectReadyResult {
   final HealthConnectReadyStatus status;
   final String message;
 
@@ -17,7 +17,7 @@ class HealthConnectReadyResult {
   bool get isReady => status == HealthConnectReadyStatus.ready;
 }
 
-class HealthImportResult {
+final class HealthImportResult {
   final int importedCount;
   final String? errorMessage;
 
@@ -27,31 +27,11 @@ class HealthImportResult {
 
   bool get isSuccess => errorMessage == null;
   int get count => importedCount;
-
-  void notify() {
-    final notifications = locator<InAppNotificationProvider>();
-    if (!isSuccess) {
-      notifications.addNotification(
-        InAppNotificationData.warning(
-          message: errorMessage ?? 'health.import_error'.tr(),
-        ),
-      );
-      return;
-    }
-
-    notifications.addNotification(
-      InAppNotificationData.success(
-        message: importedCount > 0
-            ? 'health.import_success'.tr(namedArgs: {'count': '$importedCount'})
-            : 'health.import_empty'.tr(),
-      ),
-    );
-  }
 }
 
 enum HealthActivityImportKind { workout, daily }
 
-class HealthActivityImportCandidate {
+final class HealthActivityImportCandidate {
   final String id;
   final HealthActivityImportKind kind;
   final DateTime start;
@@ -82,7 +62,7 @@ class HealthActivityImportCandidate {
 
   bool get canImport => catalogActivity != null && !alreadyImported;
 
-  String get displaySourceName {
+  String displaySourceName({String? currentPackageName}) {
     final trimmed = sourceName.trim();
     if (trimmed.isEmpty) {
       return '';
@@ -96,10 +76,10 @@ class HealthActivityImportCandidate {
       return 'Health Connect';
     }
 
+    final packageName = currentPackageName?.toLowerCase();
     if (lower == 'com.example.sandbox_flutter' ||
         lower == 'sandbox_flutter' ||
-        (locator.isRegistered<DeviceService>() &&
-            lower == locator<DeviceService>().packageData.packageName.toLowerCase())) {
+        (packageName != null && packageName.isNotEmpty && lower == packageName)) {
       return 'health.source_current_app'.tr();
     }
 

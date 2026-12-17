@@ -46,8 +46,8 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
 
   Future<void> _handlePermissionStatus() async {
     if (!await locator<PermissionService>().isCameraGranted()) {
-      final isPermissionGranted = await locator<PermissionService>().requestCameraPermission(context: context);
-      locator<ScannerBloc>().add(UpdatePermissionStatus_ScannerEvent(isPermissionGranted: isPermissionGranted));
+      final result = await locator<PermissionService>().requestCameraPermission(context: context);
+      locator<ScannerBloc>().add(UpdatePermissionStatus_ScannerEvent(isPermissionGranted: result.isGranted));
       await Future.delayed(OtherConstants.defaultAnimationDuration);
     }
   }

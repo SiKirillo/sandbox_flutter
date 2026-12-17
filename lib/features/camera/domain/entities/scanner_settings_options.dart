@@ -5,7 +5,7 @@ enum ScannerType {
   many;
 }
 
-class ScannerSettingsOptions {
+final class ScannerSettingsOptions {
   final ScannerType type;
   final List<BarcodeFormat> formats;
   final Function(Set<ScannedCodeEntity>)? onScanned;

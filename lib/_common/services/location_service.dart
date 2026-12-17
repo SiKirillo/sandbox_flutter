@@ -1,7 +1,7 @@
 part of '../common.dart';
 
 /// Wraps [location] package: checks/requests location service and gets current position.
-class LocationService {
+final class LocationService {
   final _location = location.Location();
 
   Future<bool> isLocationServiceGranted() async {
@@ -15,8 +15,8 @@ class LocationService {
 
   Future<location.LocationData?> getLocationData() async {
     if (!await locator<PermissionService>().isLocationGranted()) {
-      final isGranted = await locator<PermissionService>().requestLocationPermission();
-      if (!isGranted) return null;
+      final result = await locator<PermissionService>().requestLocationPermission();
+      if (!result.isGranted) return null;
       await Future.delayed(OtherConstants.defaultAnimationDuration);
     }
 

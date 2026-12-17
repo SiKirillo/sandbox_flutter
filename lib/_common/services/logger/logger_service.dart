@@ -22,7 +22,7 @@ part 'custom_dio_observer.dart';
 part 'custom_route_observer.dart';
 
 /// Central logging via Talker: [init] configures Dio/Bloc/Route observers; use log* for custom messages.
-class LoggerService {
+final class LoggerService {
   static late final Talker _talker;
   static late final CustomDioLogger _talkerDio;
   static late final CustomBlocObserver _talkerBloc;

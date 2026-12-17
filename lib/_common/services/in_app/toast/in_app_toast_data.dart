@@ -1,6 +1,6 @@
 part of 'in_app_toast_provider.dart';
 
-class InAppToastData {
+final class InAppToastData {
   final int id;
   final ValueKey<String> key;
   final Object? label;

@@ -1,6 +1,6 @@
 part of '../../camera.dart';
 
-class CameraRepository {
+final class CameraRepository {
   Future<File?> generateFileFromBytes(String bytes) async {
     LoggerService.logTrace('CameraRepository -> generateFileFromBytes()');
     try {

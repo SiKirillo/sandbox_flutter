@@ -6,7 +6,7 @@ enum InAppNotificationType {
   info,
 }
 
-class InAppNotificationData {
+final class InAppNotificationData {
   final int id;
   final Object message;
   final InAppNotificationType type;

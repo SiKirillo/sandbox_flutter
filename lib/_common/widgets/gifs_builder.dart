@@ -168,10 +168,12 @@ class GifsBuilder extends StatefulWidget {
 
 class _GifsBuilderState extends State<GifsBuilder> {
   late final GifController _controller;
+  late final bool _ownsController;
 
   @override
   void initState() {
     super.initState();
+    _ownsController = widget.controller == null;
     _controller = widget.controller ?? GifController();
     _controller.addListener(_listener);
     _loadImage();
@@ -187,9 +189,11 @@ class _GifsBuilderState extends State<GifsBuilder> {
 
   @override
   void dispose() {
-    _controller.stop();
     _controller.removeListener(_listener);
-   _controller.dispose();
+    if (_ownsController) {
+      _controller.stop();
+      _controller.dispose();
+    }
     super.dispose();
   }
 

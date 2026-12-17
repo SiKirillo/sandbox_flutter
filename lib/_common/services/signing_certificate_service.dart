@@ -1,6 +1,6 @@
 part of '../common.dart';
 
-class SigningCertificateService {
+final class SigningCertificateService {
   Future<bool> isSignatureValid(BuildMode buildMode) async {
     return (await inspect(buildMode)).isValid;
   }

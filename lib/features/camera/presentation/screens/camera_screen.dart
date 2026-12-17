@@ -69,8 +69,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
 
   Future<void> _handlePermissionStatus() async {
     if (!await locator<PermissionService>().isCameraGranted()) {
-      final isPermissionGranted = await locator<PermissionService>().requestCameraPermission(context: context);
-      locator<CameraBloc>().add(UpdatePermissionStatus_CameraEvent(isPermissionGranted: isPermissionGranted));
+      final result = await locator<PermissionService>().requestCameraPermission(context: context);
+      locator<CameraBloc>().add(UpdatePermissionStatus_CameraEvent(isPermissionGranted: result.isGranted));
       await Future.delayed(OtherConstants.defaultAnimationDuration);
     }
   }

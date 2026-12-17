@@ -72,7 +72,7 @@ class ScaffoldWrapper extends StatelessWidget {
   }
 }
 
-class ScaffoldWrapperOptions {
+final class ScaffoldWrapperOptions {
   final double navigationBarHeight;
   final EdgeInsets contentPadding;
   final Color? backgroundColor, drawerScrimColor;

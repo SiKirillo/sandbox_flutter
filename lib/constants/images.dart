@@ -1,7 +1,7 @@
 part of '../_common/common.dart';
 
 /// Asset paths for icons/images and [precacheAssets] for preloading.
-class ImageConstants {
+final class ImageConstants {
   static const svgPrefix = '.svg';
 
   static const _base = 'assets/icons';
