@@ -1,5 +1,11 @@
 part of '../common.dart';
 
+/// Project text widget. Replaces [Text].
+///
+/// Every user-facing string in the project goes through [CustomText]. Do not
+/// use [Text]. Overflow defaults to ellipsis. [isVerticalCentered] (the
+/// default) adds a baseline shift because the engine has no vertical text
+/// alignment; turn it off for a multiline block where that padding would clip.
 class CustomText extends StatelessWidget {
   final String text;
   final TextStyle? style;
@@ -70,6 +76,11 @@ class CustomText extends StatelessWidget {
   }
 }
 
+/// Project rich text widget. Replaces [Text.rich] and [RichText].
+///
+/// Use [CustomRichText] for an [InlineSpan]. Do not use [Text.rich] or
+/// [RichText]. Overflow defaults to ellipsis. Unlike [CustomText], this widget
+/// does not apply the vertical baseline shift.
 class CustomRichText extends StatelessWidget {
   final InlineSpan span;
   final TextAlign textAlign;
@@ -106,6 +117,11 @@ class CustomRichText extends StatelessWidget {
   }
 }
 
+/// Highlights the first case-insensitive match of [pattern] inside [text].
+///
+/// Use this instead of a hand-built [Text.rich] for search hits. Only the
+/// first match is marked. That slice takes [backgroundColor] and does not
+/// keep [style]; [style] is applied to the whole string only when nothing matches.
 class CustomMatchText extends StatelessWidget {
   final String text;
   final String? pattern;

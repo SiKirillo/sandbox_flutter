@@ -1,6 +1,11 @@
 part of '../../common.dart';
 
-/// Modal dialog with [title], [content], and optional cancel/action buttons; [onPopInvoked] for result.
+/// Confirm or cancel dialog. Replaces [AlertDialog] and [CupertinoAlertDialog].
+///
+/// Use [CustomActionDialog]. Do not use those dialogs. Present it through
+/// [InAppDialogsProvider]. Android and web use the Material layout; iOS uses
+/// the Cupertino layout. An icon is shown only for the Material layout when
+/// [type] is not [CustomActionDialogType.none].
 class CustomActionDialog extends StatefulWidget {
   final Object title, content;
   final String? cancelText, actionText;
@@ -371,6 +376,10 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
   }
 }
 
+/// Icon role for [CustomActionDialog].
+///
+/// `none` draws no icon. `error` and `info` pick the icon and only affect
+/// the Material layout.
 enum CustomActionDialogType {
   error,
   info,

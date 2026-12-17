@@ -1,5 +1,10 @@
 part of '../common.dart';
 
+/// Capitalization and measured text size.
+///
+/// [toCamelCase] uppercases the first character and lowercases the rest; it
+/// does not produce camelCase. [calculateSize] lays the string out with
+/// [TextPainter] and ignores the widget tree's text scaler.
 extension StringExtension on String {
   /// First letter uppercase, rest lowercase.
   String toCamelCase() {

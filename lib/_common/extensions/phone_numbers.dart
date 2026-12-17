@@ -1,5 +1,9 @@
 part of '../common.dart';
 
+/// Digit stripping and display formatting for phone strings.
+///
+/// [toFormattedPhoneNumber] rewrites only a full `+CCC AA NNN NN NN` string.
+/// Any other shape is returned unchanged.
 extension PhoneNumbersExtension on String {
   /// Strips non-digits; if [length] is set, keeps only the last [length] digits.
   String toDigits({int? length}) {

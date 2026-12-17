@@ -1,5 +1,9 @@
 part of '../../../common.dart';
 
+/// Full-screen progress indicator at `/` while [AppStatus.splash] holds.
+///
+/// This screen does not navigate. [ScreenBuilder] leaves `/` when the status
+/// changes. Keyboard resize is off so the indicator does not jump.
 class SplashScreen extends StatelessWidget {
   static const routePath = '/';
 

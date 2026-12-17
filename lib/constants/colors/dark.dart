@@ -1,5 +1,9 @@
 part of '../../_common/common.dart';
 
+/// Raw dark-theme channel values.
+///
+/// Read them through [PaletteColors]. Green is kept dark enough that a white
+/// label on it stays at least 4.5:1.
 final class _DarkPaletteColors {
   /// Common
   final green = Color(0xFF146C3E); // Primary action, white label stays ≥4.5:1

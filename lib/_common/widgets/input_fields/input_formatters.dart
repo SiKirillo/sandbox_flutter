@@ -1,5 +1,10 @@
 part of '../../common.dart';
 
+/// Collapses a run of whitespace into a single space.
+///
+/// When a collapse happens the caret is moved to the end of the new text.
+/// This is not what [CustomInputFieldOptions.allowSpaces] uses; that flag
+/// denies whitespace entirely.
 class WhitespaceInputFormatter extends TextInputFormatter {
   static final uniqueWhitespaceFormat = RegExp(r'\s{2,}');
 
@@ -23,6 +28,10 @@ class WhitespaceInputFormatter extends TextInputFormatter {
   }
 }
 
+/// Strips carriage return, line feed, tab, form feed, and vertical tab.
+///
+/// [CustomTextInputField] installs this unless
+/// [CustomInputFieldOptions.allowUncommonSymbols] is true.
 class UncommonSymbolsInputFormatter extends TextInputFormatter {
   static final uniqueUncommonFormat = RegExp(r'[\r\n\t\f\v]');
 
@@ -76,6 +85,11 @@ class OverflowInputFormatter extends TextInputFormatter {
   }
 }
 
+/// Formats up to 9 digits as `(XX) XXX-XX-XX` and keeps the caret on the same digit.
+///
+/// A length under 3 is left without the closing parenthesis on purpose.
+/// [formatForValidation] adds the `+000` prefix and is what [PhoneNumberValidator]
+/// matches. [toJson] prefixes `+000` when the digit string is still short.
 class PhoneNumberFormatter extends TextInputFormatter {
   static const phoneNumberPrefix = '+000';
 

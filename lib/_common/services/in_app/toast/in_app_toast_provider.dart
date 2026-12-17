@@ -8,6 +8,11 @@ import '../../../services/logger/logger_service.dart';
 part 'in_app_toast_data.dart';
 part 'in_app_toast_builder.dart';
 
+/// Holds a single toast.
+///
+/// An empty description is replaced with a generic error string. A new
+/// [addToast] replaces the previous value. [removeToast] clears it only when
+/// [InAppToastData.isEqual] matches, which also compares the action callback.
 class InAppToastProvider with ChangeNotifier {
   InAppToastData? _inAppToast;
   InAppToastData? get toast => _inAppToast;

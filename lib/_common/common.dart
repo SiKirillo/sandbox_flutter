@@ -1,6 +1,10 @@
-/// Central library that aggregates common utilities, entities, extensions,
-/// app feature (blocs, repositories, storage), providers, services, and widgets
-/// for the application. Import this single file to access shared functionality.
+/// Central library for shared UI, services, storage, and app session state.
+///
+/// Import this file instead of its part files. A widget in this library
+/// replaces the matching Material widget: [CustomText] instead of [Text],
+/// [CustomButton] instead of the Material buttons, [ScaffoldWrapper] instead
+/// of [Scaffold], and the other `Custom*` and `*Wrapper` types the same way.
+/// Feature code uses the project widget when one exists.
 library;
 
 import 'dart:async';

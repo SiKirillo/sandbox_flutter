@@ -1,5 +1,12 @@
 part of '../../_common/common.dart';
 
+/// Semantic colors for the active theme.
+///
+/// Widgets call these accessors. A raw [Color], `Colors.white`, or
+/// `Colors.black` is not used for surfaces or body text: the light and dark
+/// values live in the private palettes, and dark body text stays at least
+/// 4.5:1. [PaletteColors.button] accepts a [Brightness] when the caller is
+/// not yet under the resolved theme.
 final class PaletteColors {
   static final light = _LightPaletteColors();
   static final dark = _DarkPaletteColors();

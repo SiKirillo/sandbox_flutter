@@ -1,10 +1,17 @@
 part of '../common.dart';
 
+/// Anchor chrome for [CustomPopupMenu].
+///
+/// `appbar` and `card` change the button that opens the menu, not the item layout.
 enum CustomPopupMenuType {
   appbar,
   card,
 }
 
+/// One row in [CustomPopupMenu].
+///
+/// [key] is the id delivered to the tap callback. [value] is the visible label.
+/// [isImportant] paints the row with [PaletteColors.popupMenuImportantText].
 class CustomPopupMenuItem {
   final String key;
   final String value;
@@ -17,6 +24,11 @@ class CustomPopupMenuItem {
   });
 }
 
+/// Project popup menu. Replaces [PopupMenuButton].
+///
+/// Use [CustomPopupMenu]. Do not use [PopupMenuButton]. The route is a local
+/// fork of the Material popup so the menu can take palette colors and the
+/// app-bar or card anchor.
 class CustomPopupMenu extends StatefulWidget {
   final List<CustomPopupMenuItem> items;
   final CustomPopupMenuType type;
@@ -101,7 +113,9 @@ class _CustomPopupMenuState extends State<CustomPopupMenu> {
   }
 }
 
-/// Custom PopupMenu implementation
+/// Durations and widths copied from the Material popup menu.
+///
+/// The route below is a local fork of that menu, so these values stay with it.
 const _kMenuDuration = Duration(milliseconds: 300);
 const _kMenuCloseIntervalEnd = 2.0 / 3.0;
 const _kMenuMaxWidth = 12.0 * _kMenuWidthStep;

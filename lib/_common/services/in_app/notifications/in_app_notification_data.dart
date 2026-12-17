@@ -1,11 +1,20 @@
 part of 'in_app_notification_provider.dart';
 
+/// Banner tone: warning, success, or info.
+///
+/// The builder keeps a warning on screen for 10 seconds and every other type
+/// for 4 seconds.
 enum InAppNotificationType {
   warning,
   success,
   info,
 }
 
+/// One banner. [message] is a [String] or a [Widget].
+///
+/// [id] hashes the message, type, and flags, so equal content shares an id.
+/// [fromFailure] always uses the warning tone. [isIgnored] makes the provider
+/// drop the item.
 final class InAppNotificationData {
   final int id;
   final Object message;

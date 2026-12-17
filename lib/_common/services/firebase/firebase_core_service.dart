@@ -17,6 +17,11 @@ part 'firebase_crashlytics_service.dart';
 part 'firebase_remote_config_service.dart';
 part 'firebase_messaging_service.dart';
 
+/// Calls [Firebase.initializeApp].
+///
+/// Crashlytics, Remote Config, and messaging are parts of this library, but
+/// startup does not call them: that block in the app entrypoint is commented
+/// out. Do not assume any Firebase service is live.
 class FirebaseCoreService {
   static Future<FirebaseApp> init({required String name, required FirebaseOptions options}) async {
     LoggerService.logInfo('FirebaseCoreService -> init(name: $name)');

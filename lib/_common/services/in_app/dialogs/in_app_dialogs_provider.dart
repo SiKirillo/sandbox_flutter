@@ -5,6 +5,12 @@ import 'package:flutter/material.dart';
 import '../../../common.dart';
 import '../../../services/logger/logger_service.dart';
 
+/// Shows bottom sheets and dialogs on the root navigator.
+///
+/// [init] must receive the router key during startup. Screens call
+/// [showBottomSheetCustom], [showDialogCustom], or [showGeneralDialogCustom]
+/// instead of [showModalBottomSheet], [showDialog], and [showGeneralDialog].
+/// [showGeneralDialogCustom] is the one that can sit above an open sheet.
 class InAppDialogsProvider {
   late final GlobalKey<NavigatorState> _key;
 

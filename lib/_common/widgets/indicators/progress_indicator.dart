@@ -1,5 +1,10 @@
 part of '../../common.dart';
 
+/// Project progress spinner. Replaces [CircularProgressIndicator].
+///
+/// Use [CustomProgressIndicator] or [CustomProgressIndicator.simple]. Do not
+/// use [CircularProgressIndicator]. The default form is a disc with a shadow
+/// and a small arc. [simple] is the bare arc used by the checkbox and the splash.
 class CustomProgressIndicator extends StatelessWidget {
   final double iconSize;
   final double indicatorSize;

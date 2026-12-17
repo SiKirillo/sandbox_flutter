@@ -1,5 +1,10 @@
 part of '../common.dart';
 
+/// Project bottom bar. Replaces [NavigationBar] and [BottomNavigationBar].
+///
+/// Use [CustomNavigationBar]. Do not use those Material bars. The bar adds
+/// the bottom view padding itself, so it must not sit inside another bottom
+/// [SafeArea]. [NavigationBarData.showNotificationPoint] draws a badge on that item.
 class CustomNavigationBar extends StatelessWidget {
   final List<NavigationBarData> items;
   final int currentIndex;
@@ -84,11 +89,18 @@ class CustomNavigationBar extends StatelessWidget {
   }
 }
 
+/// Background role for [CustomNavigationBar], resolved by the palette.
+///
+/// `white` and `blue` are the two chrome colors. They are not raw [Color] values.
 enum CustomNavigationBarType {
   white,
   blue,
 }
 
+/// One destination in [CustomNavigationBar].
+///
+/// [icon] must be an asset [String], an [Icon], or an [Image]. [countNotifications]
+/// is drawn only when [showNotificationPoint] is true and the count is positive.
 class NavigationBarData {
   final String label;
   final Object icon;

@@ -1,5 +1,11 @@
 part of '../common.dart';
 
+/// Compares the Android signing certificate with [EnvironmentConstants].
+///
+/// Debug and profile skip the plugin and stay valid. A read error or an empty
+/// signature is also reported as valid, with the failure on the result.
+/// Only a non-empty signature missing from the allowlist is invalid. The
+/// release startup check exits in that case.
 final class SigningCertificateService {
   Future<bool> isSignatureValid(BuildMode buildMode) async {
     return (await inspect(buildMode)).isValid;

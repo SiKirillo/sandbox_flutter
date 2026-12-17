@@ -1,5 +1,12 @@
 part of 'in_app_slider_provider.dart';
 
+/// Page strip whose height follows the current page.
+///
+/// Built on `ExpandablePageView`, so it is not a fixed-height [PageView].
+/// Index and length are written to [InAppSliderProvider] under [sliderKey].
+/// Omit the key and every slider shares one slot. The children constructor
+/// and [InAppSlider.builder] are mutually exclusive. Use this instead of [PageView]
+/// when a [CustomPageIndicator] must follow the same index.
 class InAppSlider extends StatefulWidget {
   final Object? sliderKey;
   final PageController? controller;
@@ -179,6 +186,10 @@ class _InAppSliderState extends State<InAppSlider> {
   }
 }
 
+/// Motion, physics, and padding for [InAppSlider].
+///
+/// Physics default to the bouncing always-scrollable setup. Duration defaults
+/// to 300 ms, matching [OtherConstants.defaultAnimationDuration].
 final class InAppSliderOptions {
   final Duration duration;
   final Curve animation;

@@ -1,5 +1,10 @@
 part of '../common.dart';
 
+/// Permission outcome, including two states the plugin does not report.
+///
+/// [serviceDisabled] means the system location service is off.
+/// [cancelled] means the user dismissed the in-app sheet. [limited] is still
+/// a grant for [AppPermissionResult.isGranted].
 enum AppPermissionStatus {
   granted,
   limited,
@@ -9,6 +14,11 @@ enum AppPermissionStatus {
   cancelled,
 }
 
+/// The status a screen should branch on.
+///
+/// [isGranted] is true for both granted and limited. A plain denial is not
+/// [isPermanentlyDenied]; that getter is only the permanent case, which is
+/// when the sheet offers the system settings.
 final class AppPermissionResult {
   final AppPermissionStatus status;
 
@@ -20,7 +30,13 @@ final class AppPermissionResult {
   bool get isServiceDisabled => status == AppPermissionStatus.serviceDisabled;
 }
 
-/// Camera and location permission checks and requests; shows custom dialogs/bottom sheets.
+/// Camera and location permission flow.
+///
+/// Call this instead of `permission_handler` from a screen. A denial can open
+/// a bottom sheet that sends the user to settings. Location also reports
+/// [AppPermissionStatus.serviceDisabled] when the system service is off.
+/// A new capability still needs the iOS usage string and the Android manifest
+/// entry in the same change.
 final class PermissionService {
   Future<bool> isCameraGranted() async {
     final status = await Permission.camera.status;

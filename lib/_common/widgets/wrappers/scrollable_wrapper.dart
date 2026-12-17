@@ -1,5 +1,13 @@
 part of '../../common.dart';
 
+/// Project scroll view. Replaces [SingleChildScrollView] and a hand-built [CustomScrollView].
+///
+/// Screens scroll through [ScrollableWrapper]. Do not use those two directly.
+/// Scroll physics turn on only when the content is taller than the viewport,
+/// unless [ScrollableWrapperOptions.isAlwaysScrollable] is set. The dialog
+/// type is a [SingleChildScrollView]; the other types are a [CustomScrollView]
+/// and are where [CustomSliverAppBar] belongs. Pull-to-refresh is ignored
+/// once the offset passes 10% of the screen height.
 class ScrollableWrapper extends StatefulWidget {
   final ScrollController? controller;
   final CustomSliverAppBar? sliverAppBar;
@@ -191,12 +199,22 @@ class _ScrollableWrapperState extends State<ScrollableWrapper> with WidgetsBindi
   }
 }
 
+/// How [ScrollableWrapper] fills the viewport.
+///
+/// `expanded` uses [SliverFillRemaining]. `slim` sizes to the content.
+/// `dialog` switches the whole wrapper to a single-child scroll view, which
+/// is the bottom-sheet case.
 enum ScrollableWrapperType {
   expanded, /// fills all remaining space
   slim, /// fills minimum
   dialog, /// in bottom sheets
 }
 
+/// Axis, padding, and scroll policy for [ScrollableWrapper].
+///
+/// [isScrollEnabled] false forces no scroll even when the content overflows.
+/// [isAlwaysScrollable] forces scroll even when the content fits, and skips
+/// the post-frame measurement that would otherwise turn physics off.
 class ScrollableWrapperOptions {
   final ScrollableWrapperType type;
   final Axis direction;

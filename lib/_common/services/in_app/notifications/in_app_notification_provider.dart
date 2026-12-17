@@ -8,6 +8,12 @@ import '../../../services/logger/logger_service.dart';
 part 'in_app_notification_data.dart';
 part 'in_app_notification_builder.dart';
 
+/// Queue of in-app banners. The widget tree reads [notification], the head.
+///
+/// An empty message is replaced with a generic warning. [isIgnored] drops the
+/// item. An important item clears the queue. A non-important item added while
+/// another banner is current does not notify until the head is removed.
+/// Surface failures here, not with a [SnackBar].
 class InAppNotificationProvider with ChangeNotifier {
   final _inAppNotifications = <InAppNotificationData>[];
   InAppNotificationData? get notification => _inAppNotifications.isNotEmpty ? _inAppNotifications[0] : null;

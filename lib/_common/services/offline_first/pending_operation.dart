@@ -64,6 +64,10 @@ class PendingOperation {
   }
 }
 
+/// Builds a [PendingOperation] with a new UUID.
+///
+/// The user key comes from [userKey], then [resolveUserKey], then `'guest'`.
+/// Domain and type are free-form strings owned by the caller.
 class PendingOperationFactory {
   static const _uuid = Uuid();
 

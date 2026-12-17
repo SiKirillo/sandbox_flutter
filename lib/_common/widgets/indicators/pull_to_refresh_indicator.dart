@@ -1,5 +1,10 @@
 part of '../../common.dart';
 
+/// Pull-to-refresh that reveals [CustomProgressIndicator]. Replaces [RefreshIndicator].
+///
+/// Use [CustomPullToRefreshIndicator] around a box scroll view. Do not use
+/// [RefreshIndicator]. A sliver scroll view uses [SliverRefreshIndicator] inside
+/// [ScrollableWrapper] instead.
 class CustomPullToRefreshIndicator extends StatelessWidget {
   final double size;
   final Future<void> Function() onRefresh;

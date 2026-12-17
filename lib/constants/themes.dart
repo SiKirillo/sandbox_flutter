@@ -1,6 +1,10 @@
 part of '../_common/common.dart';
 
-/// Application theme and typography (Montserrat).
+/// Light and dark [ThemeData] mounted by the root app.
+///
+/// Both themes set an Android [ZoomPageTransitionsBuilder] with enter-route
+/// snapshotting disabled. That avoids a Material 3 ripple bug during page
+/// transitions. Screens do not build their own [ThemeData].
 final class ThemeConstants {
   static ThemeData get light => ThemeData.lerp(ThemeData.light(), _lightTheme, 1.0).copyWith(
     scaffoldBackgroundColor: PaletteColors.light.scaffold,
@@ -177,7 +181,10 @@ final class ThemeConstants {
   }
 }
 
-/// Text styles used across the app. Name format: `{weight}{fontSize}`.
+/// Montserrat styles named `{weight}{fontSize}`.
+///
+/// Size and weight come from here. A feature does not invent a `fontSize`
+/// on a [TextStyle]; it copies one of these styles and overrides color.
 abstract final class TextTypography {
   static bool get _isDark => locator<ThemeProvider>().isDark;
   static const _fontFamily = 'Montserrat';

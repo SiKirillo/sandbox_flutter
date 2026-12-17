@@ -1,7 +1,10 @@
 part of '../../../common.dart';
 
-/// Global app BLoC: handles init, status updates, reset/logout, and failure handling.
-/// Use [Init_AppEvent] on startup; [UpdateStatus_AppEvent] for auth flow; [Reset_AppEvent] for logout.
+/// Session BLoC. [ScreenBuilder] reads [AppState.status] and changes route.
+///
+/// [onError] hides the blocking overlay and emits [HandleFailure_AppEvent],
+/// which only clears the processing flag. Status changes go through
+/// [UpdateStatus_AppEvent] and [Reset_AppEvent].
 class AppBloc extends CustomBloc<AppBlocEvent, AppState> {
   AppBloc(super.initialState) {
     /// Common

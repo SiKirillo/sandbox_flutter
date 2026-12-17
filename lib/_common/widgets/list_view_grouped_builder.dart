@@ -1,6 +1,10 @@
 part of '../common.dart';
 
-/// A grouped [ListView.separated] built from [items] via [groupBy]/[groupSort], with optional custom group builder and separators.
+/// Grouped list built from [items] via [groupBy] and [groupSort].
+///
+/// Use this instead of grouping by hand inside [ListView]. [groupCustomBuilder]
+/// replaces the default header-plus-rows block for one group. The scroll view
+/// is still a [CustomListViewBuilder], so the scrollbar rules match.
 class CustomGroupedListViewBuilder<T, E> extends StatelessWidget {
   final ScrollController? controller;
   final List<T> items;

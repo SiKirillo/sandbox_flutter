@@ -1,5 +1,11 @@
 part of '../common.dart';
 
+/// Project expansion tile. Replaces [ExpansionTile].
+///
+/// Use [CustomExpansionTile]. Do not use [ExpansionTile]. A string label or
+/// body is drawn with [CustomText]. The open flag is restored from [PageStorage]
+/// when a bucket exists. A later [isExpanded] that differs from the internal
+/// flag toggles the tile; it does not assign the incoming value.
 class CustomExpansionTile extends StatefulWidget {
   final Object label, content;
   final CustomExpansionTileOptions options;
@@ -208,6 +214,10 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with SingleTi
   }
 }
 
+/// Motion and padding for [CustomExpansionTile].
+///
+/// [withMaintainState] false removes the body from the tree while closed, so
+/// state inside it is disposed. The animation is 200 ms, not the 300 ms app default.
 class CustomExpansionTileOptions {
   final bool withMaintainState;
   final Duration animationDuration;

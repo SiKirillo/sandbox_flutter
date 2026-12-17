@@ -1,5 +1,11 @@
 part of '../../common.dart';
 
+/// Chrome for a custom dialog body: title, description, close, and a processing lock.
+///
+/// Use [DialogWrapper] for that chrome. Do not rebuild it from a raw [Dialog].
+/// Present it through [InAppDialogsProvider]. [isProcessing] absorbs taps,
+/// fades the body, and shows [InAppOverlayPlaceholder]. A close handler that
+/// is null unfocuses the keyboard and pops.
 class DialogWrapper extends StatelessWidget {
   final Object? label, description;
   final VoidCallback? onClose;
@@ -194,6 +200,11 @@ class DialogWrapper extends StatelessWidget {
   }
 }
 
+/// Title, padding, and processing copy for [DialogWrapper].
+///
+/// [withCloseButton] defaults to false, so there is no close icon until it is
+/// set. [overlayText] is the label on the processing card. [isCanPop] false
+/// blocks the system back gesture.
 final class DialogWrapperOptions {
   final EdgeInsets labelPadding, contentPadding, closeButtonPadding;
   final double labelIndent;

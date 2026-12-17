@@ -1,5 +1,10 @@
 part of 'in_app_toast_provider.dart';
 
+/// Payload for the one toast slot.
+///
+/// [key] identifies the toast for the builder. [failure] copies
+/// [Failure.message] into the description. The toast does not dismiss on a timer;
+/// something has to call [InAppToastProvider.removeToast].
 final class InAppToastData {
   final int id;
   final ValueKey<String> key;

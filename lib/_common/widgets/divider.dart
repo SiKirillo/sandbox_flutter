@@ -1,6 +1,9 @@
 part of '../common.dart';
 
-/// A thin horizontal line with configurable height, thickness, and indents.
+/// Horizontal rule. Replaces [Divider].
+///
+/// Use [CustomDivider]. Do not use [Divider]. [size] is the layout height and
+/// [thickness] is the stroke. Color falls back to [DividerThemeData.color].
 class CustomDivider extends StatelessWidget {
   final double size, thickness, indent, endIndent;
   final Color? color;

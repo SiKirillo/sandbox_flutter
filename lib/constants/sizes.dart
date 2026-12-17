@@ -1,6 +1,11 @@
 part of '../_common/common.dart';
 
-/// Shared layout sizes (buttons, app bar, inputs) and breakpoints for mobile/tablet/web.
+/// Shared control heights and the width breakpoints.
+///
+/// Mobile is below 540, tablet is at least 540, web is at least 850. Call
+/// [SizeConstants.isMobile], [SizeConstants.isTablet], or [SizeConstants.isWeb]
+/// inside `build`. A screen that switches whole layouts uses [ResponsiveWrapper]
+/// instead of a one-off [MediaQuery] branch.
 class SizeConstants {
   static const defaultButtonHeight = 56.0;
   static const defaultButtonIconSize = 24.0;

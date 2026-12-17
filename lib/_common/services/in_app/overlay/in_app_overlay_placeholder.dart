@@ -1,5 +1,9 @@
 part of 'in_app_overlay_provider.dart';
 
+/// Card centered in the blocking overlay.
+///
+/// [text] is optional. [DialogWrapper] reuses this card while [isProcessing]
+/// is true, with [DialogWrapperOptions.overlayText].
 class InAppOverlayPlaceholder extends StatelessWidget {
   final String? text;
 

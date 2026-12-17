@@ -8,6 +8,11 @@ import '../../../services/logger/logger_service.dart';
 
 part 'in_app_overlay_placeholder.dart';
 
+/// Full-screen blurred barrier for work that must block input.
+///
+/// [show] replaces an entry that is already up. [hide] is safe when nothing
+/// is showing. Logout and startup error handling call [hide]. Do not add a
+/// second modal barrier for the same wait.
 class InAppOverlayProvider {
   late final GlobalKey<NavigatorState> _key;
   OverlayEntry? _overlay;

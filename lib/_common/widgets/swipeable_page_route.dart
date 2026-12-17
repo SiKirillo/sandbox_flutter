@@ -262,6 +262,11 @@ class SwipeablePageRoute<T> extends CupertinoPageRoute<T> {
   static double _defaultBackGestureDetectionStartOffset() => 0;
 }
 
+/// Builds the swipeable page transition.
+///
+/// `isSwipeGesture` is true while a finger drives the pop, so the builder can
+/// skip a curve that would fight the drag. [AppRouter.defaultSwipeablePageBuilder]
+/// is the project entry point; screens do not construct the route themselves.
 typedef SwipeableTransitionBuilder = Widget Function(
   BuildContext context,
   Animation<double> animation,
@@ -351,6 +356,10 @@ class SwipeablePage<T> extends Page<T> {
   }
 }
 
+/// Reads the enclosing [SwipeablePageRoute], or null when the route is another type.
+///
+/// Pop and back-gesture code uses this instead of assuming every [ModalRoute]
+/// can be swiped.
 extension BuildContextSwipeablePageRoute on BuildContext {
   SwipeablePageRoute<T>? getSwipeablePageRoute<T>() {
     final route = ModalRoute.of(this);

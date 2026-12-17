@@ -1,6 +1,10 @@
 part of '../common.dart';
 
-/// A dot page indicator showing the current page [index] of [count].
+/// Expanding-dot indicator for a page index. Replaces a hand-built dot row.
+///
+/// Use [CustomPageIndicator] with [InAppSlider] or any pager. Do not lay out
+/// dots manually. A [count] of zero builds an empty box. The active dot
+/// expands by 2.5.
 class CustomPageIndicator extends StatelessWidget {
   final int index;
   final int count;

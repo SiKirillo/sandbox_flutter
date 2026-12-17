@@ -1,6 +1,9 @@
 part of '../common.dart';
 
-/// A horizontal progress bar with gradient fill and configurable [ratio].
+/// Horizontal gradient bar. Replaces [LinearProgressIndicator].
+///
+/// Use [CustomProgressBar]. Do not use [LinearProgressIndicator]. [ratio] is
+/// clamped to 0..1, and the fill is at least 4 px so a near-zero ratio stays visible.
 class CustomProgressBar extends StatelessWidget {
   final double ratio;
   final List<Color> gradientColors;

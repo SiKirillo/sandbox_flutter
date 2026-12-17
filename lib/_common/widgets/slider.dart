@@ -1,5 +1,9 @@
 part of '../common.dart';
 
+/// Stepped slider. Replaces [Slider].
+///
+/// Use [CustomSlider]. Do not use [Slider]. [step] quantizes [onChanged].
+/// [CustomSliderType.rectangle] uses a 16 px track; `round` keeps the compact thumb.
 class CustomSlider extends StatelessWidget {
   final double value, min, max;
   final int step;
@@ -69,6 +73,10 @@ class CustomSlider extends StatelessWidget {
   }
 }
 
+/// Min, current, and max labels under a [CustomSlider].
+///
+/// This is not a second slider. [withPercent] appends a percent to the current
+/// value. Colors split the active value from the inactive ends.
 class CustomSliderDescription extends StatelessWidget {
   final int currentValue, min, max;
   final int maxSteps;
@@ -144,6 +152,9 @@ class CustomSliderDescription extends StatelessWidget {
   }
 }
 
+/// Track shape for [CustomSlider] and [CustomSliderDescription].
+///
+/// `round` is the compact thumb. `rectangle` is the 16 px track.
 enum CustomSliderType {
   round,
   rectangle,

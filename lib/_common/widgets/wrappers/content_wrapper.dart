@@ -1,5 +1,10 @@
 part of '../../common.dart';
 
+/// Padding that adds a top safe inset and the keyboard inset.
+///
+/// Use this inside an existing [ScaffoldWrapper] when one region needs insets
+/// the scaffold did not take. It is not a second scaffold. The keyboard inset
+/// subtracts [navigationBarHeight] so a bar is not padded twice.
 class ContentWrapper extends StatelessWidget {
   final EdgeInsets padding;
   final List<SafeAreaType> safeAreas;

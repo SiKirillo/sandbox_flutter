@@ -1,5 +1,10 @@
 part of 'firebase_core_service.dart';
 
+/// Remote Config with a 5 second fetch timeout and a 12 hour minimum interval.
+///
+/// A failed [init] leaves flags on the in-code defaults. Call
+/// [isFeatureEnabled] or [getDoubleFlag] instead of reading
+/// [FirebaseRemoteConfig] from a screen.
 class FirebaseRemoteConfigService {
   static FirebaseRemoteConfig? _remoteConfig;
   static FlavorMode? _flavor;
@@ -92,11 +97,19 @@ class FirebaseRemoteConfigService {
   }
 }
 
+/// Flags stored in Remote Config.
+///
+/// The string key is [FirebaseRemoteFlagExtension.key]. A new flag needs a
+/// default in [FirebaseRemoteConfigService] in the same change.
 enum FirebaseRemoteFlag {
   /// Common
   commonSelectLanguage,
 }
 
+/// Remote Config key string for a [FirebaseRemoteFlag].
+///
+/// `commonSelectLanguage` is `select_language_enabled` and defaults to true
+/// for dev, stable, and [FlavorMode.none].
 extension FirebaseRemoteFlagExtension on FirebaseRemoteFlag {
   String get key => switch (this) {
     FirebaseRemoteFlag.commonSelectLanguage => 'select_language_enabled',

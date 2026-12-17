@@ -1,6 +1,9 @@
 part of '../_common/common.dart';
 
-/// Asset paths for icons/images and [precacheAssets] for preloading.
+/// Icon asset paths, including the theme-specific ones.
+///
+/// Paths are read from here, not spelled out at the call site. [precacheAssets]
+/// runs from [ScreenBuilder] so the first frame does not decode those icons.
 final class ImageConstants {
   static const svgPrefix = '.svg';
 

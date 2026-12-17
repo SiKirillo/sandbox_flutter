@@ -1,6 +1,10 @@
 part of '../common.dart';
 
-/// An [AnimatedList.separated] wrapped in [CustomScrollbar] with insert/remove animations.
+/// Separated [AnimatedList] inside [CustomScrollbar].
+///
+/// Use this when rows insert and remove with a motion. Do not use [AnimatedList]
+/// directly. [removedSeparatorBuilder] is required because a removed row and
+/// its separator animate out together.
 class CustomListViewAnimatedBuilder extends StatelessWidget {
   final ScrollController? controller;
   final int initialItemCount;

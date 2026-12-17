@@ -1,5 +1,10 @@
 part of '../../common.dart';
 
+/// Refresh sliver for [ScrollableWrapper]. Replaces [CupertinoSliverRefreshControl].
+///
+/// Use [SliverRefreshIndicator] as [ScrollableWrapper.sliverRefreshIndicator].
+/// Do not use [CupertinoSliverRefreshControl]. A drag scales the indicator;
+/// the armed and refreshing states show the full [CustomProgressIndicator].
 class SliverRefreshIndicator extends StatelessWidget {
   final double size;
   final Future<void> Function() onRefresh;

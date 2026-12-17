@@ -1,5 +1,12 @@
 part of '../../common.dart';
 
+/// Project scaffold. Replaces [Scaffold].
+///
+/// Screens use [ScaffoldWrapper]. Do not use [Scaffold]. Safe-area padding is
+/// opt-in: [ScaffoldWrapperOptions.safeArea] is empty by default, so the body
+/// is not inset for the status bar until a [SafeAreaType] is listed.
+/// [isDisabled] absorbs pointers. Keyboard padding is added on top of the
+/// scaffold inset and subtracts [ScaffoldWrapperOptions.navigationBarHeight].
 class ScaffoldWrapper extends StatelessWidget {
   final CustomAppBar? appBar;
   final Widget? navigationBar;
@@ -72,6 +79,11 @@ class ScaffoldWrapper extends StatelessWidget {
   }
 }
 
+/// Padding, pop, and safe-area flags for [ScaffoldWrapper].
+///
+/// [safeArea] defaults to an empty list. [withKeyboardResize] pads the body;
+/// [withBottomInsetResize] is the separate [Scaffold.resizeToAvoidBottomInset]
+/// flag and defaults to false. [isCanPop] is handed to [PopScope].
 final class ScaffoldWrapperOptions {
   final double navigationBarHeight;
   final EdgeInsets contentPadding;
@@ -95,6 +107,10 @@ final class ScaffoldWrapperOptions {
   });
 }
 
+/// Which edges [ScaffoldWrapper] and [ContentWrapper] pad for the system inset.
+///
+/// `all` covers every edge. `vertical` is top and bottom, `horizontal` is left
+/// and right. An empty list applies no safe padding.
 enum SafeAreaType {
   all,
   vertical,

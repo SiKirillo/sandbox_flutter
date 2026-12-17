@@ -1,5 +1,9 @@
 part of '../../../common.dart';
 
+/// Route phase consumed by [ScreenBuilder].
+///
+/// [splash] stays on `/` until init finishes. [welcome] is onboarding.
+/// A session expiry uses [welcome], not [loggedOut].
 enum AppStatus {
   splash,
   welcome,
@@ -7,6 +11,10 @@ enum AppStatus {
   loggedOut,
 }
 
+/// Immutable session state.
+///
+/// [copyWithForced] returns this same instance and does not clear fields.
+/// [sessionExpired] sets [AppStatus.welcome]; [signOut] sets logged out.
 class AppState extends CustomBlocState {
   final AppStatus status;
 

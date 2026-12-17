@@ -1,5 +1,9 @@
 part of '../../common.dart';
 
+/// Hive box `pending_operations` for the outbox, storage id `sync_outbox`.
+///
+/// Set [resolveCurrentUserKey] to filter reads to one user. Leave it null
+/// and every stored operation is returned.
 class OutboxHiveStorage extends CustomHiveStorage {
   OutboxHiveStorage() : super(id: 'sync_outbox');
 

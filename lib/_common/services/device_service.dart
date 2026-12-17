@@ -91,6 +91,10 @@ class DeviceService {
   }
 }
 
+/// Build flavor inferred from the package-name suffix.
+///
+/// There is no Gradle product flavor. [none] means the package name has no
+/// known suffix. Experimental UI is shown for dev and stable.
 enum FlavorMode {
   dev,
   stable,
@@ -137,6 +141,10 @@ enum FlavorMode {
   }
 }
 
+/// Debug, profile, or release, from the Flutter compile flags.
+///
+/// This is independent of [FlavorMode]. Only release runs the signing
+/// certificate check.
 enum BuildMode {
   debug,
   profile,
@@ -156,6 +164,10 @@ enum BuildMode {
   }
 }
 
+/// Package and device snapshot taken by [DeviceService.init].
+///
+/// [buildSignature] is the `package_info` value. The allowlist check lives in
+/// [SigningCertificateService] and does not read this field.
 class DeviceData {
   final String appName;
   final String buildNumber;

@@ -1,6 +1,9 @@
 part of '../../common.dart';
 
-/// TODO: refactoring needed, use only one textfield
+/// One-time-code entry with SMS autofill. Replaces a row of [TextField]s.
+///
+/// Use [CustomOtpCodeInputField] for an OTP. Do not build it from [TextField]s.
+/// The value is still several fields; collapsing them to one field is unfinished.
 class CustomOtpCodeInputField extends StatefulWidget {
   final String? initialValue;
   final String? errorText;

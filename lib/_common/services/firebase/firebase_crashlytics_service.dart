@@ -1,5 +1,10 @@
 part of 'firebase_core_service.dart';
 
+/// Crashlytics and analytics hooks that no-op without a [FirebaseApp].
+///
+/// [init] and [recordError] log a warning and return when Firebase was never
+/// initialized. The release signature path calls [recordInvalidSignature] and
+/// has to tolerate that skip.
 class FirebaseCrashlyticsService {
   static bool get _isFirebaseReady => Firebase.apps.isNotEmpty;
 

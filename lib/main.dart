@@ -19,6 +19,13 @@ import '_common/services/in_app/slider/in_app_slider_provider.dart';
 import '_common/services/in_app/toast/in_app_toast_provider.dart';
 import 'features/camera/camera.dart';
 
+/// Starts the process inside a guarded zone and builds the widget tree.
+///
+/// Startup runs to completion before [runApp]. If that startup throws, a
+/// minimal [CustomText] screen is still mounted so the process does not sit
+/// on a blank frame. After the first frame, an Android release build compares
+/// the signing certificate with [EnvironmentConstants] and exits when it
+/// does not match.
 Future<void> main() async {
   runZonedGuarded(
     () async {
@@ -170,6 +177,12 @@ Future<void> _init() async {
   locator<InAppOverlayProvider>().init(AppRouter.key);
 }
 
+/// Root [MaterialApp.router].
+///
+/// Provides the global blocs and notifiers, locks [TextScaler] to 1.0, and
+/// drops the keyboard when the background is tapped. The notification banner,
+/// toast, non-prod build ribbon, and experimental logger button are stacked
+/// here. Screens do not mount a second copy of those overlays.
 class FlutterApp extends StatelessWidget {
   const FlutterApp({super.key});
 

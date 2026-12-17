@@ -1,5 +1,11 @@
 part of '../../common.dart';
 
+/// Search field on the same chrome as [CustomTextInputField].
+///
+/// Use [CustomSearchInputField] for search. Do not restyle a text field into
+/// a search box, and do not use [TextField]. The input action defaults to
+/// search. [isOptionalField] changes the label treatment; it does not skip
+/// the length limit.
 class CustomSearchInputField extends StatefulWidget {
   final TextEditingController controller;
   final FocusNode? focusNode;

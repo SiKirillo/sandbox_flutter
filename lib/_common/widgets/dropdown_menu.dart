@@ -1,5 +1,11 @@
 part of '../common.dart';
 
+/// Project dropdown. Replaces [DropdownButton] and [DropdownMenu].
+///
+/// Use [CustomDropdownMenu]. Do not use those Material dropdowns. The menu
+/// keeps its own selection and copies [value] in when the parent changes.
+/// [isDisabled] blocks opening. [valueFormatter] turns a non-string item into
+/// the closed-field label.
 class CustomDropdownMenu<T> extends StatefulWidget {
   final List<T> items;
   final T? value;
@@ -267,6 +273,11 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
   }
 }
 
+/// Closed-field and menu metrics for [CustomDropdownMenu].
+///
+/// [height] is the closed field (56 by default, the button height). [itemHeight]
+/// is each row. [decoration] styles the field; [dropdownDecoration] styles the
+/// opened menu.
 class CustomDropdownOptions {
   final double height;
   final double itemHeight;

@@ -1,5 +1,9 @@
 part of '../../_common/common.dart';
 
+/// Raw light-theme channel values.
+///
+/// Read them through [PaletteColors]. The names are channels (`green`, `white75`),
+/// not widget roles.
 final class _LightPaletteColors {
   /// Common
   final green = Color(0xFF146C3E); // Primary action

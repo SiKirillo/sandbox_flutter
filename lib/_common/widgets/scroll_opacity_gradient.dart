@@ -1,6 +1,9 @@
 part of '../common.dart';
 
-/// A gradient overlay with configurable [size] and [direction], e.g. for scroll fade.
+/// Fade strip painted over the edge of a scrolling region.
+///
+/// It does not scroll and it does not clip. [CustomSliverAppBar] places one
+/// under flexible content. [size] is the thickness along [direction].
 class CustomScrollOpacityGradient extends StatelessWidget {
   final double size;
   final List<Color?> colors;

@@ -1,5 +1,12 @@
 part of '../../../common.dart';
 
+/// First-launch wipe and logout.
+///
+/// The first start clears secure storage and preferences, then writes
+/// `is_first_launch` false only after that wipe, so a parallel write is not
+/// what the next start observes. Logout drops the remote token, runs a forced
+/// re-init, resets the app, camera, and scanner blocs, and holds the blocking
+/// overlay until that finishes.
 class AppRepository {
   Future<void> init({bool isForced = false}) async {
     LoggerService.logTrace('AppRepository -> init(isForced: $isForced)');

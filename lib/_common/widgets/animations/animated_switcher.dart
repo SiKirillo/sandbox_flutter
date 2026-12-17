@@ -1,5 +1,10 @@
 part of '../../common.dart';
 
+/// Fade switcher. Replaces [AnimatedSwitcher].
+///
+/// Use [CustomAnimatedSwitcher] when a child is replaced by another.
+/// Do not use [AnimatedSwitcher]. Only the opacity animates, and the outgoing
+/// child stays stacked under the incoming one for the duration (300 ms by default).
 class CustomAnimatedSwitcher extends StatelessWidget {
   final Duration duration;
   final Curve animation;

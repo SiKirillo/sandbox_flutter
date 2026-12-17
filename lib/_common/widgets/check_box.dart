@@ -1,5 +1,10 @@
 part of '../common.dart';
 
+/// Project checkbox. Replaces [Checkbox].
+///
+/// Use [CustomCheckBox]. Do not use [Checkbox]. [onTap] receives the next
+/// value. While [isProcessing] is true, taps are ignored and the mark becomes
+/// a [CustomProgressIndicator]. Semantics expose the checked state.
 class CustomCheckBox extends StatelessWidget {
   final bool value;
   final bool isProcessing;
@@ -88,6 +93,11 @@ class CustomCheckBox extends StatelessWidget {
   }
 }
 
+/// Paint size and colors for [CustomCheckBox].
+///
+/// The hit target is the painted box ([size] plus [padding]), which defaults
+/// to 24 px. Raise one of those when the control sits alone and needs a
+/// larger target.
 class CustomCheckBoxOptions {
   final double size;
   final EdgeInsets padding;

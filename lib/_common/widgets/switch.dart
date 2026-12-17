@@ -1,5 +1,10 @@
 part of '../common.dart';
 
+/// Project switch. Replaces [Switch].
+///
+/// Use [CustomSwitch]. Do not use [Switch]. The Material switch is scaled into
+/// [size] (32 by 18 by default) and the track outline is forced to the palette
+/// color, so the control does not pick up the theme's default outline.
 class CustomSwitch extends StatelessWidget {
   final bool value;
   final Size size;

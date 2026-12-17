@@ -1,5 +1,10 @@
 part of '../common.dart';
 
+/// Project list row. Replaces [ListTile].
+///
+/// Use [CustomListTile]. Do not use [ListTile]. A string title or subtitle is
+/// drawn with [CustomText]. An empty string title is omitted, not rendered as
+/// a blank line. [isDisabled] absorbs the tap.
 class CustomListTile extends StatelessWidget {
   final Object title;
   final Object? subtitle;
@@ -123,6 +128,10 @@ class CustomListTile extends StatelessWidget {
   }
 }
 
+/// Metrics and text styles for [CustomListTile].
+///
+/// A null [height] sizes the row to its child. Indents are the gaps around
+/// the leading widget, the title, and the trailing widget.
 class CustomListTileOptions {
   final double? height;
   final EdgeInsets padding;

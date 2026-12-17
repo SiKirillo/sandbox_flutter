@@ -1,6 +1,10 @@
 part of '../_common/common.dart';
 
-/// App-wide environment values.
+/// App name, placeholder API host, and mock signing fingerprints.
+///
+/// [appAPI] is not a live backend. The fingerprints are stand-ins; the
+/// release certificate check compares the installed signature with them.
+/// Replace the fingerprints before a real release.
 final class EnvironmentConstants {
   static const appName = 'Flutter Sandbox';
   static const appAPI = 'https://www.google.com/';

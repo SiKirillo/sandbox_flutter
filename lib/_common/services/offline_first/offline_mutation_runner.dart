@@ -1,9 +1,19 @@
 part of '../../common.dart';
 
+/// Optional push of the outbox.
+///
+/// [OfflineMutationRunner] calls [flush] when [OfflineSyncPolicy.shouldSyncNow]
+/// is true. The app sets one delegate. Do not add a second outbox.
 abstract class SyncFlushDelegate {
   Future<void> flush();
 }
 
+/// Applies a local change, then enqueues one [PendingOperation].
+///
+/// Local state is written before the queue. With no operation the method
+/// returns. When [OfflineSyncPolicy.canEnqueueRemoteSync] is false the
+/// operation stays queued. A flush runs only when [tryFlush] is set, the
+/// policy allows sync, and [flushDelegate] is installed.
 class OfflineMutationRunner {
   static SyncFlushDelegate? flushDelegate;
 

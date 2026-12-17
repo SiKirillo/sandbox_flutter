@@ -1,5 +1,9 @@
 part of '../common.dart';
 
+/// Grouped integers and a `HH:MM:SS` timer built from a second count.
+///
+/// [toFormattedWithDots] truncates the fraction, formats with the current
+/// locale, then replaces the narrow no-break space with a dot.
 extension NumbersExtension on num {
   /// Formats integer with thousands separator (dot) using [LocaleProvider] for [language].
   String toFormattedWithDots({LanguageType? language}) {

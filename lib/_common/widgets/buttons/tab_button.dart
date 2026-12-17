@@ -1,5 +1,10 @@
 part of '../../common.dart';
 
+/// Selectable tab built on [CustomButton], with an optional count badge.
+///
+/// Use [CustomTabButton] for this pattern. Do not nest another button inside
+/// it. [length] is formatted with grouping dots. Selection flips the palette
+/// colors; it does not change the route by itself.
 class CustomTabButton extends StatelessWidget {
   final String label;
   final int? length;

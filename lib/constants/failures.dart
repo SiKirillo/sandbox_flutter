@@ -88,6 +88,10 @@ final class BiometricFailure extends Failure {
   });
 }
 
+/// Maps a [BiometricFailureType] to a [BiometricFailure].
+///
+/// Every type currently returns the generic error string. Per-reason copy is
+/// not implemented in [get].
 extension BiometricFailureExtension<T> on BiometricFailureType {
   BiometricFailure get() {
     switch (this) {

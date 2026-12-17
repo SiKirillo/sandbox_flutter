@@ -1,5 +1,8 @@
 part of '../../common.dart';
 
+/// Visual kind of [CustomButton]: filled, bordered, icon, or text.
+///
+/// The type picks the decoration and the default size. It is not a separate widget.
 enum CustomButtonType {
   filled,
   bordered,
@@ -7,13 +10,23 @@ enum CustomButtonType {
   text,
 }
 
+/// Color role for [CustomButton], resolved by [PaletteColors.button].
+///
+/// Primary is the green action, secondary is the neutral one, warning is the
+/// alarm color. Pass the variant through [CustomButtonOptions], not a raw [Color].
 enum CustomButtonVariant {
   primary, // green
   secondary, // default
   warning, // alarm
 }
 
-/// Styled button with [content], [onTap], [variant], and [CustomButtonOptions]; supports disabled/expanded.
+/// Project button. Replaces [ElevatedButton], [FilledButton], [OutlinedButton],
+/// [TextButton], and [IconButton].
+///
+/// Simple actions in the project use [CustomButton] only. Do not use those
+/// Material buttons. A [String] content value is drawn with [CustomText].
+/// [CustomButton.icon] is a 48 px circle; [CustomButton.text] is a short text
+/// action. A disabled button absorbs taps and drops to 40% opacity.
 class CustomButton extends StatelessWidget {
   final Object content;
   final CustomButtonOptions options;
@@ -192,6 +205,12 @@ class CustomButton extends StatelessWidget {
   }
 }
 
+/// Size, padding, colors, and typography for [CustomButton].
+///
+/// [variant] selects the palette unless [backgroundColor] or [contentColor]
+/// is set. [decoration] replaces the type's box entirely when it is non-null.
+/// [size] is the icon button's box; [height] is the filled button and defaults
+/// to [SizeConstants.defaultButtonHeight].
 final class CustomButtonOptions {
   final double? height, width;
   final double? size;

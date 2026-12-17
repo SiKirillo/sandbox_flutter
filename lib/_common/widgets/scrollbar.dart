@@ -1,6 +1,10 @@
 part of '../common.dart';
 
-/// A scrollbar wrapping [CupertinoScrollbar] with optional visibility and shared [controller].
+/// Shared scrollbar. Replaces [Scrollbar], [RawScrollbar], and [CupertinoScrollbar].
+///
+/// Scrollable project widgets use [CustomScrollbar]. Do not wrap a list in
+/// [Scrollbar] yourself. [isScrollbarVisible] false keeps the controller and
+/// hides the thumb. List builders already include this wrapper.
 class CustomScrollbar extends StatelessWidget {
   final ScrollController? controller;
   final bool isScrollbarVisible;

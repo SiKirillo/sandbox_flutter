@@ -1,5 +1,10 @@
 part of '../common.dart';
 
+/// Frame-by-frame GIF. Replaces [Image] for a GIF that must play, pause, or reverse.
+///
+/// Use [GifsBuilder] when the animation has to be controlled. [Image] does not
+/// expose that. Pass a [GifController] to stop or reverse it; without one the
+/// widget owns a controller that auto-plays after decode.
 class GifsBuilder extends StatefulWidget {
   final GifController? controller;
   final ImageProvider provider;
@@ -223,6 +228,10 @@ class _GifsBuilderState extends State<GifsBuilder> {
   }
 }
 
+/// Playback phase of a [GifController].
+///
+/// `loading` lasts until at least one frame has been decoded. `reversing` is
+/// the backward play, not a negative speed on `playing`.
 enum GifAnimationStatus {
   loading,
   playing,
@@ -231,6 +240,11 @@ enum GifAnimationStatus {
   reversing,
 }
 
+/// Play, pause, and reverse control for [GifsBuilder].
+///
+/// This is a [ChangeNotifier]. [autoPlay] starts playback after frames exist.
+/// [isLoop] false stops on the last frame and calls [onFinish]. Dispose the
+/// controller when the screen created it.
 class GifController extends ChangeNotifier {
   final bool autoPlay;
   final VoidCallback? onFinish;
@@ -352,6 +366,10 @@ class GifController extends ChangeNotifier {
   bool get hasFrames => _frames.isNotEmpty;
 }
 
+/// One decoded GIF frame and how long it stays on screen.
+///
+/// [GifsBuilder] replaces the file's frame delay with 1000 ms divided by its
+/// frame rate. [duration] is that overridden delay, not the value in the GIF.
 class GifFrameItem {
   final ImageInfo imageInfo;
   final Duration duration;

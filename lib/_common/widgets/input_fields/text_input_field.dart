@@ -1,5 +1,12 @@
 part of '../../common.dart';
 
+/// Project text field. Replaces [TextField] and [TextFormField].
+///
+/// Text entry uses [CustomTextInputField]. Do not use [TextField] or
+/// [TextFormField]. The field draws the label, error, helper, password toggle,
+/// clear button, and processing state. [nextFocusNode] takes focus on submit.
+/// Caller [formatters] run before the options formatters, and [maxLength]
+/// from [CustomInputFieldOptions] is always applied last (64 by default).
 class CustomTextInputField extends StatefulWidget {
   final TextEditingController controller;
   final FocusNode? focusNode, nextFocusNode;
@@ -618,6 +625,12 @@ class _TextInputFieldErrorState extends State<_TextInputFieldError> with SingleT
   }
 }
 
+/// Shared limits for [CustomTextInputField] and [CustomSearchInputField].
+///
+/// Newlines and tabs are stripped unless [allowUncommonSymbols] is true.
+/// [allowSpaces] false rejects every whitespace character, not just doubles.
+/// [maxLength] defaults to 64 and is enforced even when the caller passed
+/// formatters. [withClearButton] defaults to true.
 class CustomInputFieldOptions {
   final bool allowSpaces, allowUncommonSymbols;
   final bool withClearButton;

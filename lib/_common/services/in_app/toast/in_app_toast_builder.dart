@@ -1,5 +1,10 @@
 part of 'in_app_toast_provider.dart';
 
+/// Toast host mounted once in the root stack.
+///
+/// The root app passes a [ValueKey] because this widget requires one. A
+/// replacement plays the hide animation before the next toast is shown.
+/// Do not mount a second builder in a screen.
 class InAppToastBuilder extends StatefulWidget {
   const InAppToastBuilder({
     required super.key,

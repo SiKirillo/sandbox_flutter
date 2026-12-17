@@ -1,5 +1,10 @@
 part of 'logger_service.dart';
 
+/// Talker history at `/logger`.
+///
+/// [button] is the floating entry. The root stack shows it only when
+/// experimental features are on and [LoggerProvider] says the screen is
+/// closed. Do not link this route from production UI.
 class LoggerScreen extends StatefulWidget {
   static const routePath = '/logger';
 

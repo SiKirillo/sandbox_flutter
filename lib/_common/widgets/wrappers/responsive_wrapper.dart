@@ -1,5 +1,11 @@
 part of '../../common.dart';
 
+/// Picks a mobile, tablet, or web child from [SizeConstants] breakpoints.
+///
+/// A screen that changes layout uses [ResponsiveWrapper]. Do not branch on
+/// [MediaQuery] for these breakpoints. [isResponsive] false always builds
+/// [mobile]. A missing tablet or web child falls back toward [mobile].
+/// [responsivePadding] is the extra horizontal inset on tablet and web.
 class ResponsiveWrapper extends StatelessWidget {
   final bool isResponsive;
   final Widget? web;

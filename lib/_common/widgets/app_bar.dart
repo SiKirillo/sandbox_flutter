@@ -1,7 +1,11 @@
 part of '../common.dart';
 
-/// This is custom implementation of basic [AppBar] with morphing animation
-/// Based on [MorphingAppBar] widget, to learn more visit https://pub.dev/packages/swipeable_page_route
+/// Project app bar. Replaces [AppBar].
+///
+/// Screens use [CustomAppBar]. Do not use [AppBar]. A string [content] is drawn
+/// with [CustomText]. The bar is based on the morphing app bar from
+/// `swipeable_page_route`, so a push can animate the title into the incoming
+/// route. [onGoBack] replaces the default pop.
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Object? content;
   final Widget? leading;
@@ -149,9 +153,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-/// This is custom implementation of basic [SliverAppBar] with morphing animation
-/// Used only in some scrollable widgets like [ScrollableWrapper]
-/// Based on [MorphingSliverAppBar] widget, to learn more visit https://pub.dev/packages/swipeable_page_route
+/// Sliver app bar for [ScrollableWrapper]. Replaces [SliverAppBar].
+///
+/// Use [CustomSliverAppBar] only inside [ScrollableWrapper]. Do not drop a
+/// [SliverAppBar] into a custom scroll view. A flexible space gets a
+/// [CustomScrollOpacityGradient] along its bottom edge.
 class CustomSliverAppBar extends StatefulWidget implements PreferredSizeWidget {
   final Object? content;
   final Widget? leading;
@@ -331,6 +337,10 @@ class _CustomSliverAppBarState extends State<CustomSliverAppBar> with WidgetsBin
   }
 }
 
+/// Chrome flags for [CustomAppBar] and [CustomSliverAppBar].
+///
+/// [heroTag] is reserved for a future morph and is not applied to the bar yet.
+/// When both [withBackButton] and [withCloseButton] are set, the back button wins.
 final class CustomAppBarOptions {
   /// Reserved for future MorphingAppBar use; not passed to [AppBar] / [SliverAppBar] yet.
   final String heroTag;

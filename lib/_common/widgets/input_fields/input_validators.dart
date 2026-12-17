@@ -1,13 +1,25 @@
 part of '../../common.dart';
 
+/// Synchronous field check.
+///
+/// [call] returns a translated error or null. Null means the value is accepted.
+/// The built-in validators treat an empty string as accepted; a required-field
+/// check is separate.
 abstract class Validator<Params> {
   String? call(Params inputValue);
 }
 
+/// Asynchronous field check with the same contract as [Validator].
+///
+/// Null means accepted. Use this when the check has to wait, not to duplicate
+/// a synchronous rule.
 abstract class AsyncValidator<Params> {
   Future<String?> call(Params inputValue);
 }
 
+/// Name rule: letters (Latin or Cyrillic), digits, space, hyphen, and underscore.
+///
+/// Shorter than [minSymbols] (default 3) fails. An empty value is accepted.
 class NameValidator extends Validator<String> {
   static final uniqueNameFormat = RegExp(r'[a-zA-Zа-яА-ЯіІўЎёЁ\-_\s\d]+');
   static const minSymbolsRule = 3;
@@ -36,8 +48,11 @@ class NameValidator extends Validator<String> {
   }
 }
 
-/// Current format: +XXX (XX) XXX-XX-XX
-/// [uniquePhoneFormat] may diverge from [PhoneNumberFormatter] output (e.g. partial input).
+/// Expects the validation shape from [PhoneNumberFormatter.formatForValidation].
+///
+/// That shape is `+000 (XX) XXX-XX-XX` and can diverge from what the formatter
+/// shows while the user is still typing. An empty value and the bare `+000`
+/// prefix are accepted.
 class PhoneNumberValidator extends Validator<String> {
   static final uniquePhoneFormat = RegExp(r'\+{1}\d{3}\s{1}\({1}\d{2}\){1}\s{1}\d{3}\-{1}\d{2}\-{1}\d{2}');
 
@@ -55,6 +70,10 @@ class PhoneNumberValidator extends Validator<String> {
   }
 }
 
+/// Password rule: at least one digit, one Latin letter, and one symbol.
+///
+/// The caller picks [minSymbols]. The named constants are 8 for a seller and
+/// 12 for an auditor or TMR. The max is 64. An empty value is accepted.
 class PasswordCodeValidator extends Validator<String> {
   static final atLeastOneDigitRule = RegExp(r'[\d]{1,}');
   static final atLeastOneLetterRule = RegExp(r'[a-zA-Z]{1,}');
@@ -98,6 +117,10 @@ class PasswordCodeValidator extends Validator<String> {
   }
 }
 
+/// Checks that the repeated password matches [compareWith] after trimming.
+///
+/// An empty value, or an empty [compareWith], is accepted. The failure text
+/// says the passwords differ.
 class RepeatPasswordCodeValidator extends Validator<String> {
   final String compareWith;
 
@@ -123,6 +146,10 @@ class RepeatPasswordCodeValidator extends Validator<String> {
   }
 }
 
+/// Checks that a new password is different from [compareWith] after trimming.
+///
+/// An empty value, or an empty [compareWith], is accepted. Use this when a
+/// password change must not reuse the current one.
 class NotEqualPasswordCodeValidator extends Validator<String> {
   final String compareWith;
 
@@ -148,6 +175,10 @@ class NotEqualPasswordCodeValidator extends Validator<String> {
   }
 }
 
+/// OTP length check. Default minimum is 6 characters.
+///
+/// The pattern looks for a digit run anywhere in the string; it is not anchored
+/// to the whole value. An empty value is accepted.
 class OtpCodeValidator extends Validator<String> {
   static final uniquePinFormat = RegExp(r'\d+');
   static const minSymbolsRule = 6;
@@ -176,6 +207,10 @@ class OtpCodeValidator extends Validator<String> {
   }
 }
 
+/// Checks that `coefficient * amount` does not exceed [availablePoints].
+///
+/// Non-digits are stripped before parsing. An empty value is accepted. This
+/// is the certificate top-up rule, not a general money parser.
 class SumValidator extends Validator<String> {
   final int availablePoints;
   final int coefficient;

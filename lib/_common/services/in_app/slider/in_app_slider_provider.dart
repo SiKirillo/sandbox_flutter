@@ -14,6 +14,11 @@ class _DefaultSliderKey {
   const _DefaultSliderKey();
 }
 
+/// Page index and length for one or more [InAppSlider]s.
+///
+/// [index] and [length] refer to the default key. A screen with two sliders
+/// passes a [sliderKey] and reads [indexOf] and [lengthOf]; otherwise both
+/// sliders overwrite the same slot.
 class InAppSliderProvider with ChangeNotifier {
   final Map<Object?, ({int index, int length})> _state = {};
 

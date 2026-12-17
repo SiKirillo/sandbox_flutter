@@ -1,7 +1,11 @@
 part of '../_common/common.dart';
 
-/// Wraps the active screen: dispatches [Init_AppEvent], sets orientation and precaches assets,
-/// and listens to [AppBloc] to navigate on status changes (welcome / loggedIn / loggedOut).
+/// Turns [AppBloc.status] into a route.
+///
+/// Mounted once around the active page. Dispatches [Init_AppEvent], applies
+/// [DeviceService.orientations] (a phone stays portrait; a tablet may rotate),
+/// and precaches [ImageConstants]. [AppStatus.splash] does not navigate.
+/// Welcome, logged-in, and logged-out replace the stack through [AppNavigation.go].
 class ScreenBuilder extends StatefulWidget {
   final Widget child;
 

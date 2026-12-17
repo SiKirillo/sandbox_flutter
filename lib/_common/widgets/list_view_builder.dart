@@ -1,6 +1,10 @@
 part of '../common.dart';
 
-/// A [ListView.separated] wrapped in [CustomScrollbar].
+/// Separated list inside [CustomScrollbar]. Replaces [ListView.separated].
+///
+/// Lists in the project use [CustomListViewBuilder]. Do not use
+/// [ListView.separated] or [ListView.builder]. Scrolling can be turned off
+/// without dropping the shared [ScrollController].
 class CustomListViewBuilder extends StatelessWidget {
   final ScrollController? controller;
   final int itemCount;

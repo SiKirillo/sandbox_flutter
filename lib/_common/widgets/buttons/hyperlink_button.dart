@@ -1,5 +1,10 @@
 part of '../../common.dart';
 
+/// Underlined inline link. Replaces a [GestureDetector] wrapped around [Text].
+///
+/// Use [CustomHyperlinkButton] for a link. Do not build one from [Text] and a
+/// gesture detector. This is not a 56 px button; a text action that should
+/// still look like a button is [CustomButton.text].
 class CustomHyperlinkButton extends StatelessWidget {
   final Object content;
   final CustomButtonOptions options;

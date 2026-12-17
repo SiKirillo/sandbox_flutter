@@ -1,5 +1,11 @@
 part of '../common.dart';
 
+/// List helpers used by layout and equality checks.
+///
+/// [isEqual] sorts both sides and compares `toString`, so elements must be
+/// comparable and two values with the same print form count as equal.
+/// [isContainsOnlyOne] records every [Widget] as [Widget], not as its runtime
+/// class, so a heterogeneous widget list still passes for `Widget`.
 extension IterableExtension<T> on Iterable<T> {
   /// Inserts [separator](index) between each pair of elements.
   Iterable<T> separate(T Function(int) separator) {
@@ -32,7 +38,10 @@ extension IterableExtension<T> on Iterable<T> {
     return false;
   }
 
-  /// True if all elements are widgets of the same type (for homogeneous lists).
+  /// True when every element is [type].
+  ///
+  /// Any [Widget] is recorded as [Widget], not as its runtime class, so a list
+  /// of different widget classes still passes for `Widget`.
   bool isContainsOnlyOne(Type type) {
     final types = map((e) => e is Widget ? Widget : e.runtimeType).toSet();
     return types.isEmpty || (types.contains(type) && types.length == 1);

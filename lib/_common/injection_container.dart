@@ -1,7 +1,14 @@
 part of 'common.dart';
 
+/// The app [GetIt] graph.
+///
+/// Resolve dependencies with `locator<T>()`. Do not create another [GetIt].
 final locator = GetIt.instance;
 
+/// Registers the app-wide singletons.
+///
+/// Called once during startup, before any `locator` read. Feature services
+/// that must exist for the whole process are registered in this file.
 void initLocator() {
   _initCommon();
 }

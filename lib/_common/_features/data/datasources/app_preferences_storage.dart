@@ -1,5 +1,9 @@
 part of '../../../common.dart';
 
+/// Preferences box `core` for first launch, locale, and theme mode.
+///
+/// A missing `is_first_launch` flag reads as true. Locale is stored as
+/// language and script codes, not as a serialized [Locale].
 class AppPreferencesStorage extends CustomPreferencesDatasource {
   AppPreferencesStorage() : super(id: 'core');
 

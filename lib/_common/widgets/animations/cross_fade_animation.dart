@@ -1,5 +1,9 @@
 part of '../../common.dart';
 
+/// Cross-fade between two children. Replaces [AnimatedCrossFade].
+///
+/// Use [CustomCrossFadeAnimation]. Do not use [AnimatedCrossFade].
+/// [showFirst] selects the visible child. Both curves use the same 300 ms default.
 class CustomCrossFadeAnimation extends StatelessWidget {
   final Duration duration;
   final Curve animation;

@@ -1,5 +1,9 @@
 part of 'in_app_notification_provider.dart';
 
+/// Banner host mounted once in the root stack.
+///
+/// Do not put this widget inside a screen. A warning stays 10 seconds; other
+/// tones stay 4. An important head replaces the banner that is already showing.
 class InAppNotificationBuilder extends StatefulWidget {
   const InAppNotificationBuilder({super.key});
 

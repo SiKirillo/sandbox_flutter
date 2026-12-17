@@ -1,8 +1,21 @@
 part of '../common.dart';
 
+/// Loads the file shown by [CustomNetworkImage].
+///
+/// Returns a [Failure] or a [File]. The widget does not choose the URL, the
+/// cache, or the auth header; the caller does.
 typedef CustomNetworkImageCallback = Future<dartz.Either<Failure, File>> Function();
+/// Called when [CustomNetworkImage] finishes a load.
+///
+/// On success the [File] and its decoded size are passed. On failure the file
+/// is null and the size is the placeholder size.
 typedef CustomNetworkImageOnFinish = void Function(File?, Size);
 
+/// Image loaded by a caller-supplied request. Replaces [Image.network].
+///
+/// Use [CustomNetworkImage]. Do not use [Image.network]. [onRequest] returns
+/// a [File] or a [Failure], and a failure keeps the placeholder. [onFinish]
+/// reports the decoded size so a parent can reserve space.
 class CustomNetworkImage extends StatefulWidget {
   final double? height, width;
   final BoxConstraints? constraints;
