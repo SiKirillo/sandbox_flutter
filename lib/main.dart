@@ -195,12 +195,14 @@ class FlutterApp extends StatelessWidget {
           ChangeNotifierProvider.value(value: locator<InAppSliderProvider>()),
         ],
         builder: (context, _) {
+          final theme = context.watch<ThemeProvider>();
+
           return MaterialApp.router(
             title: EnvironmentConstants.appName,
             debugShowCheckedModeBanner: false,
             theme: ThemeConstants.light,
             darkTheme: ThemeConstants.dark,
-            themeMode: context.watch<ThemeProvider>().mode,
+            themeMode: theme.mode,
             localizationsDelegates: [
               EasyLocalization.of(context)!.delegate,
               ...material_ui.GlobalMaterialLocalizations.delegates,
@@ -209,6 +211,13 @@ class FlutterApp extends StatelessWidget {
             locale: context.locale,
             routerConfig: AppRouter.configs,
             builder: (context, screen) {
+              final resolved = Theme.of(context).brightness;
+              if (theme.mode == ThemeMode.system && theme.brightness != resolved) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  theme.adoptResolvedBrightness(resolved);
+                });
+              }
+
               return material_ui.MaterialUiCompatibilityBridge(
                 child: Material(
                   type: MaterialType.transparency,
@@ -241,6 +250,16 @@ class FlutterApp extends StatelessWidget {
                                 ),
                               SafeArea(
                                 child: InAppNotificationBuilder(),
+                              ),
+                              Positioned(
+                                top: 0.0,
+                                left: 16.0,
+                                right: 16.0,
+                                child: SafeArea(
+                                  child: InAppToastBuilder(
+                                    key: ValueKey('demo-gallery-toast'),
+                                  ),
+                                ),
                               ),
                               if (locator<DeviceService>().getFlavorMode() != FlavorMode.prod)
                                 Positioned(

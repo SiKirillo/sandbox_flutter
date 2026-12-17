@@ -34,25 +34,27 @@ final class PaletteColors {
   static Color textGray() => _isDark ? dark.gray : light.gray;
 
   /// Buttons
-  static Color button(CustomButtonVariant variant) {
+  static Color button(CustomButtonVariant variant, {Brightness? brightness}) {
+    final isDark = brightness != null ? brightness == Brightness.dark : _isDark;
     switch (variant) {
       case CustomButtonVariant.primary:
-        return _isDark ? dark.green : light.green;
+        return isDark ? dark.green : light.green;
       case CustomButtonVariant.secondary:
-        return _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+        return isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
       case CustomButtonVariant.warning:
-        return _isDark ? dark.red : light.red;
+        return isDark ? dark.red : light.red;
     }
   }
 
-  static Color buttonContent(CustomButtonVariant variant) {
+  static Color buttonContent(CustomButtonVariant variant, {Brightness? brightness}) {
+    final isDark = brightness != null ? brightness == Brightness.dark : _isDark;
     switch (variant) {
       case CustomButtonVariant.primary:
-        return _isDark ? dark.white : light.white;
+        return isDark ? dark.white : light.white;
       case CustomButtonVariant.secondary:
-        return _isDark ? dark.white : light.black;
+        return isDark ? dark.white : light.black;
       case CustomButtonVariant.warning:
-        return _isDark ? dark.red : light.red;
+        return isDark ? dark.red : light.red;
     }
   }
 
@@ -181,13 +183,13 @@ final class PaletteColors {
   static Color dialogBG() => transparent();
 
   /// was: Color(0xFFF13545)
-  static Color dialogAction() => transparent();
+  static Color dialogAction() => textGreen();
 
   /// was: Color(0xFF00B0EB)
-  static Color dialogInfo() => transparent();
+  static Color dialogInfo() => textGreen();
 
   /// was: Color(0xFF202020)
-  static Color dialogCancel() => transparent();
+  static Color dialogCancel() => text();
 
   /// was: Color(0xFFFCFCFC)
   static Color bottomSheetBG() => transparent();
@@ -295,7 +297,7 @@ final class PaletteColors {
   static Color buttonSmallContent(CustomButtonType type) => transparent();
 
   /// was: Color(0xFF0C3480)
-  static Color buttonHyperlink() => transparent();
+  static Color buttonHyperlink() => textGreen();
 
   /// was: Color(0xFFFFFFFF)
   static Color buttonContentWhite() => transparent();
@@ -310,16 +312,16 @@ final class PaletteColors {
   static Color buttonContentDisable() => transparent();
 
   /// was: Color(0xFF4CAF50)
-  static Color switchActiveBG() => transparent();
+  static Color switchActiveBG() => scaffoldGreen();
 
   /// was: Color(0xFFD1D5DB)
-  static Color switchInactiveBG() => transparent();
+  static Color switchInactiveBG() => buttonBorder();
 
   /// was: Color(0xFFFFFFFF)
-  static Color switchActiveThumb() => transparent();
+  static Color switchActiveThumb() => scaffold();
 
   /// was: Color(0xFFFFFFFF)
-  static Color switchInactiveThumb() => transparent();
+  static Color switchInactiveThumb() => scaffold();
 
   /// was: Color(0xFF333333)
   static Color popupMenuBG() => transparent();
@@ -370,13 +372,13 @@ final class PaletteColors {
   static Color pageIndicatorDisable() => pageIndicatorDisabled();
 
   /// was: Color(0xFFFFFFFF)
-  static Color checkboxCheck() => transparent();
+  static Color checkboxCheck() => scaffold();
 
   /// was: Color(0xFF0C3480)
-  static Color checkboxActive() => transparent();
+  static Color checkboxActive() => scaffoldGreen();
 
   /// was: Color(0xFFB8B8B8)
-  static Color checkboxBorder() => transparent();
+  static Color checkboxBorder() => buttonBorder();
 
   /// was: Color(0xFFFFFFFF)
   static Color sliderTrackActive() => transparent();
@@ -409,16 +411,16 @@ final class PaletteColors {
   static Color cardBorder() => transparent();
 
   /// was: Color(0xFFF13545).withValues(alpha: 0.08)
-  static Color inAppToastBG() => transparent();
+  static Color inAppToastBG() => navBar();
 
   /// was: Color(0xFFF13545)
-  static Color inAppToastText() => transparent();
+  static Color inAppToastText() => text();
 
   /// was: Color(0xFF000000).withValues(alpha: 0.8)
-  static Color inAppNotificationBG() => transparent();
+  static Color inAppNotificationBG() => text();
 
   /// was: Color(0xFFFFFFFF)
-  static Color inAppNotificationText() => transparent();
+  static Color inAppNotificationText() => scaffold();
 
   /// was: Color(0xFF000000) — prefer [scannerBG]
   static Color cameraBG() => transparent();

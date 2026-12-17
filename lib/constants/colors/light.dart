@@ -2,7 +2,7 @@ part of '../../_common/common.dart';
 
 final class _LightPaletteColors {
   /// Common
-  final green = Color(0xFF88B840); // Primary
+  final green = Color(0xFF146C3E); // Primary action
   late final green75 = green.withValues(alpha: 0.75);
   late final green50 = green.withValues(alpha: 0.5);
   late final green25 = green.withValues(alpha: 0.25);
@@ -14,19 +14,19 @@ final class _LightPaletteColors {
   late final orange25 = orange.withValues(alpha: 0.25);
   late final orange125 = orange.withValues(alpha: 0.125);
 
-  final red = Color(0xFFF85558); // Primary
+  final red = Color(0xFFC5363A); // Error
   late final red75 = red.withValues(alpha: 0.75);
   late final red50 = red.withValues(alpha: 0.5);
   late final red25 = red.withValues(alpha: 0.25);
   late final red125 = red.withValues(alpha: 0.125);
 
-  final gray = Color(0xFFA8B3AB); // Base
+  final gray = Color(0xFF5C6A63); // Secondary text on canvas
   late final gray75 = gray.withValues(alpha: 0.75);
   late final gray50 = gray.withValues(alpha: 0.5);
   late final gray25 = gray.withValues(alpha: 0.25);
   late final gray125 = gray.withValues(alpha: 0.125);
 
-  final black = Color(0xFF292F2B);
+  final black = Color(0xFF1A2420);
   late final black75 = black.withValues(alpha: 0.75);
   late final black50 = black.withValues(alpha: 0.5);
   late final black25 = black.withValues(alpha: 0.25);
@@ -39,18 +39,18 @@ final class _LightPaletteColors {
   final white = Color(0xFFFFFFFF);
 
   final darkAlternative = Color(0xFF555E59); // Dark Alternative
-  final stroke = Color(0xFFEFF1F0); // Stroke Base
-  final strokeAlternative = Color(0xFFE2E7E3); // Stroke Alternative
+  final stroke = Color(0xFFD7E0DA); // Stroke Base
+  final strokeAlternative = Color(0xFFC5D0C9); // Stroke Alternative
 
   final transparent = Color(0x00000000);
 
   /// Scaffold & dialogs
-  final scaffold = Color(0xFFFFFFFF);
-  final scaffoldAlternative = Color(0xFFF6F8F5); // Bg Primary
+  final scaffold = Color(0xFFF3F6F4);
+  final scaffoldAlternative = Color(0xFFE6EEE8); // Elevated surface
   final dialog = Color(0xFFFFFFFF);
 
   /// Reminders
-  final remindersGreen = Color(0xFF88B840);
+  final remindersGreen = Color(0xFF146C3E);
   final remindersBlue = Color(0xFF2A67F5);
   final remindersDarkGreen = Color(0xFF2A933E);
   final remindersOrange = Color(0xFFE1851E);

@@ -64,7 +64,7 @@ class CustomButton extends StatelessWidget {
     switch (type) {
       case CustomButtonType.filled:
         return BoxDecoration(
-          color: options.backgroundColor ?? PaletteColors.button(options.variant),
+          color: options.backgroundColor ?? PaletteColors.button(options.variant, brightness: Theme.of(context).brightness),
           borderRadius: options.borderRadius,
           boxShadow: options.boxShadow,
         );
@@ -91,7 +91,7 @@ class CustomButton extends StatelessWidget {
       final Color contentColor;
       switch (type) {
         default:
-          contentColor = options.contentColor ?? PaletteColors.buttonContent(options.variant);
+          contentColor = options.contentColor ?? PaletteColors.buttonContent(options.variant, brightness: Theme.of(context).brightness);
           break;
       }
 
@@ -166,23 +166,26 @@ class CustomButton extends StatelessWidget {
 
     return AbsorbPointer(
       absorbing: isDisabled,
-      child: Container(
-        height: height,
-        width: width,
-        constraints: options.constraints,
-        decoration: _getButtonDecoration(context),
-        child: TextButton(
-          onPressed: onTap,
-          style: TextButton.styleFrom(
-            padding: options.padding,
-            minimumSize: Size.zero,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            // foregroundColor: _getSplashColor(),
-            shape: RoundedRectangleBorder(
-              borderRadius: options.borderRadius,
+      child: Opacity(
+        opacity: isDisabled ? 0.4 : 1.0,
+        child: Container(
+          height: height,
+          width: width,
+          constraints: options.constraints,
+          decoration: _getButtonDecoration(context),
+          child: TextButton(
+            onPressed: isDisabled ? null : onTap,
+            style: TextButton.styleFrom(
+              padding: options.padding,
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              // foregroundColor: _getSplashColor(),
+              shape: RoundedRectangleBorder(
+                borderRadius: options.borderRadius,
+              ),
             ),
+            child: _buildContentWidget(context),
           ),
-          child: _buildContentWidget(context),
         ),
       ),
     );

@@ -2,7 +2,7 @@ part of '../../_common/common.dart';
 
 final class _DarkPaletteColors {
   /// Common
-  final green = Color(0xFF88B840); // Primary
+  final green = Color(0xFF146C3E); // Primary action, white label stays ≥4.5:1
   late final green75 = green.withValues(alpha: 0.75);
   late final green50 = green.withValues(alpha: 0.5);
   late final green25 = green.withValues(alpha: 0.25);
@@ -43,18 +43,18 @@ final class _DarkPaletteColors {
   late final white125 = white.withValues(alpha: 0.125);
 
   final darkAlternative = Color(0xFF1B2026); // Night Alternative
-  final stroke = Color(0xFF646B74); // Stroke Dark Base
-  final strokeAlternative = Color(0xFF333A43); // Stroke Dark Alt
+  final stroke = Color(0xFF3A463F); // Stroke Dark Base
+  final strokeAlternative = Color(0xFF2A342E); // Stroke Dark Alt
 
   final transparent = Color(0x00000000);
 
   /// Scaffold & dialogs
-  final scaffold = Color(0xFF212529); // DarkBg Main
-  final scaffoldAlternative = Color(0xFF2C3239); // DarkBg Primary
-  final dialog = Color(0xFF212529);
+  final scaffold = Color(0xFF101614); // DarkBg Main
+  final scaffoldAlternative = Color(0xFF1A221E); // Elevated surface
+  final dialog = Color(0xFF1A221E);
 
   /// Reminders
-  final remindersGreen = Color(0xFF88B840);
+  final remindersGreen = Color(0xFF146C3E);
   final remindersBlue = Color(0xFF2A67F5);
   final remindersDarkGreen = Color(0xFF2A933E);
   final remindersOrange = Color(0xFFE1851E);

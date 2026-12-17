@@ -49,6 +49,17 @@ class ThemeProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> toggle() => setMode(isDark ? ThemeMode.light : ThemeMode.dark);
 
+  /// [init] can read platform brightness before the view exists, so palette
+  /// colors then disagree with the [ThemeMode.system] theme on screen.
+  void adoptResolvedBrightness(Brightness resolved) {
+    if (_mode != ThemeMode.system || _resolvedBrightness == resolved) {
+      return;
+    }
+
+    _brightness = resolved;
+    notifyListeners();
+  }
+
   @override
   void didChangePlatformBrightness() {
     final next = WidgetsBinding.instance.platformDispatcher.platformBrightness;

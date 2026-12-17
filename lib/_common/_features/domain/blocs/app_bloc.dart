@@ -22,15 +22,16 @@ class AppBloc extends CustomBloc<AppBlocEvent, AppState> {
   /// Common
   Future<void> _onInit(Init_AppEvent event, Emitter<AppState> emit) async {
     await locator<AppRepository>().init();
-    // final response = await locator<AuthRepository>().init();
-    // response.fold(
-    //   (failure) {
-    //     _onUpdateStatus(UpdateStatus_AppEvent(status: AppStatus.welcome), emit);
-    //   },
-    //   (result) {
-    //     _onUpdateStatus(UpdateStatus_AppEvent(status: AppStatus.loggedIn), emit);
-    //   },
-    // );
+    final auth = locator<DemoAuthRepository>();
+    if (!auth.isOnboardingDone) {
+      _onUpdateStatus(UpdateStatus_AppEvent(status: AppStatus.welcome), emit);
+      return;
+    }
+    if (auth.hasSession) {
+      _onUpdateStatus(UpdateStatus_AppEvent(status: AppStatus.loggedIn), emit);
+      return;
+    }
+    _onUpdateStatus(UpdateStatus_AppEvent(status: AppStatus.loggedOut), emit);
   }
 
   void _onUpdateStatus(UpdateStatus_AppEvent event, Emitter<AppState> emit) {

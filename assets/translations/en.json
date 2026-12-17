@@ -1,4 +1,80 @@
 {
+  "button": {
+    "next": "Next",
+    "close": "Close",
+    "its_clear": "Got it",
+    "logout": "Log out",
+    "logout_processing": "Signing out..."
+  },
+  "demo": {
+    "onboarding": {
+      "page1_title": "Ready-made screens",
+      "page1_body": "Buttons, fields, dialogs, and notices from this library.",
+      "page2_title": "Services in one place",
+      "page2_body": "Camera, scanner, logs, and Health Connect open from the home screen.",
+      "page3_title": "Local sign-in",
+      "page3_body": "Name and password stay on this device. You can continue as a guest.",
+      "start": "Start",
+      "skip": "Skip"
+    },
+    "auth": {
+      "name": "Name",
+      "name_hint": "What should we call you",
+      "password": "Password",
+      "password_hint": "At least 4 characters",
+      "guest": "Continue as guest"
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Enter a name and password, or continue without an account.",
+      "submit": "Sign in",
+      "create_account": "Create an account"
+    },
+    "register": {
+      "title": "Create account",
+      "description": "The account stays on this device.",
+      "confirm": "Password again",
+      "password_rule": "Use at least 4 characters. The name must be unique.",
+      "submit": "Create account"
+    },
+    "home": {
+      "hello": "Hello, {name}",
+      "guest_hello": "You are signed in as a guest",
+      "subtitle": "Open an example, then come back.",
+      "camera": "Camera",
+      "camera_hint": "Capture and preview",
+      "scanner": "Scanner",
+      "scanner_hint": "Barcode and QR",
+      "logger": "Log",
+      "logger_hint": "Logs for this session",
+      "health": "Health Connect",
+      "health_hint": "Activity import",
+      "widgets": "Widgets",
+      "widgets_hint": "Buttons, field, switch, dialog"
+    },
+    "gallery": {
+      "lead": "The same components used on the sign-in screens.",
+      "field": "Field",
+      "field_hint": "Any text",
+      "switch": "Switch",
+      "checkbox": "Checkbox",
+      "dialog": "Open dialog",
+      "dialog_title": "Dialog",
+      "dialog_body": "A sample window with two actions.",
+      "toast": "Show toast",
+      "toast_title": "Toast",
+      "toast_body": "A short message over the screen.",
+      "notify": "Show notification",
+      "notification": "Notification sent"
+    },
+    "error": {
+      "empty_name": "Enter a name",
+      "short_password": "Password must be at least 4 characters",
+      "password_mismatch": "Passwords do not match",
+      "name_taken": "That name is already taken",
+      "wrong_password": "Wrong name or password"
+    }
+  },
   "health": {
     "title": "Health Connect",
     "auto_import": "Auto-import activities",

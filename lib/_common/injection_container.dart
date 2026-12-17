@@ -17,6 +17,9 @@ void _initCommon() {
   locator.registerLazySingleton(
     () => AppRepository(),
   );
+  locator.registerLazySingleton(
+    () => DemoAuthRepository(),
+  );
 
   /// Camera & Scanner
   locator.registerLazySingleton(

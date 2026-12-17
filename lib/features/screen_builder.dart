@@ -35,15 +35,15 @@ class _ScreenBuilderState extends State<ScreenBuilder> with WidgetsBindingObserv
   }
 
   void _onWelcomeStepHandler() {
-    // AppRouter.configs.goNamed(LoginScreen.routePath);
+    AppNavigation.go(OnboardingScreen.routePath);
   }
 
   void _onLoggedInStepHandler() {
-    // AppRouter.configs.goNamed(HomeScreen.routePath);
+    AppNavigation.go(HomeScreen.routePath);
   }
 
   void _onLoggedOutStepHandler() {
-    // AppRouter.configs.goNamed(LoginScreen.routePath);
+    AppNavigation.go(LoginScreen.routePath);
   }
 
   @override

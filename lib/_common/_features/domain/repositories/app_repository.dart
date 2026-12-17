@@ -9,14 +9,15 @@ class AppRepository {
       await Future.wait([
         CustomSecureDatasource.deleteStorage(),
         CustomPreferencesDatasource.deletePreferences(),
-        locator<AppPreferencesStorage>().writeInitialConfiguration(false),
       ]);
+      /// After the wipe, otherwise a parallel write can be deleted and the next start looks like a first launch.
+      await locator<AppPreferencesStorage>().writeInitialConfiguration(false);
     } else if (isForced) {
       await Future.wait([
         CustomSecureDatasource.deleteStorage(),
         CustomPreferencesDatasource.deletePreferencesSafely(),
-        locator<AppPreferencesStorage>().writeInitialConfiguration(false),
       ]);
+      await locator<AppPreferencesStorage>().writeInitialConfiguration(false);
     }
   }
 
@@ -35,8 +36,8 @@ class AppRepository {
       CustomRemoteDatasource.tokenData = null;
       CustomRemoteDatasource.clearRetryQueue();
 
-      /// Re-init
-      locator<AppRepository>().init(isForced: true);
+      /// Re-init. Await the wipe so `is_first_launch` is rewritten after keys are removed.
+      await locator<AppRepository>().init(isForced: true);
       locator<AppBloc>().add(Reset_AppEvent(isSessionExpired: isExpired));
 
       locator<CameraBloc>().add(Reset_CameraEvent());

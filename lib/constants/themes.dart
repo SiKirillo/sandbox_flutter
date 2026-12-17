@@ -3,6 +3,9 @@ part of '../_common/common.dart';
 /// Application theme and typography (Montserrat).
 final class ThemeConstants {
   static ThemeData get light => ThemeData.lerp(ThemeData.light(), _lightTheme, 1.0).copyWith(
+    scaffoldBackgroundColor: PaletteColors.light.scaffold,
+    canvasColor: PaletteColors.light.scaffold,
+    colorScheme: _lightTheme.colorScheme,
     /// You need to disable the ripple effect during the transition animation
     /// from one screen to another (Material3 bug)
     pageTransitionsTheme: PageTransitionsTheme(
@@ -15,6 +18,9 @@ final class ThemeConstants {
   );
 
   static ThemeData get dark => ThemeData.lerp(ThemeData.dark(), _darkTheme, 1.0).copyWith(
+    scaffoldBackgroundColor: PaletteColors.dark.scaffold,
+    canvasColor: PaletteColors.dark.scaffold,
+    colorScheme: _darkTheme.colorScheme,
     pageTransitionsTheme: PageTransitionsTheme(
       builders: <TargetPlatform, PageTransitionsBuilder>{
         TargetPlatform.android: ZoomPageTransitionsBuilder(
@@ -28,6 +34,20 @@ final class ThemeConstants {
     // useMaterial3: false,
     fontFamily: TextTypography._fontFamily,
     brightness: Brightness.light,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: PaletteColors.light.green,
+      brightness: Brightness.light,
+    ).copyWith(
+      primary: PaletteColors.light.green,
+      onPrimary: PaletteColors.light.white,
+      surface: PaletteColors.light.scaffold,
+      onSurface: PaletteColors.light.black,
+      surfaceContainerLowest: PaletteColors.light.scaffold,
+      surfaceContainerLow: PaletteColors.light.scaffold,
+      surfaceContainer: PaletteColors.light.scaffoldAlternative,
+      error: PaletteColors.light.red,
+      onError: PaletteColors.light.white,
+    ),
     scaffoldBackgroundColor: PaletteColors.light.scaffold,
     canvasColor: PaletteColors.light.scaffold,
     appBarTheme: AppBarTheme(
@@ -74,6 +94,20 @@ final class ThemeConstants {
     // useMaterial3: false,
     fontFamily: TextTypography._fontFamily,
     brightness: Brightness.dark,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: PaletteColors.dark.green,
+      brightness: Brightness.dark,
+    ).copyWith(
+      primary: PaletteColors.dark.green,
+      onPrimary: PaletteColors.dark.white,
+      surface: PaletteColors.dark.scaffold,
+      onSurface: PaletteColors.dark.white,
+      surfaceContainerLowest: PaletteColors.dark.scaffold,
+      surfaceContainerLow: PaletteColors.dark.scaffold,
+      surfaceContainer: PaletteColors.dark.scaffoldAlternative,
+      error: PaletteColors.dark.red,
+      onError: PaletteColors.dark.white,
+    ),
     scaffoldBackgroundColor: PaletteColors.dark.scaffold,
     canvasColor: PaletteColors.dark.scaffold,
     appBarTheme: AppBarTheme(

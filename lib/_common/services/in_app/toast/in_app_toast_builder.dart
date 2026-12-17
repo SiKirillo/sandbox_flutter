@@ -289,7 +289,7 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
                 child: Container(
                   padding: EdgeInsets.all(12.0),
                   decoration: BoxDecoration(
-                    color: PaletteColors.textFieldTextErrorBG(),
+                    color: PaletteColors.inAppToastBG(),
                     borderRadius: BorderRadius.all(Radius.circular(8.0)),
                   ),
                   child: _buildToastWidget(context),

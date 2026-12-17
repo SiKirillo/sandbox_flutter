@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.example.sandbox_flutter"
-    compileSdk = flutter.compileSdkVersion
+    // Plugins (health, notifications, permission_handler) require API 37. Flutter's default is still 36.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -67,5 +68,6 @@ flutter {
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     implementation(platform("com.google.firebase:firebase-bom:35.0.1"))
 }

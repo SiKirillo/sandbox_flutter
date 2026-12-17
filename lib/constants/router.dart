@@ -9,6 +9,55 @@ final class AppRouter {
   static final _routingConfig = ValueNotifier<RoutingConfig>(_initialConfig);
   static final _initialConfig = RoutingConfig(
     routes: [
+      /// Demo shell
+      GoRoute(
+        path: OnboardingScreen.routePath,
+        name: OnboardingScreen.routePath,
+        pageBuilder: (_, state) => defaultSwipeablePageBuilder(
+          state.pageKey,
+          OnboardingScreen.routePath,
+          const OnboardingScreen(),
+          canSwipe: false,
+        ),
+      ),
+      GoRoute(
+        path: LoginScreen.routePath,
+        name: LoginScreen.routePath,
+        pageBuilder: (_, state) => defaultSwipeablePageBuilder(
+          state.pageKey,
+          LoginScreen.routePath,
+          const LoginScreen(),
+          canSwipe: false,
+        ),
+      ),
+      GoRoute(
+        path: RegistrationScreen.routePath,
+        name: RegistrationScreen.routePath,
+        pageBuilder: (_, state) => defaultSwipeablePageBuilder(
+          state.pageKey,
+          RegistrationScreen.routePath,
+          const RegistrationScreen(),
+        ),
+      ),
+      GoRoute(
+        path: HomeScreen.routePath,
+        name: HomeScreen.routePath,
+        pageBuilder: (_, state) => defaultSwipeablePageBuilder(
+          state.pageKey,
+          HomeScreen.routePath,
+          const HomeScreen(),
+          canSwipe: false,
+        ),
+      ),
+      GoRoute(
+        path: WidgetGalleryScreen.routePath,
+        name: WidgetGalleryScreen.routePath,
+        pageBuilder: (_, state) => defaultSwipeablePageBuilder(
+          state.pageKey,
+          WidgetGalleryScreen.routePath,
+          const WidgetGalleryScreen(),
+        ),
+      ),
       /// Splash
       GoRoute(
         path: SplashScreen.routePath,
