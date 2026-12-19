@@ -113,6 +113,24 @@ final class DemoAuthRepository {
     return _prefs.write(_onboardingKey, true);
   }
 
+  /// Mockup sign-in is prefilled with this local demo account.
+  Future<void> ensureMockupAccount() async {
+    final existing = _readAccounts();
+    final hasAccount = existing.any(
+      (account) => account.name.toLowerCase() == 'alex rivera',
+    );
+    if (hasAccount) {
+      return;
+    }
+    existing.add(
+      DemoAccount(
+        name: 'Alex Rivera',
+        passwordHash: hashPassword('sandboxdemo'),
+      ),
+    );
+    await _writeAccounts(existing);
+  }
+
   Future<void> signInAsGuest() {
     return _prefs.write(_sessionKey, _guestMarker);
   }

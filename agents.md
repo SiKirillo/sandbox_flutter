@@ -117,6 +117,8 @@ OpenDesign owns design and mockups for this project. Figma is not used: do not l
 
 Read a mockup through the OpenDesign MCP while the OpenDesign app is running, or from exported PNG/HTML/PDF frames. If the MCP is unavailable, ask to start OpenDesign or export the frames. Do not read the OpenDesign app's internal files.
 
+UI checks run one element or state at a time. After a fix, recapture only that element and anything the change touched: its other states, a shared `_common` widget or token if those changed, and screens that use the changed widget, route, or session. Recheck a previously accepted element only when the new change affects it. Do not re-walk Home, Widgets, Account, camera, and scanner after every pinpoint fix. Full-app passes stay at the opening inventory, the final `ui-match` pass, and `ui-qa`.
+
 ## Design system
 
 No hardcoded `Color`, font size, radius, or duration in `lib/features/**` or `lib/_common/widgets/**`.

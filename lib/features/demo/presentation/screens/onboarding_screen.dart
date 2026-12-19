@@ -89,6 +89,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         isCanPop: _index == 0,
         contentPadding: EdgeInsets.fromLTRB(24.0, 16.0, 24.0, 24.0),
         safeArea: [SafeAreaType.top, SafeAreaType.bottom],
+        backgroundColor: PaletteColors.scaffold(),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

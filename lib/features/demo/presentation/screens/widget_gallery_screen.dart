@@ -11,17 +11,22 @@ class WidgetGalleryScreen extends StatefulWidget {
 
 class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
   final _fieldController = TextEditingController(text: 'Sandbox');
-  final _passwordController = TextEditingController(text: 'sandbox');
+  final _passwordController = TextEditingController(text: 'sandboxdemo');
   final _searchController = TextEditingController();
   final _lockedController = TextEditingController();
   final _errorController = TextEditingController();
+  final _busyController = TextEditingController(text: 'Health Connect');
+  final _validController = TextEditingController(text: 'Alex Rivera');
   final _noteController = TextEditingController(
     text: 'Two lines already, so the field is not a single row.',
   );
   bool _switchValue = true;
   bool _checkValue = false;
   bool _loadingBusy = false;
+  String _otpValue = '4';
+  bool _otpTouched = false;
   String? _dropdownValue;
+  bool _dropdownTouched = false;
 
   static const _dropdownItems = <String>[
     'demo.home.camera',
@@ -42,6 +47,8 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
     _searchController.dispose();
     _lockedController.dispose();
     _errorController.dispose();
+    _busyController.dispose();
+    _validController.dispose();
     _noteController.dispose();
     super.dispose();
   }
@@ -68,7 +75,6 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
     locator<InAppToastProvider>().addToast(
       InAppToastData.custom(
         key: ValueKey('app-toast'),
-        label: 'demo.gallery.toast_title'.tr(),
         description: 'demo.gallery.toast_body'.tr(),
       ),
     );
@@ -104,10 +110,14 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
           labelIndent: 8.0,
           contentPadding: const EdgeInsets.fromLTRB(24.0, 16.0, 24.0, 24.0),
         ),
-        child: CustomButton(
-          content: 'demo.gallery.sheet_continue'.tr(),
-          onTap: () => AppNavigation.pop(),
-          options: demoShellButtonOptions,
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: CustomButton(
+            content: 'demo.gallery.sheet_continue'.tr(),
+            onTap: () => AppNavigation.pop(),
+            isExpanded: false,
+            options: demoShellButtonOptions,
+          ),
         ),
       ),
     );
@@ -123,40 +133,14 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
       ),
       child: ListView(
         children: [
-          Row(
-            children: [
-              GestureDetector(
-                onTap: () => AppNavigation.go(HomeScreen.routePath),
-                behavior: HitTestBehavior.opaque,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: 44.0, minWidth: 44.0),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.chevron_left,
-                        size: 22.0,
-                        color: PaletteColors.text(),
-                      ),
-                      CustomText(
-                        text: 'demo.gallery.library'.tr(),
-                        style: TextTypography.medium14().copyWith(
-                          color: PaletteColors.text(),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+          DemoBrandTop(
+            trailing: CustomText(
+              text: 'demo.gallery.eyebrow'.tr().toUpperCase(),
+              style: TextTypography.mono(
+                letterSpacing: 1.2,
+                color: PaletteColors.textGray(),
               ),
-              Spacer(),
-              CustomText(
-                text: 'demo.gallery.eyebrow'.tr().toUpperCase(),
-                style: TextTypography.mono(
-                  letterSpacing: 1.2,
-                  color: PaletteColors.textGray(),
-                ),
-              ),
-            ],
+            ),
           ),
           SizedBox(height: 10.0),
           CustomText(
@@ -178,6 +162,18 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
             ),
             maxLines: 4,
             isVerticalCentered: false,
+          ),
+          SizedBox(height: 18.0),
+          DemoBlockLabel(text: 'demo.gallery.block_theme'.tr()),
+          DemoThemeCard(
+            onTap: () {
+              locator<InAppNotificationProvider>().addNotification(
+                InAppNotificationData.success(
+                  title: 'demo.gallery.theme_midnight'.tr(),
+                  message: 'demo.gallery.theme_stays'.tr(),
+                ),
+              );
+            },
           ),
           SizedBox(height: 18.0),
           DemoBlockLabel(text: 'demo.gallery.block_field'.tr()),
@@ -233,26 +229,60 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
             controller: _searchController,
             labelText: 'demo.gallery.search'.tr(),
             hintText: 'demo.gallery.search_hint'.tr(),
+            isOptionalField: true,
+          ),
+          SizedBox(height: 18.0),
+          DemoBlockLabel(text: 'demo.gallery.block_status'.tr()),
+          CustomTextInputField(
+            controller: _busyController,
+            labelText: 'demo.gallery.import'.tr(),
+            helperText: 'demo.gallery.busy_help'.tr(),
+            isProcessing: true,
+          ),
+          SizedBox(height: 12.0),
+          CustomTextInputField(
+            controller: _validController,
+            labelText: 'demo.auth.name'.tr(),
+            helperText: 'demo.gallery.valid_help'.tr(),
+            isValidField: true,
           ),
           SizedBox(height: 18.0),
           DemoBlockLabel(text: 'demo.gallery.block_otp'.tr()),
-          CustomOtpCodeInputField(count: 4),
+          CustomOtpCodeInputField(
+            count: 4,
+            initialValue: '4',
+            errorText: _otpTouched && _otpValue.length != 4
+                ? 'demo.gallery.otp_incomplete'.tr()
+                : null,
+            onChanged: (value) => setState(() {
+              _otpTouched = true;
+              _otpValue = value;
+            }),
+          ),
           SizedBox(height: 18.0),
           DemoBlockLabel(text: 'demo.gallery.block_dropdown'.tr()),
           CustomDropdownMenu<String>(
             items: _dropdownItems,
             value: _dropdownValue,
             hintText: 'demo.gallery.dropdown'.tr(),
+            errorText: _dropdownTouched && _dropdownValue == null
+                ? 'demo.gallery.dropdown'.tr()
+                : null,
             valueFormatter: (key) => key.tr(),
-            onChanged: (value) => setState(() => _dropdownValue = value),
+            onChanged: (value) => setState(() {
+              _dropdownTouched = true;
+              _dropdownValue = value;
+            }),
+            onClosed: () => setState(() => _dropdownTouched = true),
             options: CustomDropdownOptions(
               height: 48.0,
               itemHeight: 44.0,
               padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
               itemPadding: const EdgeInsets.fromLTRB(10.0, 0.0, 10.0, 0.0),
               borderRadius: const BorderRadius.all(Radius.circular(12.0)),
-              dropdownBorderRadius:
-                  const BorderRadius.all(Radius.circular(12.0)),
+              dropdownBorderRadius: const BorderRadius.all(
+                Radius.circular(12.0),
+              ),
               dropdownPadding: const EdgeInsets.all(6.0),
               splashColor: PaletteColors.navBarItemActive().withValues(
                 alpha: 0.12,
@@ -297,10 +327,19 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
           DemoBlockLabel(text: 'demo.gallery.block_checkbox'.tr()),
           Row(
             children: [
-              CustomCheckBox(
-                value: _checkValue,
-                onTap: (value) => setState(() => _checkValue = value),
-                options: CustomCheckBoxOptions(size: 28.0, checkIconSize: 16.0),
+              SizedBox(
+                width: 48.0,
+                height: 48.0,
+                child: Center(
+                  child: CustomCheckBox(
+                    value: _checkValue,
+                    onTap: (value) => setState(() => _checkValue = value),
+                    options: CustomCheckBoxOptions(
+                      size: 28.0,
+                      checkIconSize: 16.0,
+                    ),
+                  ),
+                ),
               ),
               SizedBox(width: 12.0),
               Expanded(
@@ -318,6 +357,48 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
                       text: _checkValue
                           ? 'demo.gallery.switch_on'.tr()
                           : 'demo.gallery.switch_off'.tr(),
+                      style: TextTypography.regular12().copyWith(
+                        color: PaletteColors.textGray(),
+                      ),
+                      isVerticalCentered: false,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 8.0),
+          Row(
+            children: [
+              SizedBox(
+                width: 48.0,
+                height: 48.0,
+                child: Center(
+                  child: CustomCheckBox(
+                    value: false,
+                    isProcessing: true,
+                    onTap: (_) {},
+                    options: CustomCheckBoxOptions(
+                      size: 28.0,
+                      checkIconSize: 16.0,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: 12.0),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomText(
+                      text: 'demo.gallery.processing'.tr(),
+                      style: TextTypography.semiBold14().copyWith(
+                        color: PaletteColors.text(),
+                      ),
+                      isVerticalCentered: false,
+                    ),
+                    CustomText(
+                      text: 'demo.gallery.processing_hint'.tr(),
                       style: TextTypography.regular12().copyWith(
                         color: PaletteColors.textGray(),
                       ),
@@ -402,10 +483,13 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
                   onTap: () {
                     if (_loadingBusy) return;
                     setState(() => _loadingBusy = true);
-                    Future<void>.delayed(const Duration(milliseconds: 1200), () {
-                      if (!mounted) return;
-                      setState(() => _loadingBusy = false);
-                    });
+                    Future<void>.delayed(
+                      const Duration(milliseconds: 1200),
+                      () {
+                        if (!mounted) return;
+                        setState(() => _loadingBusy = false);
+                      },
+                    );
                   },
                   isDisabled: _loadingBusy,
                   options: demoShellButtonOptions,

@@ -16,7 +16,8 @@ class ScannerScreen extends StatefulWidget {
   State<ScannerScreen> createState() => _ScannerScreenState();
 }
 
-class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserver {
+class _ScannerScreenState extends State<ScannerScreen>
+    with WidgetsBindingObserver {
   static const _scanWindowSize = 280.0;
 
   final _scannerAreaKey = GlobalKey<CameraScannerAreaState>();
@@ -28,13 +29,17 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    locator<ScannerBloc>().add(Init_ScannerEvent(context: context, settings: widget.settings));
+    locator<ScannerBloc>().add(
+      Init_ScannerEvent(context: context, settings: widget.settings),
+    );
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
-    locator<ScannerBloc>().add(HandleScannerLifecycle_ScannerEvent(lifecycleState: state));
+    locator<ScannerBloc>().add(
+      HandleScannerLifecycle_ScannerEvent(lifecycleState: state),
+    );
   }
 
   @override
@@ -46,22 +51,30 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
 
   Future<void> _handlePermissionStatus() async {
     if (!await locator<PermissionService>().isCameraGranted()) {
-      final result = await locator<PermissionService>().requestCameraPermission(context: context);
-      locator<ScannerBloc>().add(UpdatePermissionStatus_ScannerEvent(isPermissionGranted: result.isGranted));
+      final result = await locator<PermissionService>().requestCameraPermission(
+        context: context,
+      );
+      locator<ScannerBloc>().add(
+        UpdatePermissionStatus_ScannerEvent(
+          isPermissionGranted: result.isGranted,
+        ),
+      );
       await Future.delayed(OtherConstants.defaultAnimationDuration);
     }
   }
 
   void _onFocusHandler(TapDownDetails details, BoxConstraints constraints) {
-    locator<ScannerBloc>().add(UpdateFocusPosition_ScannerEvent(
-      details: details,
-      constraints: constraints,
-      onResponse: CustomBlocResponse(
-        onResult: (_) {
-          _focusAreaKey.currentState?.startAnimation();
-        },
+    locator<ScannerBloc>().add(
+      UpdateFocusPosition_ScannerEvent(
+        details: details,
+        constraints: constraints,
+        onResponse: CustomBlocResponse(
+          onResult: (_) {
+            _focusAreaKey.currentState?.startAnimation();
+          },
+        ),
       ),
-    ));
+    );
   }
 
   void _toggleTorchHandler() {
@@ -70,21 +83,25 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
 
   void _startScanCooldown() {
     _isScanCooldown = true;
-    unawaited(Future.delayed(Duration(seconds: 2), () {
-      if (mounted) {
-        setState(() {
+    unawaited(
+      Future.delayed(Duration(seconds: 2), () {
+        if (mounted) {
+          setState(() {
+            _isScanCooldown = false;
+          });
+        } else {
           _isScanCooldown = false;
-        });
-      } else {
-        _isScanCooldown = false;
-      }
-    }));
+        }
+      }),
+    );
   }
 
   void _showScanSuccessNotification(ScannedCodeEntity code) {
     locator<InAppNotificationProvider>().addNotification(
       InAppNotificationData.success(
-        message: 'camera.scanner.code_added'.tr(namedArgs: {'barcode': code.text}),
+        message: 'camera.scanner.code_added'.tr(
+          namedArgs: {'barcode': code.text},
+        ),
         isImportant: true,
       ),
     );
@@ -120,20 +137,19 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
       final value = barcode.rawValue;
       if (value == null || value.isEmpty) continue;
 
-      final code = ScannedCodeEntity(
-        text: value,
-        format: barcode.format,
-      );
+      final code = ScannedCodeEntity(text: value, format: barcode.format);
 
-      locator<ScannerBloc>().add(TakeScan_ScannerEvent(
-        code: code,
-        type: widget.settings.type,
-        formats: widget.settings.formats,
-        onDuplicate: widget.settings.type == ScannerType.many ? _showDuplicateCodeNotification : null,
-        onResponse: CustomBlocResponse(
-          onResult: (_) => _onScanSuccess(code),
+      locator<ScannerBloc>().add(
+        TakeScan_ScannerEvent(
+          code: code,
+          type: widget.settings.type,
+          formats: widget.settings.formats,
+          onDuplicate: widget.settings.type == ScannerType.many
+              ? _showDuplicateCodeNotification
+              : null,
+          onResponse: CustomBlocResponse(onResult: (_) => _onScanSuccess(code)),
         ),
-      ));
+      );
 
       if (widget.settings.type == ScannerType.one) break;
     }
@@ -147,10 +163,16 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
     return CameraTopOverlay(
       orientation: orientation,
       flashIcon: state.isTorchOn ? Icons.flashlight_on : Icons.flashlight_off,
+      flashActive: state.isTorchOn,
       onToggleFlash: _toggleTorchHandler,
       isOrientationLocked: state.isOrientationLocked,
-      onToggleOrientation: () => locator<ScannerBloc>().add(ToggleOrientationMode_ScannerEvent()),
-      showOrientationButton: locator<DeviceService>().orientations(context).length > 1,
+      onToggleOrientation: () =>
+          locator<ScannerBloc>().add(ToggleOrientationMode_ScannerEvent()),
+      showOrientationButton:
+          locator<DeviceService>().orientations(context).length > 1,
+      title: 'demo.home.scanner'.tr(),
+      backLabel: 'demo.gallery.library'.tr(),
+      onBack: () => AppNavigation.pop(),
     );
   }
 
@@ -160,10 +182,14 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
       return Center(child: CustomProgressIndicator());
     }
 
+    final scanSize = math.min(
+      _scanWindowSize,
+      math.min(constraints.maxWidth, constraints.maxHeight) * 0.62,
+    );
     final scanWindow = Rect.fromCenter(
       center: Offset(constraints.maxWidth * 0.5, constraints.maxHeight * 0.5),
-      width: _scanWindowSize,
-      height: _scanWindowSize,
+      width: scanSize,
+      height: scanSize,
     );
 
     return Stack(
@@ -189,11 +215,15 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
                     size: 40.0,
                     color: PaletteColors.cameraButtonWhite(),
                   ),
-                  onTap: () => locator<ScannerBloc>().add(RestartScannerController_ScannerEvent()),
+                  onTap: () => locator<ScannerBloc>().add(
+                    RestartScannerController_ScannerEvent(),
+                  ),
                   options: CustomButtonOptions(
                     size: 56.0,
                     padding: EdgeInsets.zero,
-                    splashColor: PaletteColors.cameraButtonWhite().withValues(alpha: 0.2),
+                    splashColor: PaletteColors.cameraButtonWhite().withValues(
+                      alpha: 0.2,
+                    ),
                   ),
                 ),
               );
@@ -201,11 +231,11 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
           ),
         ),
         Positioned(
-          top: state.currentFocusPositionY - CameraFocusArea.calculateSize * 0.5,
-          left: state.currentFocusPositionX - CameraFocusArea.calculateSize * 0.5,
-          child: IgnorePointer(
-            child: CameraFocusArea(key: _focusAreaKey),
-          ),
+          top:
+              state.currentFocusPositionY - CameraFocusArea.calculateSize * 0.5,
+          left:
+              state.currentFocusPositionX - CameraFocusArea.calculateSize * 0.5,
+          child: IgnorePointer(child: CameraFocusArea(key: _focusAreaKey)),
         ),
       ],
     );
@@ -226,8 +256,60 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
         left: 0.0,
         right: 0.0,
         bottom: sizes.bottomOverlayHeight,
-        child: LayoutBuilder(
-          builder: (_, constraints) => _buildScannerViewport(constraints, state),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20.0, 22.0, 20.0, 12.0),
+          child: Column(
+            children: [
+              Expanded(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 330.0),
+                    child: AspectRatio(
+                      aspectRatio: 591 / 788,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: PaletteColors.cameraLine()),
+                          borderRadius: BorderRadius.circular(24.0),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(24.0),
+                          child: LayoutBuilder(
+                            builder: (_, constraints) {
+                              final scanSize = constraints.maxWidth * 0.62;
+                              return Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  _buildScannerViewport(constraints, state),
+                                  IgnorePointer(
+                                    child: Center(
+                                      child: CameraScannerArea(
+                                        key: _scannerAreaKey,
+                                        size: scanSize,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 14.0),
+              CustomText(
+                text: 'camera.scanner.note'.tr(),
+                style: TextTypography.regular12().copyWith(
+                  height: 1.4,
+                  color: PaletteColors.cameraMuted(),
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+              ),
+            ],
+          ),
         ),
       );
 
@@ -245,14 +327,20 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
         right: 0.0,
         height: sizes.bottomOverlayHeight,
         child: BlocBuilder<ScannerBloc, ScannerState>(
-          buildWhen: (prev, current) => prev.scannedCodes != current.scannedCodes,
+          buildWhen: (prev, current) =>
+              prev.scannedCodes != current.scannedCodes,
           builder: (_, state) {
             return CameraBottomOverlay(
               orientation: Orientation.portrait,
               offset: Offset.zero,
-              showSendButton: widget.settings.type == ScannerType.many && state.scannedCodes.isNotEmpty,
+              showSendButton:
+                  widget.settings.type == ScannerType.many &&
+                  state.scannedCodes.isNotEmpty,
               confirmButtonBorderSize: sizes.picturePreviewOverlayHeight,
               onSendCodes: _onSendCodesHandler,
+              hint: state.scannedCodes.isEmpty
+                  ? 'camera.scanner.empty'.tr()
+                  : state.scannedCodes.last.text,
             );
           },
         ),
@@ -264,7 +352,8 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
         left: sizes.topOverlayHeight,
         right: sizes.bottomOverlayHeight,
         child: LayoutBuilder(
-          builder: (_, constraints) => _buildScannerViewport(constraints, state),
+          builder: (_, constraints) =>
+              _buildScannerViewport(constraints, state),
         ),
       );
 
@@ -282,14 +371,20 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
         right: 0.0,
         width: sizes.bottomOverlayHeight,
         child: BlocBuilder<ScannerBloc, ScannerState>(
-          buildWhen: (prev, current) => prev.scannedCodes != current.scannedCodes,
+          buildWhen: (prev, current) =>
+              prev.scannedCodes != current.scannedCodes,
           builder: (_, state) {
             return CameraBottomOverlay(
               orientation: Orientation.landscape,
               offset: Offset.zero,
-              showSendButton: widget.settings.type == ScannerType.many && state.scannedCodes.isNotEmpty,
+              showSendButton:
+                  widget.settings.type == ScannerType.many &&
+                  state.scannedCodes.isNotEmpty,
               confirmButtonBorderSize: sizes.picturePreviewOverlayHeight,
               onSendCodes: _onSendCodesHandler,
+              hint: state.scannedCodes.isEmpty
+                  ? 'camera.scanner.empty'.tr()
+                  : state.scannedCodes.last.text,
             );
           },
         ),
@@ -300,17 +395,16 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
       fit: StackFit.expand,
       children: [
         scannerViewport,
-        Positioned.fill(
-          top: isPortrait ? sizes.topOverlayHeight : 0.0,
-          bottom: isPortrait ? sizes.bottomOverlayHeight : 0.0,
-          left: isPortrait ? 0.0 : sizes.topOverlayHeight,
-          right: isPortrait ? 0.0 : sizes.bottomOverlayHeight,
-          child: IgnorePointer(
-            child: Center(
-              child: CameraScannerArea(key: _scannerAreaKey),
+        if (!isPortrait)
+          Positioned.fill(
+            top: 0.0,
+            bottom: 0.0,
+            left: sizes.topOverlayHeight,
+            right: sizes.bottomOverlayHeight,
+            child: IgnorePointer(
+              child: Center(child: CameraScannerArea(key: _scannerAreaKey)),
             ),
           ),
-        ),
         topOverlay,
         bottomOverlay,
       ],
@@ -343,16 +437,16 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
           }
 
           if (!state.isPermissionGranted) {
-            return CameraPermissionErrorView(onRequestPermission: _handlePermissionStatus);
+            return CameraPermissionErrorView(
+              onRequestPermission: _handlePermissionStatus,
+            );
           }
 
           if (!state.isScannerReady) {
             return CameraLoadingView();
           }
 
-          return ClipRRect(
-            child: _buildScannerPreview(state),
-          );
+          return ClipRRect(child: _buildScannerPreview(state));
         },
       ),
     );

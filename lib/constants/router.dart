@@ -183,6 +183,8 @@ final class AppRouter {
       name: path,
       canSwipe: canSwipe && !kIsWeb,
       canOnlySwipeFromEdge: true,
+      transitionDuration: OtherConstants.defaultAnimationDuration,
+      reverseTransitionDuration: OtherConstants.defaultAnimationDuration,
       builder: (context) => screen,
     );
   }

@@ -16,7 +16,8 @@ class CameraScreen extends StatefulWidget {
   State<CameraScreen> createState() => _CameraScreenState();
 }
 
-class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver {
+class _CameraScreenState extends State<CameraScreen>
+    with WidgetsBindingObserver {
   final _focusAreaKey = GlobalKey<CameraFocusAreaState>();
   double _currentZoomLevel = 1.0;
 
@@ -39,24 +40,31 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     }
 
     if (state == AppLifecycleState.resumed) {
-      unawaited(controller.resumePreview().catchError((Object e, StackTrace stackTrace) {
-        LoggerService.logWarning(
-          'CameraScreen -> failed to resume preview on lifecycle resume',
-          exception: e,
-          stackTrace: stackTrace,
-        );
-      }));
+      unawaited(
+        controller.resumePreview().catchError((
+          Object e,
+          StackTrace stackTrace,
+        ) {
+          LoggerService.logWarning(
+            'CameraScreen -> failed to resume preview on lifecycle resume',
+            exception: e,
+            stackTrace: stackTrace,
+          );
+        }),
+      );
       locator<CameraBloc>().add(UpdatePermissionStatus_CameraEvent());
     }
 
     if (state == AppLifecycleState.inactive) {
-      unawaited(controller.pausePreview().catchError((Object e, StackTrace stackTrace) {
-        LoggerService.logWarning(
-          'CameraScreen -> failed to pause preview on lifecycle inactive',
-          exception: e,
-          stackTrace: stackTrace,
-        );
-      }));
+      unawaited(
+        controller.pausePreview().catchError((Object e, StackTrace stackTrace) {
+          LoggerService.logWarning(
+            'CameraScreen -> failed to pause preview on lifecycle inactive',
+            exception: e,
+            stackTrace: stackTrace,
+          );
+        }),
+      );
     }
   }
 
@@ -69,18 +77,26 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
 
   Future<void> _handlePermissionStatus() async {
     if (!await locator<PermissionService>().isCameraGranted()) {
-      final result = await locator<PermissionService>().requestCameraPermission(context: context);
-      locator<CameraBloc>().add(UpdatePermissionStatus_CameraEvent(isPermissionGranted: result.isGranted));
+      final result = await locator<PermissionService>().requestCameraPermission(
+        context: context,
+      );
+      locator<CameraBloc>().add(
+        UpdatePermissionStatus_CameraEvent(
+          isPermissionGranted: result.isGranted,
+        ),
+      );
       await Future.delayed(OtherConstants.defaultAnimationDuration);
     }
   }
 
   void _onTakePictureHandler() {
-    locator<CameraBloc>().add(TakePhoto_CameraEvent(
-      maxSizeMB: widget.settings.maxSizeMB,
-      maxHeightPx: widget.settings.maxLongestPx,
-      maxWidthPx: widget.settings.maxShortestPx,
-    ));
+    locator<CameraBloc>().add(
+      TakePhoto_CameraEvent(
+        maxSizeMB: widget.settings.maxSizeMB,
+        maxHeightPx: widget.settings.maxLongestPx,
+        maxWidthPx: widget.settings.maxShortestPx,
+      ),
+    );
   }
 
   void _onDeletePhotoHandler() {
@@ -92,15 +108,17 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
   }
 
   void _onFocusHandler(TapDownDetails details, BoxConstraints constraints) {
-    locator<CameraBloc>().add(UpdateFocusPosition_CameraEvent(
-      details: details,
-      constraints: constraints,
-      onResponse: CustomBlocResponse(
-        onResult: (result) {
-          _focusAreaKey.currentState?.startAnimation();
-        },
+    locator<CameraBloc>().add(
+      UpdateFocusPosition_CameraEvent(
+        details: details,
+        constraints: constraints,
+        onResponse: CustomBlocResponse(
+          onResult: (result) {
+            _focusAreaKey.currentState?.startAnimation();
+          },
+        ),
       ),
-    ));
+    );
   }
 
   void _onHandleScaleUpdate(ScaleUpdateDetails details) {
@@ -125,17 +143,51 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     };
   }
 
+  Future<XFile> _assetToFile(String asset) async {
+    final data = await rootBundle.load(asset);
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/${asset.split('/').last}');
+    await file.writeAsBytes(data.buffer.asUint8List(), flush: true);
+    return XFile(file.path);
+  }
+
+  Future<void> _openGallery() async {
+    await locator<InAppDialogsProvider>().showBottomSheetCustom(
+      child: CameraGallerySheet(
+        onPickAsset: (asset) async {
+          final file = await _assetToFile(asset);
+          locator<CameraBloc>().add(SetPhoto_CameraEvent(imageFile: file));
+        },
+        onPickFile: () async {
+          final picked = await ImagePicker().pickImage(
+            source: ImageSource.gallery,
+          );
+          if (picked == null) return;
+          locator<CameraBloc>().add(SetPhoto_CameraEvent(imageFile: picked));
+        },
+      ),
+    );
+  }
+
   Widget _buildTopOverlay(CameraState state, Orientation orientation) {
     return CameraTopOverlay(
       orientation: orientation,
       flashIcon: _flashIcon(state.selectedFlashMode),
-      onToggleFlash: () => locator<CameraBloc>().add(ToggleFlashMode_CameraEvent()),
+      flashActive: state.selectedFlashMode != FlashMode.off,
+      onToggleFlash: () =>
+          locator<CameraBloc>().add(ToggleFlashMode_CameraEvent()),
       showGridButton: true,
       isGridShowed: state.isGridShowed,
-      onToggleGrid: () => locator<CameraBloc>().add(ToggleGridMode_CameraEvent()),
+      onToggleGrid: () =>
+          locator<CameraBloc>().add(ToggleGridMode_CameraEvent()),
       isOrientationLocked: state.isOrientationLocked,
-      onToggleOrientation: () => locator<CameraBloc>().add(ToggleOrientationMode_CameraEvent()),
-      showOrientationButton: locator<DeviceService>().orientations(context).length > 1,
+      onToggleOrientation: () =>
+          locator<CameraBloc>().add(ToggleOrientationMode_CameraEvent()),
+      showOrientationButton:
+          locator<DeviceService>().orientations(context).length > 1,
+      title: 'demo.home.camera'.tr(),
+      backLabel: 'demo.gallery.library'.tr(),
+      onBack: () => AppNavigation.pop(),
     );
   }
 
@@ -151,7 +203,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       fit: StackFit.expand,
       children: [
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) => prev.isCameraSwitching != current.isCameraSwitching,
+          buildWhen: (prev, current) =>
+              prev.isCameraSwitching != current.isCameraSwitching,
           builder: (_, state) {
             if (state.isCameraSwitching) {
               return Positioned.fill(
@@ -163,16 +216,21 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
               top: sizes.topOverlayHeight,
               left: 0.0,
               right: 0.0,
+              bottom: sizes.bottomOverlayHeight,
               child: LayoutBuilder(
                 builder: (_, constraints) {
-                  return FittedBox(
-                    child: SizedBox(
-                      height: sizes.cameraViewHeight,
-                      width: sizes.cameraViewWidth,
-                      child: GestureDetector(
-                        onTapDown: (details) => _onFocusHandler(details, constraints),
-                        onScaleUpdate: _onHandleScaleUpdate,
-                        child: CameraPreview(controller),
+                  return ClipRect(
+                    child: FittedBox(
+                      fit: BoxFit.cover,
+                      child: SizedBox(
+                        height: sizes.cameraViewHeight,
+                        width: sizes.cameraViewWidth,
+                        child: GestureDetector(
+                          onTapDown: (details) =>
+                              _onFocusHandler(details, constraints),
+                          onScaleUpdate: _onHandleScaleUpdate,
+                          child: CameraPreview(controller),
+                        ),
                       ),
                     ),
                   );
@@ -182,7 +240,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           },
         ),
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) => prev.isGridShowed != current.isGridShowed,
+          buildWhen: (prev, current) =>
+              prev.isGridShowed != current.isGridShowed,
           builder: (_, state) {
             if (!state.isGridShowed) return SizedBox();
 
@@ -196,23 +255,31 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
         Positioned.fill(
           top: sizes.topOverlayHeight,
           bottom: sizes.bottomOverlayHeight,
-          child: CameraCornersOverlay(length: MediaQuery.sizeOf(context).shortestSide * 0.15),
+          child: CameraCornersOverlay(
+            length: MediaQuery.sizeOf(context).shortestSide * 0.15,
+          ),
         ),
         BlocBuilder<CameraBloc, CameraState>(
           buildWhen: (prev, current) {
-            return prev.currentFocusPositionY != current.currentFocusPositionY ||
+            return prev.currentFocusPositionY !=
+                    current.currentFocusPositionY ||
                 prev.currentFocusPositionX != current.currentFocusPositionX;
           },
           builder: (_, state) {
             return Positioned(
-              top: state.currentFocusPositionY + CameraFocusArea.calculateSize * 0.5,
-              left: state.currentFocusPositionX - CameraFocusArea.calculateSize * 0.5,
+              top:
+                  state.currentFocusPositionY +
+                  CameraFocusArea.calculateSize * 0.5,
+              left:
+                  state.currentFocusPositionX -
+                  CameraFocusArea.calculateSize * 0.5,
               child: CameraFocusArea(key: _focusAreaKey),
             );
           },
         ),
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) => prev.isProcessing != current.isProcessing,
+          buildWhen: (prev, current) =>
+              prev.isProcessing != current.isProcessing,
           builder: (_, state) {
             if (!state.isProcessing) return SizedBox();
 
@@ -239,7 +306,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                   prev.isGridShowed != current.isGridShowed ||
                   prev.isOrientationLocked != current.isOrientationLocked;
             },
-            builder: (_, state) => _buildTopOverlay(state, Orientation.portrait),
+            builder: (_, state) =>
+                _buildTopOverlay(state, Orientation.portrait),
           ),
         ),
         Positioned(
@@ -251,6 +319,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
             orientation: Orientation.portrait,
             offset: Offset.zero,
             onTakePicture: _onTakePictureHandler,
+            onOpenGallery: _openGallery,
+            galleryThumbAsset: ImageConstants.cameraDesk,
           ),
         ),
         BlocBuilder<CameraBloc, CameraState>(
@@ -267,10 +337,13 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                 borderSize: sizes.picturePreviewOverlayHeight,
                 aspectRatio: controller.value.aspectRatio,
                 isOrientationLocked: state.isOrientationLocked,
-                showOrientationButton: locator<DeviceService>().orientations(context).length > 1,
+                showOrientationButton:
+                    locator<DeviceService>().orientations(context).length > 1,
                 onCancel: _onDeletePhotoHandler,
                 onSubmit: _onSendPhotoHandler,
-                onToggleOrientation: () => locator<CameraBloc>().add(ToggleOrientationMode_CameraEvent()),
+                onToggleOrientation: () => locator<CameraBloc>().add(
+                  ToggleOrientationMode_CameraEvent(),
+                ),
               ),
             );
           },
@@ -279,7 +352,10 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
     );
   }
 
-  Widget _buildCameraPreviewLandscape(CameraController? controller, bool isLandscapeLeft) {
+  Widget _buildCameraPreviewLandscape(
+    CameraController? controller,
+    bool isLandscapeLeft,
+  ) {
     if (controller == null) {
       return CameraLoadingView();
     }
@@ -291,7 +367,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
       fit: StackFit.expand,
       children: [
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) => prev.isCameraSwitching != current.isCameraSwitching,
+          buildWhen: (prev, current) =>
+              prev.isCameraSwitching != current.isCameraSwitching,
           builder: (_, state) {
             if (state.isCameraSwitching) {
               return Positioned.fill(
@@ -302,7 +379,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
             return Positioned(
               top: 0.0,
               bottom: 0.0,
-              left: isLandscapeLeft ? sizes.topOverlayHeight : sizes.bottomOverlayHeight,
+              left: isLandscapeLeft
+                  ? sizes.topOverlayHeight
+                  : sizes.bottomOverlayHeight,
               child: LayoutBuilder(
                 builder: (_, constraints) {
                   return FittedBox(
@@ -310,7 +389,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                       height: sizes.cameraViewWidth,
                       width: sizes.cameraViewHeight,
                       child: GestureDetector(
-                        onTapDown: (details) => _onFocusHandler(details, constraints),
+                        onTapDown: (details) =>
+                            _onFocusHandler(details, constraints),
                         onScaleUpdate: _onHandleScaleUpdate,
                         child: CameraPreview(controller),
                       ),
@@ -322,31 +402,51 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           },
         ),
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) => prev.isGridShowed != current.isGridShowed,
+          buildWhen: (prev, current) =>
+              prev.isGridShowed != current.isGridShowed,
           builder: (_, state) {
             if (!state.isGridShowed) return SizedBox();
 
             return Positioned.fill(
-              left: isLandscapeLeft ? sizes.topOverlayHeight : sizes.bottomOverlayHeight,
-              right: isLandscapeLeft ? sizes.bottomOverlayHeight : sizes.topOverlayHeight,
+              left: isLandscapeLeft
+                  ? sizes.topOverlayHeight
+                  : sizes.bottomOverlayHeight,
+              right: isLandscapeLeft
+                  ? sizes.bottomOverlayHeight
+                  : sizes.topOverlayHeight,
               child: CameraGridOverlay(),
             );
           },
         ),
         Positioned.fill(
-          left: isLandscapeLeft ? sizes.topOverlayHeight : sizes.bottomOverlayHeight,
-          right: isLandscapeLeft ? sizes.bottomOverlayHeight : sizes.topOverlayHeight,
-          child: CameraCornersOverlay(length: MediaQuery.sizeOf(context).shortestSide * 0.15),
+          left: isLandscapeLeft
+              ? sizes.topOverlayHeight
+              : sizes.bottomOverlayHeight,
+          right: isLandscapeLeft
+              ? sizes.bottomOverlayHeight
+              : sizes.topOverlayHeight,
+          child: CameraCornersOverlay(
+            length: MediaQuery.sizeOf(context).shortestSide * 0.15,
+          ),
         ),
         BlocBuilder<CameraBloc, CameraState>(
           buildWhen: (prev, current) {
-            return prev.currentFocusPositionY != current.currentFocusPositionY ||
+            return prev.currentFocusPositionY !=
+                    current.currentFocusPositionY ||
                 prev.currentFocusPositionX != current.currentFocusPositionX;
           },
           builder: (_, state) {
-            final topPosition = state.currentFocusPositionY - CameraFocusArea.calculateSize * 0.5;
-            final leftPosition = state.currentFocusPositionX + CameraFocusArea.calculateSize * 0.5;
-            final rightPosition = sizes.cameraViewHeight + sizes.topOverlayHeight - (state.currentFocusPositionX + CameraFocusArea.calculateSize * 0.5);
+            final topPosition =
+                state.currentFocusPositionY -
+                CameraFocusArea.calculateSize * 0.5;
+            final leftPosition =
+                state.currentFocusPositionX +
+                CameraFocusArea.calculateSize * 0.5;
+            final rightPosition =
+                sizes.cameraViewHeight +
+                sizes.topOverlayHeight -
+                (state.currentFocusPositionX +
+                    CameraFocusArea.calculateSize * 0.5);
 
             return Positioned(
               top: topPosition,
@@ -357,13 +457,18 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           },
         ),
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) => prev.isProcessing != current.isProcessing,
+          buildWhen: (prev, current) =>
+              prev.isProcessing != current.isProcessing,
           builder: (_, state) {
             if (!state.isProcessing) return SizedBox();
 
             return Positioned.fill(
-              left: isLandscapeLeft ? sizes.topOverlayHeight : sizes.bottomOverlayHeight,
-              right: isLandscapeLeft ? sizes.bottomOverlayHeight : sizes.topOverlayHeight,
+              left: isLandscapeLeft
+                  ? sizes.topOverlayHeight
+                  : sizes.bottomOverlayHeight,
+              right: isLandscapeLeft
+                  ? sizes.bottomOverlayHeight
+                  : sizes.topOverlayHeight,
               child: Stack(
                 children: [
                   Positioned.fill(child: CameraBlurOverlay()),
@@ -385,7 +490,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                   prev.isGridShowed != current.isGridShowed ||
                   prev.isOrientationLocked != current.isOrientationLocked;
             },
-            builder: (_, state) => _buildTopOverlay(state, Orientation.landscape),
+            builder: (_, state) =>
+                _buildTopOverlay(state, Orientation.landscape),
           ),
         ),
         Positioned(
@@ -398,6 +504,8 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
             orientation: Orientation.landscape,
             offset: Offset.zero,
             onTakePicture: _onTakePictureHandler,
+            onOpenGallery: _openGallery,
+            galleryThumbAsset: ImageConstants.cameraDesk,
           ),
         ),
         BlocBuilder<CameraBloc, CameraState>(
@@ -414,10 +522,13 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
                 borderSize: sizes.picturePreviewOverlayHeight,
                 aspectRatio: controller.value.aspectRatio,
                 isOrientationLocked: state.isOrientationLocked,
-                showOrientationButton: locator<DeviceService>().orientations(context).length > 1,
+                showOrientationButton:
+                    locator<DeviceService>().orientations(context).length > 1,
                 onCancel: _onDeletePhotoHandler,
                 onSubmit: _onSendPhotoHandler,
-                onToggleOrientation: () => locator<CameraBloc>().add(ToggleOrientationMode_CameraEvent()),
+                onToggleOrientation: () => locator<CameraBloc>().add(
+                  ToggleOrientationMode_CameraEvent(),
+                ),
               ),
             );
           },
@@ -449,7 +560,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           }
 
           if (state.cameras.isEmpty) {
-            return CameraNoCamerasErrorView(onRequestPermission: _handlePermissionStatus);
+            return CameraNoCamerasErrorView(
+              onRequestPermission: _handlePermissionStatus,
+            );
           }
 
           if (!state.isCameraReady) {
@@ -457,7 +570,9 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
           }
 
           if (!state.isPermissionGranted) {
-            return CameraPermissionErrorView(onRequestPermission: _handlePermissionStatus);
+            return CameraPermissionErrorView(
+              onRequestPermission: _handlePermissionStatus,
+            );
           }
 
           return AbsorbPointer(
@@ -466,8 +581,10 @@ class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver
               child: NativeDeviceOrientedWidget(
                 key: ValueKey(state.isOrientationLocked),
                 portrait: (_) => _buildCameraPreviewPortrait(state.controller),
-                landscapeLeft: (_) => _buildCameraPreviewLandscape(state.controller, true),
-                landscapeRight: (_) => _buildCameraPreviewLandscape(state.controller, false),
+                landscapeLeft: (_) =>
+                    _buildCameraPreviewLandscape(state.controller, true),
+                landscapeRight: (_) =>
+                    _buildCameraPreviewLandscape(state.controller, false),
                 fallback: (_) => _buildCameraPreviewPortrait(state.controller),
               ),
             ),

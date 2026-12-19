@@ -26,6 +26,7 @@ class AppBloc extends CustomBloc<AppBlocEvent, AppState> {
   Future<void> _onInit(Init_AppEvent event, Emitter<AppState> emit) async {
     await locator<AppRepository>().init();
     final auth = locator<DemoAuthRepository>();
+    await auth.ensureMockupAccount();
     if (!auth.isOnboardingDone) {
       _onUpdateStatus(UpdateStatus_AppEvent(status: AppStatus.welcome), emit);
       return;

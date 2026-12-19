@@ -239,7 +239,7 @@ class _NavigationBarIcon extends AnimatedWidget {
   const _NavigationBarIcon({
     required this.animation,
     required this.item,
-    this.size = 24.0,
+    this.size = 20.0,
   }) : super(listenable: animation);
 
   Animation get _animation => listenable as Animation<Color?>;

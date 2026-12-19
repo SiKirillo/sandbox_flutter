@@ -13,31 +13,42 @@ class CameraSizeEntity {
     required this.picturePreviewOverlayHeight,
   });
 
-  factory CameraSizeEntity.calculate(double cameraAspectRatio, bool isPortrait, BuildContext context) {
+  factory CameraSizeEntity.calculate(
+    double cameraAspectRatio,
+    bool isPortrait,
+    BuildContext context,
+  ) {
     double calculateLongestSide(BuildContext context, bool isPortrait) {
       if (isPortrait) {
-        return MediaQuery.sizeOf(context).longestSide - MediaQuery.viewPaddingOf(context).vertical;
+        return MediaQuery.sizeOf(context).longestSide -
+            MediaQuery.viewPaddingOf(context).vertical;
       }
 
-      return MediaQuery.sizeOf(context).longestSide - MediaQuery.viewPaddingOf(context).horizontal;
+      return MediaQuery.sizeOf(context).longestSide -
+          MediaQuery.viewPaddingOf(context).horizontal;
     }
 
     double calculateShortestSide(BuildContext context, bool isPortrait) {
       if (isPortrait) {
-        return MediaQuery.sizeOf(context).shortestSide - MediaQuery.viewPaddingOf(context).horizontal;
+        return MediaQuery.sizeOf(context).shortestSide -
+            MediaQuery.viewPaddingOf(context).horizontal;
       }
 
-      return MediaQuery.sizeOf(context).shortestSide - MediaQuery.viewPaddingOf(context).vertical;
+      return MediaQuery.sizeOf(context).shortestSide -
+          MediaQuery.viewPaddingOf(context).vertical;
     }
 
-    final maxCameraViewHeight = calculateLongestSide(context, isPortrait) - 200.0; /// cameraTopOverlaySize (80.0) + cameraBottomOverlaySize (120.0);
-    final cameraViewHeight = math.min(maxCameraViewHeight, calculateShortestSide(context, isPortrait) * cameraAspectRatio);
+    /// Mockup camera chrome: top 48, capture bar 92, review bar 94.
+    final cameraTopOverlaySize = 48.0;
+    final cameraBottomOverlaySize = 92.0;
+    final picturePreviewOverlaySize = 118.0;
+    final cameraViewHeight = math.max(
+      0.0,
+      calculateLongestSide(context, isPortrait) -
+          cameraTopOverlaySize -
+          cameraBottomOverlaySize,
+    );
     final cameraViewWidth = calculateShortestSide(context, isPortrait);
-
-    final overlayAvailableHeight = calculateLongestSide(context, isPortrait) - cameraViewHeight;
-    final cameraTopOverlaySize = 80.0;
-    final cameraBottomOverlaySize = math.max(120.0, overlayAvailableHeight - cameraTopOverlaySize);
-    final picturePreviewOverlaySize = (overlayAvailableHeight * 0.5).clamp(80.0, 100.0);
 
     return CameraSizeEntity(
       cameraViewHeight: cameraViewHeight,

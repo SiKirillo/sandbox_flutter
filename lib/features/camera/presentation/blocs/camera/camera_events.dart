@@ -5,9 +5,7 @@ abstract class CameraBlocEvent {}
 class Init_CameraEvent extends CameraBlocEvent {
   final BuildContext context;
 
-  Init_CameraEvent({
-    required this.context,
-  });
+  Init_CameraEvent({required this.context});
 }
 
 class InitCamera_CameraEvent extends CameraBlocEvent {}
@@ -35,9 +33,7 @@ class UpdateFocusPosition_CameraEvent extends CameraBlocEvent {
 class UpdatePermissionStatus_CameraEvent extends CameraBlocEvent {
   final bool? isPermissionGranted;
 
-  UpdatePermissionStatus_CameraEvent({
-    this.isPermissionGranted,
-  });
+  UpdatePermissionStatus_CameraEvent({this.isPermissionGranted});
 }
 
 class TakePhoto_CameraEvent extends CameraBlocEvent {
@@ -52,6 +48,12 @@ class TakePhoto_CameraEvent extends CameraBlocEvent {
 }
 
 class ClearPhoto_CameraEvent extends CameraBlocEvent {}
+
+class SetPhoto_CameraEvent extends CameraBlocEvent {
+  final XFile imageFile;
+
+  SetPhoto_CameraEvent({required this.imageFile});
+}
 
 class Reset_CameraEvent extends CameraBlocEvent {}
 

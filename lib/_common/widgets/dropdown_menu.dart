@@ -17,6 +17,7 @@ class CustomDropdownMenu<T> extends StatefulWidget {
   final bool isExpanded;
   final bool isDisabled;
   final ValueChanged<T?>? onChanged;
+  final VoidCallback? onClosed;
   final String Function(T)? valueFormatter;
 
   const CustomDropdownMenu({
@@ -29,6 +30,7 @@ class CustomDropdownMenu<T> extends StatefulWidget {
     this.isExpanded = true,
     this.isDisabled = false,
     this.onChanged,
+    this.onClosed,
     this.valueFormatter,
   });
 
@@ -185,6 +187,7 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
     if (selected != null) {
       _onChangedHandler(selected);
     }
+    widget.onClosed?.call();
   }
 
   Widget _buildErrorWidget() {

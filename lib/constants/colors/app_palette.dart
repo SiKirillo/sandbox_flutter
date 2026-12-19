@@ -30,14 +30,25 @@ final class PaletteColors {
   /// Elevated tiles / module cards (not the tab bar).
   static Color elevatedSurface() =>
       _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
-  static Color moduleCover() =>
-      _isDark ? dark.moduleCover : light.moduleCover;
+  static Color moduleCover() => _isDark ? dark.moduleCover : light.moduleCover;
   static Color moduleCoverActive() =>
       _isDark ? dark.moduleCoverActive : light.moduleCoverActive;
   static Color moduleSelected() =>
       _isDark ? dark.moduleSelected : light.moduleSelected;
-  static Color accentSoft() =>
-      _isDark ? dark.accentSoft : light.accentSoft;
+  static Color accentSoft() => _isDark ? dark.accentSoft : light.accentSoft;
+  static Color meta() => _isDark ? dark.meta : light.meta;
+  static Color coverChip() => _isDark ? dark.coverChip : light.coverChip;
+  static Color cameraInk() => _isDark ? dark.cameraInk : light.cameraInk;
+  static Color cameraMuted() => _isDark ? dark.cameraMuted : light.cameraMuted;
+  static Color cameraLine() => _isDark ? dark.cameraLine : light.cameraLine;
+  static Color cameraChip() => _isDark ? dark.cameraChip : light.cameraChip;
+  static Color cameraBar() => _isDark ? dark.cameraBar : light.cameraBar;
+  static Color themeMidnightStart() =>
+      _isDark ? dark.themeMidnightStart : light.themeMidnightStart;
+  static Color themeMidnightEnd() =>
+      _isDark ? dark.themeMidnightEnd : light.themeMidnightEnd;
+  static Color themeMidnightGlow() =>
+      _isDark ? dark.themeMidnightGlow : light.themeMidnightGlow;
 
   /// Text
   static Color text() => _isDark ? dark.white : light.black;
@@ -413,6 +424,7 @@ final class PaletteColors {
   static Color toastBg() => _isDark ? dark.toastBg : light.toastBg;
 
   static Color successMark() => _isDark ? dark.success : light.success;
+  static Color successInk() => _isDark ? dark.successInk : light.successInk;
 
   static Color textSoft() => _isDark ? dark.soft : light.soft;
 
@@ -468,47 +480,36 @@ final class PaletteColors {
 
   static Color inAppNotificationText() => text();
 
-  /// was: Color(0xFF000000) — prefer [scannerBG]
-  static Color cameraBG() => transparent();
+  /// Mockup `--camera-bar`.
+  static Color cameraBG() => cameraBar();
 
-  /// was: Color(0xFF000000).withValues(alpha: 0.5)
-  static Color cameraPreviewBG() => transparent();
+  /// Mockup `--camera-bg`.
+  static Color cameraPreviewBG() => _isDark ? dark.cameraBg : light.cameraBg;
 
-  /// was: Color(0xFF000000).withValues(alpha: 0.5)
-  static Color cameraOverlayBG() => transparent();
+  static Color cameraOverlayBG() => cameraPreviewBG();
 
-  /// was: Color(0x8AFFFFFF)
-  static Color cameraGridOverlay() => transparent();
+  static Color cameraGridOverlay() =>
+      _isDark ? dark.cameraGrid : light.cameraGrid;
 
-  /// was: Color(0x42000000)
-  static Color cameraBlurOverlay() => transparent();
+  static Color cameraBlurOverlay() => cameraPreviewBG().withValues(alpha: 0.5);
 
-  /// was: Color(0xFFFFFFFF) — prefer [scannerButton]
-  static Color cameraButtonWhite() => transparent();
+  static Color cameraButtonWhite() => cameraInk();
 
-  /// was: Color(0xFF000000) — prefer [scannerButtonContent]
-  static Color cameraButtonBlack() => transparent();
+  static Color cameraButtonBlack() => cameraBar();
 
-  /// was: Color(0xFFEF7C00)
-  static Color cameraFocusArea() => transparent();
+  static Color cameraFocusArea() => cameraInk();
 
-  /// was: Color(0xFFFFFFFF) — prefer [scannerAim]
-  static Color cameraScannerArea() => transparent();
+  static Color cameraScannerArea() => cameraInk().withValues(alpha: 0.92);
 
-  /// was: Color(0xFFAFCA0A)
-  static Color cameraScannerSuccess() => transparent();
+  static Color cameraScannerSuccess() => successMark();
 
-  /// was: Color(0xFF0D3787)
-  static Color cameraPictureCardBG() => transparent();
+  static Color cameraPictureCardBG() => cameraBar();
 
-  /// was: Color(0xFFF3F4F6)
-  static Color cameraPictureCardBGWhite() => transparent();
+  static Color cameraPictureCardBGWhite() => elevatedSurface();
 
-  /// was: Color(0xFFFFFFFF).withValues(alpha: 0.5)
-  static Color cameraPictureCardBorder() => transparent();
+  static Color cameraPictureCardBorder() => cameraLine();
 
-  /// was: Color(0xFF0A46B9).withValues(alpha: 0.1)
-  static Color cameraPictureCardBorderWhite() => transparent();
+  static Color cameraPictureCardBorderWhite() => buttonBorder();
 
   /// was: Color(0xFFF3F4F6)
   static Color logoGreyLiteBG() => transparent();

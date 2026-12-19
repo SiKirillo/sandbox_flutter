@@ -90,11 +90,7 @@ class DemoStatusBadge extends StatelessWidget {
   final String label;
   final bool showDot;
 
-  const DemoStatusBadge({
-    super.key,
-    required this.label,
-    this.showDot = true,
-  });
+  const DemoStatusBadge({super.key, required this.label, this.showDot = true});
 
   @override
   Widget build(BuildContext context) {
@@ -212,7 +208,8 @@ class DemoSurfaceTile extends StatelessWidget {
       child: CustomListTile(
         title: title,
         subtitle: subtitle,
-        trailing: trailing ??
+        trailing:
+            trailing ??
             (onTap == null
                 ? null
                 : Icon(
@@ -241,135 +238,33 @@ class DemoSurfaceTile extends StatelessWidget {
 
 enum DemoModuleArt { camera, scanner, log, health, widgets }
 
-/// Line-art cover matching the Open Design module diagrams.
-class _ModuleCoverPainter extends CustomPainter {
-  final DemoModuleArt art;
-  final Color color;
+String _moduleCoverAsset(DemoModuleArt art) {
+  return switch (art) {
+    DemoModuleArt.camera => ImageConstants.coverCamera,
+    DemoModuleArt.scanner => ImageConstants.coverScanner,
+    DemoModuleArt.log => ImageConstants.coverLog,
+    DemoModuleArt.health => ImageConstants.coverHealth,
+    DemoModuleArt.widgets => ImageConstants.coverWidgets,
+  };
+}
 
-  const _ModuleCoverPainter({required this.art, required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.25
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-
-    final faint = Paint()
-      ..color = color.withValues(alpha: 0.42)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.25
-      ..strokeCap = StrokeCap.round;
-
-    switch (art) {
-      case DemoModuleArt.camera:
-        canvas.drawLine(Offset(8, size.height * 0.8), Offset(size.width - 8, size.height * 0.8), faint);
-        canvas.drawRect(Rect.fromLTWH(17, 17, 31, 34), paint);
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromLTWH(25, 25, 16, 18), Radius.circular(2)),
-          paint,
-        );
-        final c = Offset(size.width * 0.72, size.height * 0.5);
-        canvas.drawCircle(c, 19, paint);
-        canvas.drawCircle(c, 8, paint);
-        canvas.drawLine(Offset(c.dx, c.dy - 19), Offset(c.dx, c.dy - 12), paint);
-        canvas.drawLine(Offset(c.dx, c.dy + 12), Offset(c.dx, c.dy + 19), paint);
-        canvas.drawLine(Offset(c.dx - 19, c.dy), Offset(c.dx - 12, c.dy), paint);
-        canvas.drawLine(Offset(c.dx + 12, c.dy), Offset(c.dx + 19, c.dy), paint);
-      case DemoModuleArt.scanner:
-        final barPaint = Paint()
-          ..color = color
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.4
-          ..strokeCap = StrokeCap.round;
-        canvas.drawLine(Offset(18, 17), Offset(size.width - 18, 17), faint);
-        canvas.drawLine(Offset(18, size.height - 17), Offset(size.width - 18, size.height - 17), faint);
-        for (var i = 0; i < 14; i++) {
-          final x = 28.0 + i * 8.0;
-          final h = 14.0 + (i % 4) * 5.0;
-          canvas.drawLine(
-            Offset(x, size.height * 0.5 - h / 2),
-            Offset(x, size.height * 0.5 + h / 2),
-            barPaint,
-          );
-        }
-      case DemoModuleArt.log:
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromLTWH(18, 14, 62, 40), Radius.circular(4)),
-          paint,
-        );
-        canvas.drawLine(Offset(26, 24), Offset(34, 24), paint);
-        canvas.drawLine(Offset(26, 32), Offset(45, 32), paint);
-        canvas.drawLine(Offset(26, 40), Offset(38, 40), paint);
-        final line = Paint()
-          ..color = color.withValues(alpha: 0.55)
-          ..strokeWidth = 1.25
-          ..strokeCap = StrokeCap.round;
-        canvas.drawLine(Offset(96, 22), Offset(144, 22), line);
-        canvas.drawLine(Offset(96, 30), Offset(127, 30), line);
-        canvas.drawLine(Offset(96, 38), Offset(136, 38), line);
-        canvas.drawLine(Offset(96, 46), Offset(118, 46), line);
-      case DemoModuleArt.health:
-        final path = Path()
-          ..moveTo(18, size.height * 0.5)
-          ..lineTo(45, size.height * 0.5)
-          ..lineTo(52, size.height * 0.5 - 16)
-          ..lineTo(62, size.height * 0.5 + 16)
-          ..lineTo(70, size.height * 0.5)
-          ..lineTo(92, size.height * 0.5);
-        canvas.drawPath(path, paint);
-        final path2 = Path()
-          ..moveTo(104, size.height * 0.5)
-          ..lineTo(118, size.height * 0.5)
-          ..lineTo(126, size.height * 0.5 - 12)
-          ..lineTo(135, size.height * 0.5 + 12)
-          ..lineTo(142, size.height * 0.5)
-          ..lineTo(155, size.height * 0.5);
-        canvas.drawPath(
-          path2,
-          Paint()
-            ..color = color.withValues(alpha: 0.55)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.25
-            ..strokeCap = StrokeCap.round
-            ..strokeJoin = StrokeJoin.round,
-        );
-        canvas.drawCircle(
-          Offset(size.width - 24, size.height * 0.5),
-          2.5,
-          Paint()..color = color,
-        );
-      case DemoModuleArt.widgets:
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromLTWH(18, 18, 34, 12), Radius.circular(3)),
-          paint,
-        );
-        canvas.drawLine(Offset(57, 24), Offset(76, 24), faint);
-        canvas.drawLine(Offset(57, 30), Offset(68, 30), faint);
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromLTWH(18, 40, 24, 12), Radius.circular(3)),
-          paint,
-        );
-        canvas.drawLine(Offset(47, 46), Offset(76, 46), faint);
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromLTWH(18, 62, 9, 9), Radius.circular(2)),
-          paint,
-        );
-        final check = Path()
-          ..moveTo(20.5, 66.5)
-          ..lineTo(22.5, 68.5)
-          ..lineTo(26, 64.5);
-        canvas.drawPath(check, paint);
-        canvas.drawLine(Offset(34, 66), Offset(67, 66), faint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _ModuleCoverPainter oldDelegate) {
-    return oldDelegate.art != art || oldDelegate.color != color;
-  }
+Widget _coverChip(String text, {required Color color}) {
+  return Container(
+    padding: const EdgeInsets.fromLTRB(5.0, 2.0, 5.0, 2.0),
+    decoration: BoxDecoration(
+      color: PaletteColors.coverChip(),
+      borderRadius: BorderRadius.circular(3.0),
+    ),
+    child: CustomText(
+      text: text,
+      style: TextTypography.mono(
+        fontSize: 9.0,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.8,
+        color: color,
+      ),
+    ),
+  );
 }
 
 /// Module card from the home library grid.
@@ -401,9 +296,6 @@ class DemoModuleCard extends StatelessWidget {
     final coverColor = selected
         ? PaletteColors.moduleCoverActive()
         : PaletteColors.moduleCover();
-    final coverInk = selected
-        ? PaletteColors.accentSoft().withValues(alpha: 0.64)
-        : PaletteColors.text().withValues(alpha: 0.17);
     final surface = selected
         ? PaletteColors.moduleSelected()
         : PaletteColors.elevatedSurface();
@@ -423,38 +315,79 @@ class DemoModuleCard extends StatelessWidget {
         ),
       ),
       child: Stack(
+        fit: StackFit.expand,
         children: [
-          Positioned.fill(
-            child: CustomPaint(
-              painter: _ModuleCoverPainter(art: art, color: coverInk),
+          ColorFiltered(
+            colorFilter: ColorFilter.matrix(
+              selected
+                  ? const <double>[
+                      0.98,
+                      0,
+                      0,
+                      0,
+                      -4,
+                      0,
+                      0.98,
+                      0,
+                      0,
+                      -4,
+                      0,
+                      0,
+                      0.98,
+                      0,
+                      -4,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                    ]
+                  : const <double>[
+                      0.90,
+                      0,
+                      0,
+                      0,
+                      -10,
+                      0,
+                      0.90,
+                      0,
+                      0,
+                      -10,
+                      0,
+                      0,
+                      0.90,
+                      0,
+                      -10,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
+                    ],
+            ),
+            child: Image.asset(
+              _moduleCoverAsset(art),
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
             ),
           ),
           Positioned(
             bottom: 7.0,
             right: 9.0,
-            child: CustomText(
-              text: code,
-              // Mockup `.cover-code` — mono, always accent-soft.
-              style: TextTypography.mono(
-                fontSize: 9.0,
-                fontWeight: FontWeight.w500,
-                letterSpacing: 0.8,
-                color: PaletteColors.accentSoft(),
-              ),
+            child: _coverChip(
+              code,
+              color: selected
+                  ? PaletteColors.accentSoft()
+                  : PaletteColors.meta(),
             ),
           ),
           if (selected)
             Positioned(
               top: 7.0,
               right: 9.0,
-              child: CustomText(
-                text: 'demo.home.module_open'.tr().toUpperCase(),
-                style: TextTypography.mono(
-                  fontSize: 9.0,
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: 0.8,
-                  color: PaletteColors.accentSoft(),
-                ),
+              child: _coverChip(
+                'demo.home.module_open'.tr().toUpperCase(),
+                color: PaletteColors.accentSoft(),
               ),
             ),
         ],
@@ -470,8 +403,9 @@ class DemoModuleCard extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment:
-            wide ? MainAxisAlignment.center : MainAxisAlignment.start,
+        mainAxisAlignment: wide
+            ? MainAxisAlignment.center
+            : MainAxisAlignment.start,
         children: [
           CustomText(
             text: title,
@@ -513,10 +447,7 @@ class DemoModuleCard extends StatelessWidget {
           )
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              cover,
-              copy,
-            ],
+            children: [cover, copy],
           );
 
     return ClipRRect(
@@ -554,6 +485,138 @@ class DemoModuleCard extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Midnight theme card from the gallery board.
+///
+/// The Ember disc and switch stop are drawn so the later theme can reuse this
+/// control. A tap keeps Midnight; [PaletteColors] does not switch.
+class DemoThemeCard extends StatelessWidget {
+  final VoidCallback? onTap;
+
+  const DemoThemeCard({super.key, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'demo.gallery.theme_midnight'.tr(),
+      child: Material(
+        color: PaletteColors.elevatedSurface(),
+        borderRadius: BorderRadius.circular(14.0),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14.0),
+          child: Ink(
+            height: 76.0,
+            padding: const EdgeInsets.all(12.0),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14.0),
+              border: Border.all(
+                color: PaletteColors.buttonBorderAlternative(),
+              ),
+              gradient: RadialGradient(
+                center: const Alignment(-0.52, 0.0),
+                radius: 0.9,
+                colors: [
+                  PaletteColors.themeMidnightGlow(),
+                  PaletteColors.elevatedSurface().withValues(alpha: 0.0),
+                ],
+              ),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 44.0,
+                  height: 44.0,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        PaletteColors.themeMidnightStart(),
+                        PaletteColors.themeMidnightEnd(),
+                      ],
+                    ),
+                    border: Border.all(color: PaletteColors.buttonBorder()),
+                  ),
+                ),
+                SizedBox(width: 12.0),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CustomText(
+                        text: 'demo.gallery.theme_midnight'.tr(),
+                        style: TextTypography.semiBold14().copyWith(
+                          color: PaletteColors.text(),
+                        ),
+                        isVerticalCentered: false,
+                      ),
+                      SizedBox(height: 2.0),
+                      CustomText(
+                        text: 'demo.gallery.theme_midnight_hint'.tr(),
+                        style: TextTypography.regular12().copyWith(
+                          fontSize: 11.0,
+                          height: 1.35,
+                          color: PaletteColors.textGray(),
+                        ),
+                        maxLines: 1,
+                        isVerticalCentered: false,
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 12.0),
+                Container(
+                  width: 60.0,
+                  height: 34.0,
+                  padding: const EdgeInsets.all(3.0),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(999.0),
+                    gradient: LinearGradient(
+                      colors: [
+                        PaletteColors.themeMidnightStart(),
+                        PaletteColors.themeMidnightEnd(),
+                        EmberPaletteColors.themeStart,
+                      ],
+                      stops: const [0.0, 0.52, 1.0],
+                    ),
+                    border: Border.all(
+                      color: PaletteColors.buttonBorderAlternative(),
+                    ),
+                  ),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      width: 28.0,
+                      height: 28.0,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: PaletteColors.text(),
+                        shape: BoxShape.circle,
+                      ),
+                      child: SvgPicture.asset(
+                        ImageConstants.themeMoon,
+                        width: 16.0,
+                        height: 16.0,
+                        colorFilter: ColorFilter.mode(
+                          PaletteColors.scaffold(),
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

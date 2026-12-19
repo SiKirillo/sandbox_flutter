@@ -134,10 +134,7 @@ class _AccountProfile extends StatelessWidget {
             title: 'demo.account.personal'.tr(),
             margin: EdgeInsets.only(top: 22.0, bottom: 8.0),
           ),
-          DemoSurfaceTile(
-            title: 'demo.auth.name'.tr(),
-            subtitle: _title,
-          ),
+          DemoSurfaceTile(title: 'demo.auth.name'.tr(), subtitle: _title),
           DemoSurfaceTile(
             title: 'demo.account.email'.tr(),
             subtitle: 'demo.account.not_set'.tr(),
@@ -153,6 +150,7 @@ class _AccountProfile extends StatelessWidget {
           DemoSurfaceTile(
             title: 'demo.account.note_sign_in'.tr(),
             subtitle: 'demo.account.note_sign_in_hint'.tr(),
+            trailing: const SizedBox.shrink(),
             onTap: () => _notify(
               title: 'demo.account.note_sign_in'.tr(),
               message: 'demo.account.note_sign_in_body'.tr(),
@@ -161,6 +159,7 @@ class _AccountProfile extends StatelessWidget {
           DemoSurfaceTile(
             title: 'demo.account.note_import'.tr(),
             subtitle: 'demo.account.note_import_hint'.tr(),
+            trailing: const SizedBox.shrink(),
             onTap: () => _notify(
               title: 'demo.account.note_import'.tr(),
               message: 'demo.account.note_import_body'.tr(),
@@ -169,6 +168,7 @@ class _AccountProfile extends StatelessWidget {
           DemoSurfaceTile(
             title: 'demo.account.note_camera'.tr(),
             subtitle: 'demo.account.note_camera_hint'.tr(),
+            trailing: const SizedBox.shrink(),
             onTap: () => _notify(
               title: 'demo.account.note_camera'.tr(),
               message: 'demo.account.note_camera_body'.tr(),
@@ -179,9 +179,7 @@ class _AccountProfile extends StatelessWidget {
             margin: const EdgeInsets.only(top: 32.0),
             padding: const EdgeInsets.only(top: 20.0),
             decoration: BoxDecoration(
-              border: Border(
-                top: BorderSide(color: PaletteColors.text125()),
-              ),
+              border: Border(top: BorderSide(color: PaletteColors.text125())),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

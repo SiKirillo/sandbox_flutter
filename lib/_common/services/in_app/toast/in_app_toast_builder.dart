@@ -265,6 +265,7 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
                 scaleY: _animationController.value,
                 child: Container(
                   // Mockup `.toast`: inset 14, radius 6, border-soft, 12/500.
+                  width: double.infinity,
                   margin: const EdgeInsets.symmetric(horizontal: 14.0),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 13.0,

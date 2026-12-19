@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Camera is used to capture photos and scan codes.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Photo library is used to pick a picture for preview.</string>
 </dict>
 </plist>

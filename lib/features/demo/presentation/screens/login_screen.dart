@@ -22,8 +22,12 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
+    // Mockup sign-in frame is prefilled with the demo account.
+    _nameController.text = 'Alex Rivera';
+    _passwordController.text = 'sandboxdemo';
     _nameController.addListener(_refreshSubmit);
     _passwordController.addListener(_refreshSubmit);
+    _canSubmit = true;
   }
 
   @override
@@ -251,6 +255,7 @@ class _LoginScreenState extends State<LoginScreen> {
       options: ScaffoldWrapperOptions(
         contentPadding: EdgeInsets.fromLTRB(24.0, 24.0, 24.0, 24.0),
         safeArea: [SafeAreaType.top, SafeAreaType.bottom],
+        backgroundColor: PaletteColors.scaffold(),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {

@@ -62,7 +62,21 @@ final class _LightPaletteColors {
   final toastBg = Color(0xFF111214);
   final dropdownMenuBg = Color(0xFFFFFFFF);
   final success = Color(0xFF23A55A);
+  final successInk = Color(0xFF146C3E);
   final soft = Color(0xFF6B7280);
+  final meta = Color(0xFF5C6A63);
+  final coverChip = Color(0xAD111214);
+  final cameraBg = Color(0xFF08090B);
+  final cameraBar = Color(0xFF030405);
+  final cameraInk = Color(0xFFF2F3F5);
+  final cameraMuted = Color(0xFF9AA0AA);
+  final cameraLine = Color(0x38FFFFFF);
+  final cameraChip = Color(0x1AFFFFFF);
+  final cameraGrid = Color(0x6BFFFFFF);
+  final cameraCorner = Color(0xDBFFFFFF);
+  final themeMidnightStart = Color(0xFF5865F2);
+  final themeMidnightEnd = Color(0xFF1E1F22);
+  final themeMidnightGlow = Color(0x385865F2);
 
   /// Reminders
   final remindersGreen = Color(0xFF146C3E);

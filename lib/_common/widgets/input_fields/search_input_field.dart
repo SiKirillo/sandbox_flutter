@@ -117,9 +117,7 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
 
     /// On disabled
     if (widget.isDisabled) {
-      return textStyle.copyWith(
-        color: PaletteColors.textFieldTextHint(),
-      );
+      return textStyle.copyWith(color: PaletteColors.textFieldTextHint());
     }
 
     return textStyle;
@@ -184,12 +182,10 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
           children: [
             if (widget.isOptionalField)
               TextSpan(
-                text: ' *',
-                style: TextStyle(
+                text: ' ${'demo.gallery.optional'.tr()}',
+                style: TextTypography.regular12().copyWith(
                   height: 1.0,
-                  color: widget.isDisabled
-                      ? PaletteColors.textFieldTextHint()
-                      : PaletteColors.textFieldRequired(),
+                  color: PaletteColors.textGray(),
                 ),
               ),
           ],
@@ -227,8 +223,15 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
   }
 
   Widget? _buildSuffixIconWidget() {
+    final showClear =
+        widget.options.withClearButton && !_isFieldEmpty && _isFocused;
+    if (!showClear && !widget.isProcessing && widget.suffixIcon == null) {
+      return null;
+    }
+
     final textStyle = _getTextStyle();
-    final suffixIconBottomPadding = (textStyle.fontSize ?? 0.0) * (textStyle.height ?? 0.0);
+    final suffixIconBottomPadding =
+        (textStyle.fontSize ?? 0.0) * (textStyle.height ?? 0.0);
 
     return Padding(
       padding: EdgeInsets.only(
@@ -262,7 +265,7 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
           ],
           if (widget.suffixIcon != null) ...[
             SizedBox(width: 4.0),
-            widget.suffixIcon!
+            widget.suffixIcon!,
           ],
         ],
       ),

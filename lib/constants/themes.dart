@@ -6,10 +6,12 @@ part of '../_common/common.dart';
 /// snapshotting disabled. That avoids a Material 3 ripple bug during page
 /// transitions. Screens do not build their own [ThemeData].
 final class ThemeConstants {
-  static ThemeData get light => ThemeData.lerp(ThemeData.light(), _lightTheme, 1.0).copyWith(
+  static ThemeData
+  get light => ThemeData.lerp(ThemeData.light(), _lightTheme, 1.0).copyWith(
     scaffoldBackgroundColor: PaletteColors.light.scaffold,
     canvasColor: PaletteColors.light.scaffold,
     colorScheme: _lightTheme.colorScheme,
+
     /// You need to disable the ripple effect during the transition animation
     /// from one screen to another (Material3 bug)
     pageTransitionsTheme: PageTransitionsTheme(
@@ -21,37 +23,39 @@ final class ThemeConstants {
     ),
   );
 
-  static ThemeData get dark => ThemeData.lerp(ThemeData.dark(), _darkTheme, 1.0).copyWith(
-    scaffoldBackgroundColor: PaletteColors.dark.scaffold,
-    canvasColor: PaletteColors.dark.scaffold,
-    colorScheme: _darkTheme.colorScheme,
-    pageTransitionsTheme: PageTransitionsTheme(
-      builders: <TargetPlatform, PageTransitionsBuilder>{
-        TargetPlatform.android: ZoomPageTransitionsBuilder(
-          allowEnterRouteSnapshotting: false,
+  static ThemeData get dark =>
+      ThemeData.lerp(ThemeData.dark(), _darkTheme, 1.0).copyWith(
+        scaffoldBackgroundColor: PaletteColors.dark.scaffold,
+        canvasColor: PaletteColors.dark.scaffold,
+        colorScheme: _darkTheme.colorScheme,
+        pageTransitionsTheme: PageTransitionsTheme(
+          builders: <TargetPlatform, PageTransitionsBuilder>{
+            TargetPlatform.android: ZoomPageTransitionsBuilder(
+              allowEnterRouteSnapshotting: false,
+            ),
+          },
         ),
-      },
-    ),
-  );
+      );
 
   static final _lightTheme = ThemeData(
     // useMaterial3: false,
     fontFamily: TextTypography._fontFamily,
     brightness: Brightness.light,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: PaletteColors.light.green,
-      brightness: Brightness.light,
-    ).copyWith(
-      primary: PaletteColors.light.green,
-      onPrimary: PaletteColors.light.white,
-      surface: PaletteColors.light.scaffold,
-      onSurface: PaletteColors.light.black,
-      surfaceContainerLowest: PaletteColors.light.scaffold,
-      surfaceContainerLow: PaletteColors.light.scaffold,
-      surfaceContainer: PaletteColors.light.scaffoldAlternative,
-      error: PaletteColors.light.red,
-      onError: PaletteColors.light.white,
-    ),
+    colorScheme:
+        ColorScheme.fromSeed(
+          seedColor: PaletteColors.light.green,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: PaletteColors.light.green,
+          onPrimary: PaletteColors.light.white,
+          surface: PaletteColors.light.scaffold,
+          onSurface: PaletteColors.light.black,
+          surfaceContainerLowest: PaletteColors.light.scaffold,
+          surfaceContainerLow: PaletteColors.light.scaffold,
+          surfaceContainer: PaletteColors.light.scaffoldAlternative,
+          error: PaletteColors.light.red,
+          onError: PaletteColors.light.white,
+        ),
     scaffoldBackgroundColor: PaletteColors.light.scaffold,
     canvasColor: PaletteColors.light.scaffold,
     appBarTheme: AppBarTheme(
@@ -98,20 +102,21 @@ final class ThemeConstants {
     // useMaterial3: false,
     fontFamily: TextTypography._fontFamily,
     brightness: Brightness.dark,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: PaletteColors.dark.green,
-      brightness: Brightness.dark,
-    ).copyWith(
-      primary: PaletteColors.dark.green,
-      onPrimary: PaletteColors.dark.white,
-      surface: PaletteColors.dark.scaffold,
-      onSurface: PaletteColors.dark.white,
-      surfaceContainerLowest: PaletteColors.dark.scaffold,
-      surfaceContainerLow: PaletteColors.dark.scaffold,
-      surfaceContainer: PaletteColors.dark.scaffoldAlternative,
-      error: PaletteColors.dark.red,
-      onError: PaletteColors.dark.white,
-    ),
+    colorScheme:
+        ColorScheme.fromSeed(
+          seedColor: PaletteColors.dark.green,
+          brightness: Brightness.dark,
+        ).copyWith(
+          primary: PaletteColors.dark.green,
+          onPrimary: PaletteColors.dark.white,
+          surface: PaletteColors.dark.scaffold,
+          onSurface: PaletteColors.dark.white,
+          surfaceContainerLowest: PaletteColors.dark.scaffold,
+          surfaceContainerLow: PaletteColors.dark.scaffold,
+          surfaceContainer: PaletteColors.dark.scaffoldAlternative,
+          error: PaletteColors.dark.red,
+          onError: PaletteColors.dark.white,
+        ),
     scaffoldBackgroundColor: PaletteColors.dark.scaffold,
     canvasColor: PaletteColors.dark.scaffold,
     appBarTheme: AppBarTheme(
@@ -191,7 +196,8 @@ abstract final class TextTypography {
   static const _fontFamily = 'GoogleSans';
   static const _fontFamilyMono = 'SpaceMono';
 
-  static Color get _primary => _isDark ? PaletteColors.dark.white : PaletteColors.light.black;
+  static Color get _primary =>
+      _isDark ? PaletteColors.dark.white : PaletteColors.light.black;
 
   /// Open Design `--font-mono` for block labels and cover codes.
   static TextStyle mono({
@@ -261,6 +267,13 @@ abstract final class TextTypography {
     height: 20 / 16,
     color: _primary,
   );
+  static TextStyle bold18() => TextStyle(
+    fontFamily: _fontFamily,
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+    height: 22 / 18,
+    color: _primary,
+  );
   static TextStyle semiBold14() => TextStyle(
     fontFamily: _fontFamily,
     fontSize: 14,
@@ -273,6 +286,13 @@ abstract final class TextTypography {
     fontSize: 12,
     fontWeight: FontWeight.w600,
     height: 16 / 12,
+    color: _primary,
+  );
+  static TextStyle semiBold10() => TextStyle(
+    fontFamily: _fontFamily,
+    fontSize: 10,
+    fontWeight: FontWeight.w600,
+    height: 14 / 10,
     color: _primary,
   );
 

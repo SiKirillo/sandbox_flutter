@@ -15,18 +15,24 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     on<UpdateFocusPosition_CameraEvent>(_onUpdateFocusPosition);
     on<UpdatePermissionStatus_CameraEvent>(_onUpdatePermissionStatus);
     on<TakePhoto_CameraEvent>(_onTakePhoto);
+    on<SetPhoto_CameraEvent>(_onSetPhoto);
     on<ClearPhoto_CameraEvent>(_onClearPhoto);
     on<Reset_CameraEvent>(_onReset);
     on<HandleFailure_CameraEvent>(_onHandleFailure);
   }
 
   int get cameraSession => _cameraSession;
-  bool get _isHardwareIdle => state.controller == null && _disposeInFlight == null && _initInFlight == null;
+  bool get _isHardwareIdle =>
+      state.controller == null &&
+      _disposeInFlight == null &&
+      _initInFlight == null;
 
   /// Ensures photo camera hardware is released (session invalidated, state cleared,
   /// native dispose finished — including abort-path disposes from a cancelled init).
   /// Returns `false` if the wait timed out or a controller reappeared after release.
-  Future<bool> ensureHardwareReleased({Duration timeout = const Duration(seconds: 3)}) async {
+  Future<bool> ensureHardwareReleased({
+    Duration timeout = const Duration(seconds: 3),
+  }) async {
     if (_isHardwareIdle) {
       // Abort any untracked _onInit still sitting between awaits.
       _invalidateCameraSession();
@@ -90,7 +96,10 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     add(HandleFailure_CameraEvent());
   }
 
-  Future<void> _onInit(Init_CameraEvent event, Emitter<CameraState> emit) async {
+  Future<void> _onInit(
+    Init_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) async {
     final session = _cameraSession;
     final cameras = await availableCameras();
     await Future.delayed(OtherConstants.defaultAnimationDuration);
@@ -98,19 +107,24 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
       return;
     }
 
-    final isPermissionGranted = await locator<PermissionService>().isCameraGranted();
+    final isPermissionGranted = await locator<PermissionService>()
+        .isCameraGranted();
     if (!_isSessionActive(session)) {
       return;
     }
 
-    final supportedOrientations = locator<DeviceService>().orientations(event.context);
+    final supportedOrientations = locator<DeviceService>().orientations(
+      event.context,
+    );
 
-    emit(state.copyWith(
-      cameras: cameras,
-      orientations: supportedOrientations,
-      isPermissionGranted: isPermissionGranted,
-      isReady: true,
-    ));
+    emit(
+      state.copyWith(
+        cameras: cameras,
+        orientations: supportedOrientations,
+        isPermissionGranted: isPermissionGranted,
+        isReady: true,
+      ),
+    );
 
     if (!_isSessionActive(session)) {
       return;
@@ -151,11 +165,12 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
 
   bool _isSessionActive(int session) => !isClosed && session == _cameraSession;
 
-  Future<void> _onInitCamera(InitCamera_CameraEvent event, Emitter<CameraState> emit) async {
+  Future<void> _onInitCamera(
+    InitCamera_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) async {
     if (state.cameras.isEmpty) {
-      emit(state.copyWith(
-        isCameraSwitching: false,
-      ));
+      emit(state.copyWith(isCameraSwitching: false));
       return;
     }
 
@@ -221,11 +236,13 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
           return;
         }
 
-        emit(state.copyWith(
-          maxZoomLevel: maxZoomLevel,
-          minZoomLevel: minZoomLevel,
-          isCameraSwitching: false,
-        ));
+        emit(
+          state.copyWith(
+            maxZoomLevel: maxZoomLevel,
+            minZoomLevel: minZoomLevel,
+            isCameraSwitching: false,
+          ),
+        );
       } on Exception catch (e, stackTrace) {
         await _disposeControllerTracked(controller);
         LoggerService.logWarning(
@@ -248,7 +265,10 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     }
   }
 
-  Future<void> _onSwitchCamera(SwitchCamera_CameraEvent event, Emitter<CameraState> emit) async {
+  Future<void> _onSwitchCamera(
+    SwitchCamera_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) async {
     final current = state.controller;
     if (current != null && current.value.isInitialized) {
       try {
@@ -262,16 +282,18 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
       }
     }
 
-    emit(state.copyWith(
-      isCameraSwitching: true,
-    ));
+    emit(state.copyWith(isCameraSwitching: true));
 
-    final nextCameraIndex = (state.selectedCameraIndex + 1) % state.cameras.length;
+    final nextCameraIndex =
+        (state.selectedCameraIndex + 1) % state.cameras.length;
     emit(state.copyWith(selectedCameraIndex: nextCameraIndex));
     add(InitCamera_CameraEvent());
   }
 
-  void _onToggleFlashMode(ToggleFlashMode_CameraEvent event, Emitter<CameraState> emit) {
+  void _onToggleFlashMode(
+    ToggleFlashMode_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) {
     if (!state.isCameraReady) return;
     final nextMode = switch (state.selectedFlashMode) {
       FlashMode.off => FlashMode.always,
@@ -282,15 +304,23 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     emit(state.copyWith(selectedFlashMode: nextMode));
   }
 
-  void _onToggleGridMode(ToggleGridMode_CameraEvent event, Emitter<CameraState> emit) {
+  void _onToggleGridMode(
+    ToggleGridMode_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) {
     emit(state.copyWith(isGridShowed: !state.isGridShowed));
   }
 
-  Future<void> _onToggleOrientationMode(ToggleOrientationMode_CameraEvent event, Emitter<CameraState> emit) async {
+  Future<void> _onToggleOrientationMode(
+    ToggleOrientationMode_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) async {
     final isOrientationLocked = !state.isOrientationLocked;
     if (isOrientationLocked) {
       SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-      await state.controller?.lockCaptureOrientation(DeviceOrientation.portraitUp);
+      await state.controller?.lockCaptureOrientation(
+        DeviceOrientation.portraitUp,
+      );
     } else {
       SystemChrome.setPreferredOrientations(state.orientations);
       await state.controller?.unlockCaptureOrientation();
@@ -299,7 +329,10 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     emit(state.copyWith(isOrientationLocked: isOrientationLocked));
   }
 
-  Future<void> _onUpdateFocusPosition(UpdateFocusPosition_CameraEvent event, Emitter<CameraState> emit) async {
+  Future<void> _onUpdateFocusPosition(
+    UpdateFocusPosition_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) async {
     if (!state.isCameraReady) return;
     final offset = event.details.localPosition;
 
@@ -308,16 +341,23 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     final dy = offset.dy / event.constraints.maxHeight;
 
     state.controller?.setFocusPoint(Offset(dx, dy));
-    emit(state.copyWith(
-      currentFocusPositionX: event.details.localPosition.dx,
-      currentFocusPositionY: event.details.localPosition.dy,
-    ));
+    emit(
+      state.copyWith(
+        currentFocusPositionX: event.details.localPosition.dx,
+        currentFocusPositionY: event.details.localPosition.dy,
+      ),
+    );
 
     event.onResponse?.onResult?.call(null);
   }
 
-  Future<void> _onUpdatePermissionStatus(UpdatePermissionStatus_CameraEvent event, Emitter<CameraState> emit) async {
-    final isPermissionGranted = event.isPermissionGranted ?? await locator<PermissionService>().isCameraGranted();
+  Future<void> _onUpdatePermissionStatus(
+    UpdatePermissionStatus_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) async {
+    final isPermissionGranted =
+        event.isPermissionGranted ??
+        await locator<PermissionService>().isCameraGranted();
     emit(state.copyWith(isPermissionGranted: isPermissionGranted));
   }
 
@@ -325,7 +365,10 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     _cameraSession++;
   }
 
-  Future<void> _safeResumePreview(CameraController? controller, int session) async {
+  Future<void> _safeResumePreview(
+    CameraController? controller,
+    int session,
+  ) async {
     if (controller == null || session != _cameraSession) return;
     if (!controller.value.isInitialized) return;
 
@@ -340,7 +383,10 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     }
   }
 
-  Future<void> _onTakePhoto(TakePhoto_CameraEvent event, Emitter<CameraState> emit) async {
+  Future<void> _onTakePhoto(
+    TakePhoto_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) async {
     if (!state.isCameraReady || state.isProcessing) return;
     final session = _cameraSession;
     emit(state.copyWith(isProcessing: true));
@@ -369,6 +415,10 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     }
   }
 
+  void _onSetPhoto(SetPhoto_CameraEvent event, Emitter<CameraState> emit) {
+    emit(state.updatePhoto(imageFile: event.imageFile));
+  }
+
   void _onClearPhoto(ClearPhoto_CameraEvent event, Emitter<CameraState> emit) {
     emit(state.updatePhoto(imageFile: null));
 
@@ -379,14 +429,20 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
     }
   }
 
-  Future<void> _onReset(Reset_CameraEvent event, Emitter<CameraState> emit) async {
+  Future<void> _onReset(
+    Reset_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) async {
     _invalidateCameraSession();
     final controller = state.controller;
     emit(CameraState.initial());
     await _disposeControllerTracked(controller);
   }
 
-  void _onHandleFailure(HandleFailure_CameraEvent event, Emitter<CameraState> emit) {
+  void _onHandleFailure(
+    HandleFailure_CameraEvent event,
+    Emitter<CameraState> emit,
+  ) {
     emit(state.copyWith(isProcessing: false));
   }
 }

@@ -132,7 +132,9 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
       return KeyEventResult.handled;
     }
 
-    final isShiftEnterPressed = HardwareKeyboard.instance.isShiftPressed && event.logicalKey == LogicalKeyboardKey.enter;
+    final isShiftEnterPressed =
+        HardwareKeyboard.instance.isShiftPressed &&
+        event.logicalKey == LogicalKeyboardKey.enter;
     final isTabPressed = event.logicalKey == LogicalKeyboardKey.tab;
 
     if (isShiftEnterPressed || isTabPressed) {
@@ -158,16 +160,12 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
 
     /// On disabled
     if (widget.isDisabled) {
-      return textStyle.copyWith(
-        color: PaletteColors.textFieldTextHint(),
-      );
+      return textStyle.copyWith(color: PaletteColors.textFieldTextHint());
     }
 
     /// On error
     if (widget.errorText != null) {
-      return textStyle.copyWith(
-        color: PaletteColors.textFieldError(),
-      );
+      return textStyle.copyWith(color: PaletteColors.textFieldError());
     }
 
     return textStyle;
@@ -207,7 +205,9 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
 
     /// On protected toggle
     if (isProtected) {
-      return _isProtected ? PaletteColors.textFieldTextHint() : PaletteColors.textFieldText();
+      return _isProtected
+          ? PaletteColors.textFieldTextHint()
+          : PaletteColors.textFieldText();
     }
 
     /// On error
@@ -224,7 +224,10 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
     return PaletteColors.textFieldTextHint();
   }
 
-  InputBorder _getBorderDecoration({bool isFocused = false, bool isDisabled = false}) {
+  InputBorder _getBorderDecoration({
+    bool isFocused = false,
+    bool isDisabled = false,
+  }) {
     Color? color;
     if (isDisabled) color ??= PaletteColors.buttonBorderAlternative();
     if (widget.errorText != null) color ??= PaletteColors.textFieldError();
@@ -277,6 +280,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
       child: SizedBox(
         height: 48.0,
         child: Align(
+          widthFactor: 1.0,
           alignment: Alignment.center,
           child: widget.prefixIcon,
         ),
@@ -285,6 +289,16 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
   }
 
   Widget? _buildSuffixIconWidget() {
+    final showClear =
+        widget.options.withClearButton && !_isFieldEmpty && _isFocused;
+    if (!showClear &&
+        !widget.isValidField &&
+        !widget.isProcessing &&
+        !widget.isProtectedField &&
+        widget.suffixIcon == null) {
+      return null;
+    }
+
     return Padding(
       padding: EdgeInsets.only(
         left: widget.options.suffixPadding.left,
@@ -315,18 +329,18 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
               ),
             if (widget.isValidField) ...[
               SizedBox(width: 4.0),
-              CustomButton.icon(
-                content: SvgPicture.asset(
+              SizedBox(
+                width: 18.0,
+                height: 18.0,
+                child: SvgPicture.asset(
                   ImageConstants.check,
-                  height: 16.0,
                   width: 16.0,
+                  height: 16.0,
+                  colorFilter: ColorFilter.mode(
+                    PaletteColors.successMark(),
+                    BlendMode.srcIn,
+                  ),
                 ),
-                onTap: () {},
-                options: CustomButtonOptions(
-                  size: 20.0,
-                  padding: EdgeInsets.all(2.0),
-                ),
-                isDisabled: true,
               ),
             ],
             if (widget.isProcessing) ...[
@@ -337,7 +351,9 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
               ),
             ],
             if (widget.isProtectedField) ...[
-              if (widget.options.withClearButton && !_isFieldEmpty && _isFocused)
+              if (widget.options.withClearButton &&
+                  !_isFieldEmpty &&
+                  _isFocused)
                 SizedBox(width: 4.0),
               CustomButton.icon(
                 content: SvgPicture.asset(
@@ -393,6 +409,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
               contentPadding: SizeConstants.defaultTextInputPadding,
               prefixIconConstraints: const BoxConstraints(
                 minWidth: 36.0,
+                maxWidth: 72.0,
                 minHeight: 48.0,
               ),
               suffixIconConstraints: const BoxConstraints(
@@ -446,16 +463,14 @@ class _TextInputFieldHelper extends StatefulWidget {
   final String? text;
   final bool isShowing;
 
-  const _TextInputFieldHelper({
-    required this.text,
-    required this.isShowing,
-  });
+  const _TextInputFieldHelper({required this.text, required this.isShowing});
 
   @override
   State<_TextInputFieldHelper> createState() => _TextInputFieldHelperState();
 }
 
-class _TextInputFieldHelperState extends State<_TextInputFieldHelper> with SingleTickerProviderStateMixin {
+class _TextInputFieldHelperState extends State<_TextInputFieldHelper>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _animationController;
   String? _helperText;
 
@@ -499,7 +514,7 @@ class _TextInputFieldHelperState extends State<_TextInputFieldHelper> with Singl
           height: 1.35,
           color: PaletteColors.textGray(),
         ),
-        maxLines: Theme.of(context).inputDecorationTheme.helperMaxLines,
+        maxLines: 3,
         isVerticalCentered: false,
       );
     }
@@ -513,9 +528,7 @@ class _TextInputFieldHelperState extends State<_TextInputFieldHelper> with Singl
       animation: _animationController,
       builder: (_, child) {
         return Container(
-          margin: EdgeInsets.only(
-            top: _animationController.value * 6.0,
-          ),
+          margin: EdgeInsets.only(top: _animationController.value * 6.0),
           child: Opacity(
             opacity: _animationController.value,
             child: Align(
@@ -523,9 +536,7 @@ class _TextInputFieldHelperState extends State<_TextInputFieldHelper> with Singl
               child: Transform.scale(
                 scaleY: _animationController.value,
                 child: Row(
-                  children: [
-                    _buildHelperWidget(context),
-                  ],
+                  children: [Expanded(child: _buildHelperWidget(context))],
                 ),
               ),
             ),
@@ -540,16 +551,14 @@ class _TextInputFieldError extends StatefulWidget {
   final String? text;
   final bool isShowing;
 
-  const _TextInputFieldError({
-    required this.text,
-    required this.isShowing,
-  });
+  const _TextInputFieldError({required this.text, required this.isShowing});
 
   @override
   State<_TextInputFieldError> createState() => _TextInputFieldErrorState();
 }
 
-class _TextInputFieldErrorState extends State<_TextInputFieldError> with SingleTickerProviderStateMixin {
+class _TextInputFieldErrorState extends State<_TextInputFieldError>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _animationController;
   String? _errorText;
 
@@ -607,12 +616,11 @@ class _TextInputFieldErrorState extends State<_TextInputFieldError> with SingleT
       animation: _animationController,
       builder: (_, child) {
         return Container(
-          margin: EdgeInsets.only(
-            top: _animationController.value * 6.0,
-          ),
+          margin: EdgeInsets.only(top: _animationController.value * 6.0),
           child: Opacity(
             opacity: _animationController.value,
             child: Align(
+              alignment: Alignment.centerLeft,
               heightFactor: _animationController.value,
               child: Transform.scale(
                 scaleY: _animationController.value,
@@ -650,6 +658,6 @@ class CustomInputFieldOptions {
     this.suffixPadding = const EdgeInsets.fromLTRB(4.0, 0.0, 8.0, 0.0),
     this.maxLength = 64,
     this.maxLines = 1,
-  })  : assert(maxLength >= 0),
-        assert(maxLines >= 1);
+  }) : assert(maxLength >= 0),
+       assert(maxLines >= 1);
 }

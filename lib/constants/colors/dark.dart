@@ -66,7 +66,21 @@ final class _DarkPaletteColors {
   final toastBg = Color(0xFF111214);
   final dropdownMenuBg = Color(0xFF111214);
   final success = Color(0xFF23A55A);
+  final successInk = Color(0xFF7EE2A8);
   final soft = Color(0xFFB5BAC1); // Secondary body on notices
+  final meta = Color(0xFF80848E);
+  final coverChip = Color(0xAD111214); // rgba(17,18,20,0.68)
+  final cameraBg = Color(0xFF08090B);
+  final cameraBar = Color(0xFF030405);
+  final cameraInk = Color(0xFFF2F3F5);
+  final cameraMuted = Color(0xFF9AA0AA);
+  final cameraLine = Color(0x38FFFFFF); // rgba(255,255,255,0.22)
+  final cameraChip = Color(0x1AFFFFFF); // rgba(255,255,255,0.10)
+  final cameraGrid = Color(0x6BFFFFFF); // rgba(255,255,255,0.42)
+  final cameraCorner = Color(0xDBFFFFFF); // rgba(255,255,255,0.86)
+  final themeMidnightStart = Color(0xFF5865F2);
+  final themeMidnightEnd = Color(0xFF1E1F22);
+  final themeMidnightGlow = Color(0x385865F2);
 
   /// Reminders
   final remindersGreen = Color(0xFF146C3E);

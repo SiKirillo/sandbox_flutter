@@ -242,15 +242,17 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
           ),
         ),
         if (widget.errorText != null)
-          SizedBox(
-            height: 40.0,
-            child: Center(
+          Padding(
+            padding: const EdgeInsets.only(top: 6.0),
+            child: Align(
+              alignment: Alignment.centerLeft,
               child: CustomText(
                 text: widget.errorText!,
-                style: TextTypography.regular14().copyWith(
-                  height: 1.0,
+                style: TextTypography.regular12().copyWith(
+                  height: 1.35,
                   color: PaletteColors.textFieldError(),
                 ),
+                isVerticalCentered: false,
               ),
             ),
           ),

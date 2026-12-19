@@ -4,7 +4,7 @@ part of '../common.dart';
 ///
 /// Use [CustomCheckBox]. Do not use [Checkbox]. [onTap] receives the next
 /// value. While [isProcessing] is true, taps are ignored and the mark becomes
-/// a [CustomProgressIndicator]. Semantics expose the checked state.
+/// a dimmed empty box. Semantics expose the checked state.
 class CustomCheckBox extends StatelessWidget {
   final bool value;
   final bool isProcessing;
@@ -36,15 +36,11 @@ class CustomCheckBox extends StatelessWidget {
 
   Widget _buildCheckbox() {
     if (isProcessing) {
-      return Container(
+      // Mockup processing checkbox is a dimmed empty box; taps stay ignored.
+      return Opacity(
         key: const ValueKey('isProcessing'),
-        decoration: _borderDecoration(),
-        child: Center(
-          child: CustomProgressIndicator.simple(
-            size: 10.0,
-            color: options.tappedColor ?? PaletteColors.checkboxActive(),
-          ),
-        ),
+        opacity: 0.7,
+        child: Container(decoration: _borderDecoration()),
       );
     }
 

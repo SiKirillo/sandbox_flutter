@@ -88,11 +88,18 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         content: 'demo.register.title'.tr(),
         leading: SizedBox.shrink(),
         onGoBack: () => AppRouter.configs.pop(),
-        options: CustomAppBarOptions(withBackButton: true),
+        options: CustomAppBarOptions(
+          withBackButton: true,
+          backgroundColor: PaletteColors.scaffold(),
+          contentStyle: TextTypography.semiBold14().copyWith(
+            color: PaletteColors.text(),
+          ),
+        ),
       ),
       options: ScaffoldWrapperOptions(
         contentPadding: EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
         safeArea: [SafeAreaType.bottom],
+        backgroundColor: PaletteColors.scaffold(),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -105,7 +112,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   CustomText(
                     text: 'demo.register.description'.tr(),
                     style: TextTypography.regular16().copyWith(
-                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.72),
+                      color: PaletteColors.textAlternative(),
                     ),
                     maxLines: 4,
                     isVerticalCentered: false,
@@ -143,7 +150,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   CustomText(
                     text: 'demo.register.password_rule'.tr(),
                     style: TextTypography.regular12().copyWith(
-                      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.62),
+                      color: PaletteColors.textGray(),
                     ),
                     maxLines: 2,
                     isVerticalCentered: false,
@@ -153,6 +160,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     content: 'demo.register.submit'.tr(),
                     onTap: _onRegister,
                     isDisabled: !_canSubmit || _busy,
+                    options: demoShellButtonOptions,
                   ),
                 ],
               ),

@@ -85,6 +85,15 @@ from tokens, no hardcoded colors.
 - Mirror right-to-left-sensitive layout only where the project already does; do
   not introduce a second localization mechanism.
 
+## UI check scope
+
+When matching a mockup or rechecking a screen, finish one element or state
+before opening the next. After a fix, recapture only that element and rows
+the change touched. A shared `_common` widget or token change reopens every
+screen that uses it. A local screen fix does not reopen the rest of the app.
+Full-app passes stay at the opening inventory, the final `ui-match` pass,
+and `ui-qa`.
+
 ## Non-goals
 
 - Do not restyle shared widgets for one screen; extend

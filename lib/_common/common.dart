@@ -64,6 +64,7 @@ part 'injection_container.dart';
 /// Constants
 part '../constants/colors/app_palette.dart';
 part '../constants/colors/dark.dart';
+part '../constants/colors/ember.dart';
 part '../constants/colors/light.dart';
 part '../constants/environment.dart';
 part '../constants/failures.dart';

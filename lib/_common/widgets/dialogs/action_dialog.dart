@@ -62,12 +62,10 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
   bool _shouldUseHorizontalLayout() {
     if (!widget.isHorizontalPosition) return false;
 
-    final buttonStyle = Theme.of(context).textTheme.displayMedium?.copyWith(
+    final buttonStyle = TextTypography.semiBold14().copyWith(
       height: 1.0,
       color: _getButtonColor(false),
     );
-
-    if (buttonStyle == null) return false;
 
     double totalTextWidth = 0.0;
     if (widget.cancelText != null) {

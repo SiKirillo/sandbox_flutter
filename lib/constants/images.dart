@@ -17,7 +17,10 @@ final class ImageConstants {
     ];
 
     for (final loader in svgLoaders) {
-      svg.cache.putIfAbsent(loader.cacheKey(null), () => loader.loadBytes(null));
+      svg.cache.putIfAbsent(
+        loader.cacheKey(null),
+        () => loader.loadBytes(null),
+      );
     }
 
     // precacheImage(AssetImage('something'), context);
@@ -49,4 +52,29 @@ final class ImageConstants {
   static const trash = '$_base/trash.svg';
   static const trendingUp = '$_base/trending-up.svg';
   static const user = '$_base/user.svg';
+
+  /// Shell tabs from the Open Design board.
+  static const tabHome = '$_base/tab-home.svg';
+  static const tabWidgets = '$_base/tab-widgets.svg';
+  static const tabAccount = '$_base/tab-account.svg';
+  static const cameraFlash = '$_base/camera-flash.svg';
+  static const cameraGrid = '$_base/camera-grid.svg';
+  static const cameraImage = '$_base/camera-image.svg';
+  static const cameraBack = '$_base/camera-back.svg';
+  static const reviewDiscard = '$_base/review-discard.svg';
+  static const themeMoon = '$_base/theme-moon.svg';
+  static const healthMark = '$_base/health-mark.svg';
+  static const healthRun = '$_base/health-run.svg';
+  static const healthRide = '$_base/health-ride.svg';
+  static const healthWalk = '$_base/health-walk.svg';
+
+  /// Module covers and camera stills copied from the Open Design board.
+  static const coverCamera = 'assets/covers/camera.jpg';
+  static const coverScanner = 'assets/covers/scanner.jpg';
+  static const coverLog = 'assets/covers/log.jpg';
+  static const coverHealth = 'assets/covers/health.jpg';
+  static const coverWidgets = 'assets/covers/widgets.jpg';
+  static const cameraDesk = 'assets/camera/desk.jpg';
+  static const cameraCables = 'assets/camera/cables.jpg';
+  static const cameraKeyboard = 'assets/camera/keyboard.jpg';
 }

@@ -13,6 +13,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image/image.dart' as img;
+import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:native_device_orientation/native_device_orientation.dart';
 import 'package:path_provider/path_provider.dart';
@@ -21,6 +22,7 @@ export 'package:mobile_scanner/mobile_scanner.dart' show BarcodeFormat;
 
 import '../../_common/common.dart';
 import '../../_common/services/logger/logger_service.dart';
+import '../../_common/services/in_app/dialogs/in_app_dialogs_provider.dart';
 import '../../_common/services/in_app/notifications/in_app_notification_provider.dart';
 import '../../_common/services/in_app/overlay/in_app_overlay_provider.dart';
 
