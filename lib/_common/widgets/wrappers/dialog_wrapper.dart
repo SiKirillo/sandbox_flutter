@@ -60,7 +60,7 @@ class DialogWrapper extends StatelessWidget {
       return CustomText(
         text: description as String,
         style: options.descriptionStyle ?? Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: PaletteColors.textBlack().withValues(alpha: 0.5),
+          color: PaletteColors.textGray(),
         ),
         textAlign: TextAlign.center,
         maxLines: 5,

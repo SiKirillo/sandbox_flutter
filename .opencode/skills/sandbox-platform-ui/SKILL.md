@@ -5,7 +5,7 @@ description: Use when building or changing Flutter screens and widgets in sandbo
 
 # Platform UI in sandbox_flutter
 
-One codebase, two platforms, one design language. The app uses Montserrat,
+One codebase, two platforms, one design language. The app uses Google Sans (body) and Space Mono (labels),
 Material 3 theming, and a custom widget layer on top of Material. Platform
 differences are behavioral, not a second visual style.
 

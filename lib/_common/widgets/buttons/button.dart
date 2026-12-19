@@ -77,7 +77,7 @@ class CustomButton extends StatelessWidget {
     switch (type) {
       case CustomButtonType.filled:
         return BoxDecoration(
-          color: options.backgroundColor ?? PaletteColors.button(options.variant, brightness: Theme.of(context).brightness),
+          color: options.backgroundColor ?? PaletteColors.button(options.variant),
           borderRadius: options.borderRadius,
           boxShadow: options.boxShadow,
         );
@@ -99,18 +99,31 @@ class CustomButton extends StatelessWidget {
     }
   }
 
+  Color _resolveContentColor() {
+    return switch (type) {
+      CustomButtonType.bordered =>
+        options.contentColor ?? PaletteColors.text(),
+      _ =>
+        options.contentColor ?? PaletteColors.buttonContent(options.variant),
+    };
+  }
+
   Widget _buildContentWidget(BuildContext context) {
+    if (isLoading) {
+      return CustomProgressIndicator.simple(
+        size: options.progressSize,
+        color: _resolveContentColor(),
+      );
+    }
+
     if (content is String) {
-      final Color contentColor;
-      switch (type) {
-        default:
-          contentColor = options.contentColor ?? PaletteColors.buttonContent(options.variant, brightness: Theme.of(context).brightness);
-          break;
-      }
+      final contentColor = _resolveContentColor();
+      final baseStyle =
+          options.textStyle ?? TextTypography.medium18().copyWith(height: 1.0);
 
       return CustomText(
         text: content as String,
-        style: options.textStyle ?? TextTypography.medium18().copyWith(height: 1.0, color: contentColor),
+        style: baseStyle.copyWith(color: contentColor),
         textAlign: TextAlign.center,
         /// Without this text takes the full max width from parent constraints.
         // textWidthBasis: hugContent ? TextWidthBasis.longestLine : null,
@@ -178,16 +191,16 @@ class CustomButton extends StatelessWidget {
     final width = isExpanded ? double.maxFinite : (isIcon ? options.size : options.width);
 
     return AbsorbPointer(
-      absorbing: isDisabled,
+      absorbing: isDisabled || isLoading,
       child: Opacity(
-        opacity: isDisabled ? 0.4 : 1.0,
+        opacity: isDisabled ? 0.45 : 1.0,
         child: Container(
           height: height,
           width: width,
           constraints: options.constraints,
           decoration: _getButtonDecoration(context),
           child: TextButton(
-            onPressed: isDisabled ? null : onTap,
+            onPressed: (isDisabled || isLoading) ? null : onTap,
             style: TextButton.styleFrom(
               padding: options.padding,
               minimumSize: Size.zero,
@@ -241,4 +254,40 @@ final class CustomButtonOptions {
     this.textStyle,
     this.variant = CustomButtonVariant.primary,
   });
+
+  CustomButtonOptions copyWith({
+    double? height,
+    double? width,
+    double? size,
+    double? progressSize,
+    BoxConstraints? constraints,
+    EdgeInsets? padding,
+    BorderRadiusGeometry? borderRadius,
+    BoxDecoration? decoration,
+    Color? backgroundColor,
+    Color? contentColor,
+    Color? borderColor,
+    Color? splashColor,
+    List<BoxShadow>? boxShadow,
+    TextStyle? textStyle,
+    CustomButtonVariant? variant,
+  }) {
+    return CustomButtonOptions(
+      height: height ?? this.height,
+      width: width ?? this.width,
+      size: size ?? this.size,
+      progressSize: progressSize ?? this.progressSize,
+      constraints: constraints ?? this.constraints,
+      padding: padding ?? this.padding,
+      borderRadius: borderRadius ?? this.borderRadius,
+      decoration: decoration ?? this.decoration,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      contentColor: contentColor ?? this.contentColor,
+      borderColor: borderColor ?? this.borderColor,
+      splashColor: splashColor ?? this.splashColor,
+      boxShadow: boxShadow ?? this.boxShadow,
+      textStyle: textStyle ?? this.textStyle,
+      variant: variant ?? this.variant,
+    );
+  }
 }

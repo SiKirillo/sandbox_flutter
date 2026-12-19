@@ -201,22 +201,25 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
   List<Widget> _buildInputFieldBody() {
     final inputFieldElements = <Widget>[];
     for (int i = 0; i < _codeControllers.length; i++) {
-      inputFieldElements.add(SizedBox(
-        key: ValueKey(_codeControllers[i].hashCode),
-        width: 41.0,
-        child: _OtpCodeInputTextField(
-          controller: _codeControllers[i],
-          focusNode: _codeFocusNodes[i],
-          isDisabled: widget.isDisabled,
-          isOnError: widget.errorText != null || widget.isOnError,
-          inputAction: i == _codeControllers.length - 1
-              ? TextInputAction.send
-              : TextInputAction.next,
-          onChanged: (value) => _onChangedHandler(i, value),
-          onEditingComplete: () => _onEditingCompleteHandler(i),
-          onFieldSubmitted: (value) => _onFieldSubmittedHandler(),
-          onOverflow: (value) => _onOverflowHandler(i, value),
-          onKeyEvent: (event) => _onKeyEventHandler(i, event),
+      // Mockup `.otp-row`: equal columns, 8 px gap, 48 px cells.
+      inputFieldElements.add(Expanded(
+        child: SizedBox(
+          height: 48.0,
+          child: _OtpCodeInputTextField(
+            key: ValueKey(_codeControllers[i].hashCode),
+            controller: _codeControllers[i],
+            focusNode: _codeFocusNodes[i],
+            isDisabled: widget.isDisabled,
+            isOnError: widget.errorText != null || widget.isOnError,
+            inputAction: i == _codeControllers.length - 1
+                ? TextInputAction.send
+                : TextInputAction.next,
+            onChanged: (value) => _onChangedHandler(i, value),
+            onEditingComplete: () => _onEditingCompleteHandler(i),
+            onFieldSubmitted: (value) => _onFieldSubmittedHandler(),
+            onOverflow: (value) => _onOverflowHandler(i, value),
+            onKeyEvent: (event) => _onKeyEventHandler(i, event),
+          ),
         ),
       ));
 
@@ -235,8 +238,6 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
         Container(
           color: PaletteColors.transparent(),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
             children: _buildInputFieldBody(),
           ),
         ),
@@ -343,16 +344,15 @@ class _OtpCodeInputTextFieldState extends State<_OtpCodeInputTextField> {
   }
 
   TextStyle _getTextStyle() {
-    final textStyle = TextTypography.regular16().copyWith(
+    // Mockup `.otp-cell`: 16 / ~650, centered.
+    final textStyle = TextTypography.semiBold16().copyWith(
       color: PaletteColors.textFieldText(),
+      height: 1.0,
       decorationThickness: 0.0,
     );
 
-    /// On disabled
     if (widget.isDisabled) {
-      return textStyle.copyWith(
-        color: PaletteColors.textFieldTextHint(),
-      );
+      return textStyle.copyWith(color: PaletteColors.textFieldTextHint());
     }
 
     return textStyle;
@@ -360,15 +360,15 @@ class _OtpCodeInputTextFieldState extends State<_OtpCodeInputTextField> {
 
   InputBorder _getBorderDecoration({bool isFocused = false, bool isDisabled = false}) {
     Color? color;
-    if (isDisabled) color ??= PaletteColors.textField();
+    if (isDisabled) color ??= PaletteColors.buttonBorderAlternative();
     if (widget.isOnError) color ??= PaletteColors.textFieldError();
     if (isFocused) color ??= PaletteColors.textFieldFocused();
 
     return OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(16.0)),
+      borderRadius: BorderRadius.all(Radius.circular(12.0)),
       borderSide: BorderSide(
         width: 1.0,
-        color: color ?? PaletteColors.textField(),
+        color: color ?? PaletteColors.buttonBorderAlternative(),
       ),
     );
   }
@@ -386,11 +386,12 @@ class _OtpCodeInputTextFieldState extends State<_OtpCodeInputTextField> {
         style: _getTextStyle(),
         decoration: InputDecoration(
           isDense: true,
+          filled: true,
           border: _getBorderDecoration(),
           enabledBorder: _getBorderDecoration(),
           focusedBorder: _getBorderDecoration(isFocused: true),
           disabledBorder: _getBorderDecoration(isDisabled: true),
-          contentPadding: SizeConstants.defaultTextInputOtpPadding,
+          contentPadding: const EdgeInsets.symmetric(vertical: 14.0),
           fillColor: PaletteColors.textField(),
         ),
         /// Don't ruin formatters order

@@ -39,25 +39,52 @@ final class AppRouter {
           const RegistrationScreen(),
         ),
       ),
-      GoRoute(
-        path: HomeScreen.routePath,
-        name: HomeScreen.routePath,
-        pageBuilder: (_, state) => defaultSwipeablePageBuilder(
-          state.pageKey,
-          HomeScreen.routePath,
-          const HomeScreen(),
-          canSwipe: false,
-        ),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, navigationShell) =>
+            HomeBuilder(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: HomeScreen.routePath,
+                name: HomeScreen.routePath,
+                pageBuilder: (_, state) => shellPage(
+                  state.pageKey,
+                  HomeScreen.routePath,
+                  const HomeScreen(),
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: WidgetGalleryScreen.routePath,
+                name: WidgetGalleryScreen.routePath,
+                pageBuilder: (_, state) => shellPage(
+                  state.pageKey,
+                  WidgetGalleryScreen.routePath,
+                  const WidgetGalleryScreen(),
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AccountScreen.routePath,
+                name: AccountScreen.routePath,
+                pageBuilder: (_, state) => shellPage(
+                  state.pageKey,
+                  AccountScreen.routePath,
+                  const AccountScreen(),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
-      GoRoute(
-        path: WidgetGalleryScreen.routePath,
-        name: WidgetGalleryScreen.routePath,
-        pageBuilder: (_, state) => defaultSwipeablePageBuilder(
-          state.pageKey,
-          WidgetGalleryScreen.routePath,
-          const WidgetGalleryScreen(),
-        ),
-      ),
+
       /// Splash
       GoRoute(
         path: SplashScreen.routePath,
@@ -68,6 +95,7 @@ final class AppRouter {
           SplashScreen(),
         ),
       ),
+
       /// Camera & Scanner
       GoRoute(
         path: CameraScreen.routePath,
@@ -75,7 +103,11 @@ final class AppRouter {
         pageBuilder: (_, state) => defaultSwipeablePageBuilder(
           state.pageKey,
           CameraScreen.routePath,
-          CameraScreen(settings: (state.extra as CameraSettingsOptions?) ?? CameraSettingsOptions()),
+          CameraScreen(
+            settings:
+                (state.extra as CameraSettingsOptions?) ??
+                CameraSettingsOptions(),
+          ),
         ),
       ),
       GoRoute(
@@ -84,7 +116,11 @@ final class AppRouter {
         pageBuilder: (_, state) => defaultSwipeablePageBuilder(
           state.pageKey,
           ScannerScreen.routePath,
-          ScannerScreen(settings: (state.extra as ScannerSettingsOptions?) ?? ScannerSettingsOptions()),
+          ScannerScreen(
+            settings:
+                (state.extra as ScannerSettingsOptions?) ??
+                ScannerSettingsOptions(),
+          ),
         ),
       ),
       GoRoute(
@@ -93,11 +129,10 @@ final class AppRouter {
         pageBuilder: (_, state) => defaultSwipeablePageBuilder(
           state.pageKey,
           CameraPicturePreviewScreen.routePath,
-          CameraPicturePreviewScreen(
-            data: state.extra as CameraPreviewEntity,
-          ),
+          CameraPicturePreviewScreen(data: state.extra as CameraPreviewEntity),
         ),
       ),
+
       /// Logger
       GoRoute(
         path: LoggerScreen.routePath,
@@ -108,6 +143,7 @@ final class AppRouter {
           LoggerScreen(),
         ),
       ),
+
       /// Health Connect
       GoRoute(
         path: HealthConnectScreen.routePath,
@@ -124,20 +160,14 @@ final class AppRouter {
   static final configs = GoRouter.routingConfig(
     navigatorKey: _rootRouterKey,
     initialLocation: SplashScreen.routePath,
-    observers: [
-      LoggerService.talkerRoute,
-      locator<RouteTracker>(),
-    ],
+    observers: [LoggerService.talkerRoute, locator<RouteTracker>()],
     routingConfig: _routingConfig,
   );
 
   /// Merges [routes] (e.g. [StatefulShellRoute.indexedStack] branches) into the router.
   static void init(List<RouteBase> routes) {
     _routingConfig.value = RoutingConfig(
-      routes: [
-        ..._initialConfig.routes,
-        ...routes,
-      ],
+      routes: [..._initialConfig.routes, ...routes],
     );
   }
 
@@ -208,7 +238,10 @@ class AppNavigation {
     }
   }
 
-  static void popNavigator<T extends Object?>(BuildContext context, [T? result]) {
+  static void popNavigator<T extends Object?>(
+    BuildContext context, [
+    T? result,
+  ]) {
     if (!context.mounted) return;
     Navigator.of(context).pop(result);
   }

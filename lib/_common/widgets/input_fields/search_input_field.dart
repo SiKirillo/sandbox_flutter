@@ -126,24 +126,14 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
   }
 
   TextStyle _getLabelTextStyle() {
-    final isLabelShown = widget.controller.text.isNotEmpty || _isFocused;
-    final textStyle = TextTypography.medium12().copyWith(
-      color: PaletteColors.textFieldText(),
+    final textStyle = TextTypography.semiBold12().copyWith(
+      color: PaletteColors.text(),
+      letterSpacing: 0.01 * 12.0,
       decorationThickness: 0.0,
     );
 
-    /// On disabled
     if (widget.isDisabled) {
-      return textStyle.copyWith(
-        color: PaletteColors.textFieldTextHint(),
-      );
-    }
-
-    /// On focused
-    if (isLabelShown && _isFocused) {
-      return textStyle.copyWith(
-        color: PaletteColors.textFieldFocused(),
-      );
+      return textStyle.copyWith(color: PaletteColors.textFieldTextHint());
     }
 
     return textStyle;
@@ -173,31 +163,37 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
 
   InputBorder _getBorderStyle() {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(16.0)),
+      borderRadius: BorderRadius.all(Radius.circular(12.0)),
       borderSide: BorderSide(
         width: 1.0,
-        color: _isFocused ? PaletteColors.textFieldFocused() : PaletteColors.textField(),
+        color: _isFocused
+            ? PaletteColors.textFieldFocused()
+            : PaletteColors.buttonBorderAlternative(),
       ),
     );
   }
 
-  Widget? _buildLabelWidget() {
+  Widget? _buildExternalLabelWidget() {
     if (widget.labelText == null) return null;
-    return CustomRichText(
-      span: TextSpan(
-        text: widget.labelText,
-        children: [
-          if (widget.isOptionalField)
-            TextSpan(
-              text: '*',
-              style: TextStyle(
-                height: 1.0,
-                color: widget.isDisabled
-                    ? PaletteColors.textFieldTextHint()
-                    : PaletteColors.textFieldRequired(),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 5.0),
+      child: CustomRichText(
+        span: TextSpan(
+          text: widget.labelText,
+          style: _getLabelTextStyle(),
+          children: [
+            if (widget.isOptionalField)
+              TextSpan(
+                text: ' *',
+                style: TextStyle(
+                  height: 1.0,
+                  color: widget.isDisabled
+                      ? PaletteColors.textFieldTextHint()
+                      : PaletteColors.textFieldRequired(),
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -208,29 +204,24 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
         left: widget.options.prefixPadding.left,
         right: widget.options.prefixPadding.right,
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          CustomButton.icon(
-            content: SvgPicture.asset(
+      child: SizedBox(
+        height: 48.0,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
               ImageConstants.search,
               height: 20.0,
               width: 20.0,
               colorFilter: ColorFilter.mode(_getIconColor(), BlendMode.srcIn),
             ),
-            onTap: () {},
-            options: CustomButtonOptions(
-              size: 20.0,
-              padding: EdgeInsets.zero,
-            ),
-            isDisabled: true,
-          ),
-          if (widget.prefixIcon != null) ...[
-            SizedBox(width: 4.0),
-            widget.prefixIcon!
+            if (widget.prefixIcon != null) ...[
+              SizedBox(width: 4.0),
+              widget.prefixIcon!,
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -280,56 +271,63 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
 
   @override
   Widget build(BuildContext context) {
-    return Focus(
-      onFocusChange: _onFocusChangeHandler,
-      child: TextFormField(
-        controller: widget.controller,
-        focusNode: _focusNode,
-        keyboardType: widget.keyboardType,
-        textInputAction: widget.inputAction,
-        style: _getTextStyle(),
-        decoration: InputDecoration(
-          label: _buildLabelWidget(),
-          hintText: widget.hintText,
-          labelStyle: _getLabelTextStyle(),
-          hintStyle: _getHintTextStyle(),
-          prefixIcon: _buildPrefixIconWidget(),
-          suffixIcon: _buildSuffixIconWidget(),
-          isDense: true,
-          contentPadding: SizeConstants.defaultTextInputSearchPadding,
-          prefixIconConstraints: BoxConstraints(
-            minHeight: SizeConstants.defaultButtonIconSize,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (_buildExternalLabelWidget() case final label?) label,
+        Focus(
+          onFocusChange: _onFocusChangeHandler,
+          child: TextFormField(
+            controller: widget.controller,
+            focusNode: _focusNode,
+            keyboardType: widget.keyboardType,
+            textInputAction: widget.inputAction,
+            style: _getTextStyle(),
+            decoration: InputDecoration(
+              hintText: widget.hintText,
+              hintStyle: _getHintTextStyle(),
+              prefixIcon: _buildPrefixIconWidget(),
+              suffixIcon: _buildSuffixIconWidget(),
+              isDense: true,
+              filled: true,
+              contentPadding: SizeConstants.defaultTextInputSearchPadding,
+              prefixIconConstraints: const BoxConstraints(
+                minWidth: 40.0,
+                minHeight: 48.0,
+              ),
+              suffixIconConstraints: const BoxConstraints(
+                minWidth: 40.0,
+                minHeight: 48.0,
+              ),
+              border: _getBorderStyle(),
+              enabledBorder: _getBorderStyle(),
+              focusedBorder: _getBorderStyle(),
+              disabledBorder: _getBorderStyle(),
+              fillColor: PaletteColors.textField(),
+            ),
+            inputFormatters: [
+              ...widget.formatters ?? [],
+              if (!widget.options.allowSpaces)
+                FilteringTextInputFormatter.deny(RegExp(r'\s')),
+              if (!widget.options.allowUncommonSymbols)
+                UncommonSymbolsInputFormatter(),
+              LengthLimitingTextInputFormatter(widget.options.maxLength),
+            ],
+            cursorColor: PaletteColors.textFieldCursor(),
+            cursorWidth: 1.0,
+            cursorOpacityAnimates: !kIsWeb,
+            maxLengthEnforcement: widget.options.maxLengthEnforcement,
+            maxLines: widget.options.maxLines,
+            autofillHints: widget.autofillHints,
+            enabled: !widget.isDisabled,
+            autofocus: widget.isAutofocused,
+            onChanged: _onChangedHandler,
+            onEditingComplete: widget.onEditingComplete,
+            onFieldSubmitted: widget.onFieldSubmitted,
+            onTap: widget.onTap,
           ),
-          suffixIconConstraints: BoxConstraints(
-            minHeight: SizeConstants.defaultButtonIconSize,
-          ),
-          border: _getBorderStyle(),
-          enabledBorder: _getBorderStyle(),
-          focusedBorder: _getBorderStyle(),
-          disabledBorder: _getBorderStyle(),
-          fillColor: PaletteColors.textField(),
         ),
-        inputFormatters: [
-          ...widget.formatters ?? [],
-          if (!widget.options.allowSpaces)
-            FilteringTextInputFormatter.deny(RegExp(r'\s')),
-          if (!widget.options.allowUncommonSymbols)
-            UncommonSymbolsInputFormatter(),
-          LengthLimitingTextInputFormatter(widget.options.maxLength),
-        ],
-        cursorColor: PaletteColors.textFieldCursor(),
-        cursorWidth: 1.0,
-        cursorOpacityAnimates: !kIsWeb,
-        maxLengthEnforcement: widget.options.maxLengthEnforcement,
-        maxLines: widget.options.maxLines,
-        autofillHints: widget.autofillHints,
-        enabled: !widget.isDisabled,
-        autofocus: widget.isAutofocused,
-        onChanged: _onChangedHandler,
-        onEditingComplete: widget.onEditingComplete,
-        onFieldSubmitted: widget.onFieldSubmitted,
-        onTap: widget.onTap,
-      ),
+      ],
     );
   }
 }

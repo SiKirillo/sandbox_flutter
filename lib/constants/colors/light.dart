@@ -52,6 +52,17 @@ final class _LightPaletteColors {
   final scaffold = Color(0xFFF3F6F4);
   final scaffoldAlternative = Color(0xFFE6EEE8); // Elevated surface
   final dialog = Color(0xFFFFFFFF);
+  final controlSecondary = Color(0xFFD7E0DA);
+  final moduleCover = Color(0xFFD0DAD3);
+  final moduleCoverActive = Color(0xFFC5D0C9);
+  final moduleSelected = Color(0xFFE6EEE8);
+  final accentSoft = Color(0xFF5865F2);
+  final noticeBg = Color(0xFFE8EAF8);
+  final noticeBorder = Color(0x525865F2);
+  final toastBg = Color(0xFF111214);
+  final dropdownMenuBg = Color(0xFFFFFFFF);
+  final success = Color(0xFF23A55A);
+  final soft = Color(0xFF6B7280);
 
   /// Reminders
   final remindersGreen = Color(0xFF146C3E);

@@ -1,125 +1,186 @@
 part of '../../demo.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   static const routePath = '/home';
 
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final auth = locator<DemoAuthRepository>();
-    final name = auth.displayName;
-    final greeting = name == null
-        ? 'demo.home.guest_hello'.tr()
-        : 'demo.home.hello'.tr(namedArgs: {'name': name});
-
-    return ScaffoldWrapper(
-      appBar: CustomAppBar(content: EnvironmentConstants.appName),
-      options: ScaffoldWrapperOptions(
-        contentPadding: EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
-        safeArea: [SafeAreaType.bottom],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          CustomText(
-            text: greeting,
-            style: TextTypography.semiBold24().copyWith(
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-            maxLines: 2,
-            isVerticalCentered: false,
-          ),
-          SizedBox(height: 8.0),
-          CustomText(
-            text: 'demo.home.subtitle'.tr(),
-            style: TextTypography.regular16().copyWith(
-              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.72),
-            ),
-            maxLines: 3,
-            isVerticalCentered: false,
-          ),
-          SizedBox(height: 24.0),
-          Expanded(
-            child: ListView(
-              children: [
-                _HomeEntry(
-                  title: 'demo.home.camera'.tr(),
-                  subtitle: 'demo.home.camera_hint'.tr(),
-                  onTap: () => AppNavigation.push(CameraScreen.routePath),
-                ),
-                _HomeEntry(
-                  title: 'demo.home.scanner'.tr(),
-                  subtitle: 'demo.home.scanner_hint'.tr(),
-                  onTap: () => AppNavigation.push(ScannerScreen.routePath),
-                ),
-                _HomeEntry(
-                  title: 'demo.home.logger'.tr(),
-                  subtitle: 'demo.home.logger_hint'.tr(),
-                  onTap: () => AppNavigation.push(LoggerScreen.routePath),
-                ),
-                _HomeEntry(
-                  title: 'demo.home.health'.tr(),
-                  subtitle: 'demo.home.health_hint'.tr(),
-                  onTap: () =>
-                      AppNavigation.push(HealthConnectScreen.routePath),
-                ),
-                _HomeEntry(
-                  title: 'demo.home.widgets'.tr(),
-                  subtitle: 'demo.home.widgets_hint'.tr(),
-                  onTap: () =>
-                      AppNavigation.push(WidgetGalleryScreen.routePath),
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: 16.0),
-          if (auth.isGuest) ...[
-            CustomButton(
-              content: 'demo.login.create_account'.tr(),
-              onTap: () => AppNavigation.push(RegistrationScreen.routePath),
-            ),
-            SizedBox(height: 8.0),
-          ],
-          CustomButton(
-            content: 'button.logout'.tr(),
-            onTap: () => locator<AppRepository>().logout(),
-            options: CustomButtonOptions(
-              variant: CustomButtonVariant.secondary,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeEntry extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
+class _HomeScreenState extends State<HomeScreen> {
+  int _selectedModule = 0;
 
-  const _HomeEntry({
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
+  void _openModule(int index, VoidCallback action) {
+    setState(() => _selectedModule = index);
+    action();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 8.0),
-      child: CustomListTile(
-        title: title,
-        subtitle: subtitle,
-        trailing: Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5)),
-        options: CustomListTileOptions(
-          padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-          borderRadius: BorderRadius.circular(16.0),
-          backgroundColor: PaletteColors.navBar(),
-        ),
-        onTap: onTap,
-      ),
+    return BlocBuilder<AppBloc, AppState>(
+      builder: (context, _) {
+        final auth = locator<DemoAuthRepository>();
+        final name = auth.displayName;
+        final greeting = !auth.hasSession
+            ? 'demo.home.signed_out'.tr()
+            : name == null
+            ? 'demo.home.guest_hello'.tr()
+            : 'demo.home.hello'.tr(namedArgs: {'name': name});
+        final badgeLabel = !auth.hasSession
+            ? 'demo.home.badge_out'.tr()
+            : name == null
+            ? 'demo.home.badge_guest'.tr()
+            : 'demo.home.badge_in'.tr();
+
+        return ScaffoldWrapper(
+          options: ScaffoldWrapperOptions(
+            contentPadding: shellBodyPadding(context),
+            safeArea: const [SafeAreaType.top],
+            backgroundColor: PaletteColors.scaffold(),
+          ),
+          child: ListView(
+            children: [
+              DemoBrandTop(
+                trailing: DemoStatusBadge(label: badgeLabel),
+              ),
+              SizedBox(height: 16.0),
+              CustomText(
+                text: 'demo.home.eyebrow'.tr().toUpperCase(),
+                style: TextTypography.mono(
+                  letterSpacing: 1.2,
+                  color: PaletteColors.textGray(),
+                ),
+                isVerticalCentered: false,
+              ),
+              SizedBox(height: 8.0),
+              CustomText(
+                text: greeting,
+                style: TextTypography.semiBold24().copyWith(
+                  fontSize: 23.0,
+                  height: 1.22,
+                  color: PaletteColors.text(),
+                ),
+                maxLines: 3,
+                isVerticalCentered: false,
+              ),
+              SizedBox(height: 6.0),
+              CustomText(
+                text: 'demo.home.subtitle'.tr(),
+                style: TextTypography.regular16().copyWith(
+                  height: 1.45,
+                  color: PaletteColors.textAlternative(),
+                ),
+                maxLines: 3,
+                isVerticalCentered: false,
+              ),
+              DemoSectionHead(
+                title: 'demo.home.modules'.tr(),
+                count: '05',
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: DemoModuleCard(
+                      title: 'demo.home.camera'.tr(),
+                      hint: 'demo.home.camera_hint'.tr(),
+                      code: '01',
+                      art: DemoModuleArt.camera,
+                      selected: _selectedModule == 0,
+                      onTap: () => _openModule(
+                        0,
+                        () => AppNavigation.push(CameraScreen.routePath),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10.0),
+                  Expanded(
+                    child: DemoModuleCard(
+                      title: 'demo.home.scanner'.tr(),
+                      hint: 'demo.home.scanner_hint'.tr(),
+                      code: '02',
+                      art: DemoModuleArt.scanner,
+                      selected: _selectedModule == 1,
+                      onTap: () => _openModule(
+                        1,
+                        () => AppNavigation.push(ScannerScreen.routePath),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 10.0),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: DemoModuleCard(
+                      title: 'demo.home.logger'.tr(),
+                      hint: 'demo.home.logger_hint'.tr(),
+                      code: '03',
+                      art: DemoModuleArt.log,
+                      selected: _selectedModule == 2,
+                      onTap: () => _openModule(
+                        2,
+                        () => AppNavigation.push(LoggerScreen.routePath),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10.0),
+                  Expanded(
+                    child: DemoModuleCard(
+                      title: 'demo.home.health'.tr(),
+                      hint: 'demo.home.health_hint'.tr(),
+                      code: '04',
+                      art: DemoModuleArt.health,
+                      selected: _selectedModule == 3,
+                      onTap: () => _openModule(
+                        3,
+                        () => AppNavigation.push(HealthConnectScreen.routePath),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 10.0),
+              DemoModuleCard(
+                title: 'demo.home.widgets'.tr(),
+                hint: 'demo.home.widgets_hint'.tr(),
+                code: '05',
+                art: DemoModuleArt.widgets,
+                wide: true,
+                selected: _selectedModule == 4,
+                onTap: () => _openModule(
+                  4,
+                  () => AppNavigation.go(WidgetGalleryScreen.routePath),
+                ),
+              ),
+              DemoSectionHead(
+                title: 'demo.home.recent'.tr(),
+                count: '03',
+                margin: EdgeInsets.only(top: 18.0, bottom: 8.0),
+              ),
+              DemoSurfaceTile(
+                title: 'demo.home.recent_camera'.tr(),
+                subtitle: 'demo.home.recent_camera_hint'.tr(),
+                onTap: () => AppNavigation.push(CameraScreen.routePath),
+              ),
+              DemoSurfaceTile(
+                title: 'demo.home.recent_scanner'.tr(),
+                subtitle: 'demo.home.recent_scanner_hint'.tr(),
+                onTap: () => AppNavigation.push(ScannerScreen.routePath),
+              ),
+              DemoSurfaceTile(
+                title: 'demo.home.recent_log'.tr(),
+                subtitle: 'demo.home.recent_log_hint'.tr(),
+                onTap: () => AppNavigation.push(LoggerScreen.routePath),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

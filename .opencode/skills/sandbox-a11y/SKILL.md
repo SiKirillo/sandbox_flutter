@@ -1,6 +1,6 @@
 ---
 name: sandbox-a11y
-description: Use when implementing or reviewing accessibility in sandbox_flutter — tap target sizes, text contrast in the light and dark palettes, Semantics for custom gesture widgets, Dynamic Type / text scaling, form errors, and reduced motion. Triggers on CustomCheckBox, CustomSwitch, GestureDetector, InkWell, Semantics, contrast, textScaler.
+description: Use when implementing or reviewing accessibility in sandbox_flutter — tap target sizes, text contrast in the light and dark palettes, Semantics for custom gesture widgets, locked text scale 1.0, form errors, and reduced motion. Triggers on CustomCheckBox, CustomSwitch, GestureDetector, InkWell, Semantics, contrast, textScaler.
 ---
 
 # Accessibility in sandbox_flutter
@@ -11,8 +11,8 @@ UI, and fix the gaps that custom widgets introduce.
 
 ## Touch targets
 
-- Minimum 48×48 logical px. Defaults already satisfy it:
-  `SizeConstants.defaultButtonHeight` 56, icon button 48
+- Minimum 48×48 logical px. This project floor is 48, not 44. Defaults already
+  satisfy it: `SizeConstants.defaultButtonHeight` 56, icon button 48
   (`CustomButton.icon`), switch 52×32.
 - `CustomButton` sets `tapTargetSize: MaterialTapTargetSize.shrinkWrap`; if you
   shrink a button below 48 tall, wrap it so the tappable area stays >= 48.
@@ -54,12 +54,13 @@ UI, and fix the gaps that custom widgets introduce.
 
 ## Text scaling and density
 
-- Allow system scaling up to 2.0 without clipping. Text lives in `CustomText`
-  with `maxLines`; avoid fixed-height containers around labels and use
-  `IntrinsicHeight`/wrapping rows instead.
-- Never set a hard `height` on a text-bearing row; grow with the scaled text.
-- Russian strings are longer: check buttons, tabs, and chips with `ru.json` at
-  1.3× scale.
+- Text scale is locked at 1.0. `FlutterApp` sets
+  `textScaler: TextScaler.linear(1.0)`. Do not enable system scaling or
+  Dynamic Type, and do not lay out for 1.3× or 2.0× type.
+- Text lives in `CustomText` with `maxLines`. Avoid clipping long copy in a
+  fixed-height box; wrap or raise `maxLines` instead.
+- Russian strings are longer: check buttons, tabs, and chips with `ru.json`
+  at scale 1.0.
 
 ## Motion
 

@@ -21,11 +21,16 @@ class CustomHyperlinkButton extends StatelessWidget {
 
   Widget _buildContentWidget(BuildContext context) {
     if (content is String) {
-      final textStyle = options.textStyle ?? Theme.of(context).textTheme.displaySmall?.copyWith(
-        color: PaletteColors.buttonHyperlink(),
-        decoration: TextDecoration.underline,
-        decorationColor: PaletteColors.buttonHyperlink(),
-      );
+      // Mockup `.link-btn`: 13 / 500 / accent-soft, soft underline.
+      final textStyle = options.textStyle ??
+          TextTypography.medium14().copyWith(
+            fontSize: 13.0,
+            height: 1.2,
+            color: PaletteColors.buttonHyperlink(),
+            decoration: TextDecoration.underline,
+            decorationColor: PaletteColors.buttonHyperlinkUnderline(),
+            decorationThickness: 1.0,
+          );
 
       return CustomText(
         text: content as String,
@@ -48,9 +53,13 @@ class CustomHyperlinkButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Padding(
-        padding: options.padding,
-        child: _buildContentWidget(context),
+      behavior: HitTestBehavior.opaque,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48.0),
+        child: Padding(
+          padding: options.padding,
+          child: Center(child: _buildContentWidget(context)),
+        ),
       ),
     );
   }

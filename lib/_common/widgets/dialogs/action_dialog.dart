@@ -156,7 +156,9 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       if (_isMaterialDesign) {
         title = CustomText(
           text: widget.title as String,
-          style: Theme.of(context).dialogTheme.titleTextStyle,
+          style: (Theme.of(context).dialogTheme.titleTextStyle ??
+                  TextTypography.semiBold16())
+              .copyWith(color: PaletteColors.text()),
           maxLines: 3,
         );
       } else {
@@ -271,22 +273,20 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
   }
 
   Widget _buildMaterialButton(String text, VoidCallback onTap, {bool isAction = false}) {
-    return CustomButton(
+    // Mockup `.dialog-text` / `.dialog-text-action`: 14 / 600, action 700.
+    return CustomButton.text(
       content: text,
       onTap: onTap,
       options: CustomButtonOptions(
         height: 38.0,
-        padding: EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 0.0),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(12.0)),
-        ),
-        splashColor: _getButtonColor(isAction),
-        textStyle: Theme.of(context).textTheme.displayMedium?.copyWith(
+        padding: EdgeInsets.symmetric(horizontal: 8.0),
+        contentColor: _getButtonColor(isAction),
+        textStyle: TextTypography.semiBold14().copyWith(
           height: 1.0,
+          fontWeight: isAction ? FontWeight.w700 : FontWeight.w600,
           color: _getButtonColor(isAction),
         ),
       ),
-      isExpanded: false,
     );
   }
 
@@ -314,7 +314,8 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
     final withActions = widget.cancelText != null || widget.actionText != null;
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: widget.borderRadius),
-      backgroundColor: Theme.of(context).dialogTheme.backgroundColor,
+      backgroundColor: PaletteColors.dialog(),
+      surfaceTintColor: PaletteColors.transparent(),
       child: Container(
         constraints: BoxConstraints(
           maxWidth: 280.0,

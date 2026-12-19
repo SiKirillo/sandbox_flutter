@@ -85,5 +85,5 @@ ResponsiveWrapper(
   writing a raw `ListView`.
 - Never place a long localized string in a fixed-height box without `maxLines`;
   Russian copy runs ~20–30% longer than English.
-- Check the 320–375 px width and a 1.3× text scale mentally while writing; the
-  layout must not clip or produce a one-word orphan line.
+- Check the 320–375 px width at text scale 1.0 while writing; the layout must
+  not clip or produce a one-word orphan line.

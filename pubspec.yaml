@@ -13,6 +13,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   # UI kit & Widgets
   material_ui: ^1.12.0
@@ -128,23 +130,39 @@ flutter:
   - assets/translations/
 
   fonts:
-    - family: Montserrat
+    # Body / display — Open Design `--font-body` / `--font-display` (gg sans).
+    - family: GoogleSans
       fonts:
-        - asset: assets/fonts/Montserrat/Montserrat-Thin.ttf
-          weight: 100
-        - asset: assets/fonts/Montserrat/Montserrat-ExtraLight.ttf
-          weight: 200
-        - asset: assets/fonts/Montserrat/Montserrat-Light.ttf
-          weight: 300
-        - asset: assets/fonts/Montserrat/Montserrat-Regular.ttf
+        - asset: assets/fonts/GoogleSans/GoogleSans-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Montserrat/Montserrat-Medium.ttf
+        - asset: assets/fonts/GoogleSans/GoogleSans-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/GoogleSans/GoogleSans-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Montserrat/Montserrat-SemiBold.ttf
+        - asset: assets/fonts/GoogleSans/GoogleSans-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/GoogleSans/GoogleSans-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Montserrat/Montserrat-Bold.ttf
+        - asset: assets/fonts/GoogleSans/GoogleSans-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/GoogleSans/GoogleSans-Bold.ttf
           weight: 700
-        - asset: assets/fonts/Montserrat/Montserrat-ExtraBold.ttf
-          weight: 800
-        - asset: assets/fonts/Montserrat/Montserrat-Black.ttf
-          weight: 900
+        - asset: assets/fonts/GoogleSans/GoogleSans-BoldItalic.ttf
+          weight: 700
+          style: italic
+    # Mono — Open Design `--font-mono` (cover codes, block labels).
+    - family: SpaceMono
+      fonts:
+        - asset: assets/fonts/SpaceMono/SpaceMono-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/SpaceMono/SpaceMono-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/SpaceMono/SpaceMono-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/SpaceMono/SpaceMono-BoldItalic.ttf
+          weight: 700
+          style: italic

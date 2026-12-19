@@ -12,12 +12,14 @@ enum InAppNotificationType {
 
 /// One banner. [message] is a [String] or a [Widget].
 ///
+/// Optional [title] matches the Open Design `.inapp-note` title/body pair.
 /// [id] hashes the message, type, and flags, so equal content shares an id.
 /// [fromFailure] always uses the warning tone. [isIgnored] makes the provider
 /// drop the item.
 final class InAppNotificationData {
   final int id;
   final Object message;
+  final String? title;
   final InAppNotificationType type;
   final bool isImportant;
   final bool isIgnored;
@@ -25,6 +27,7 @@ final class InAppNotificationData {
   const InAppNotificationData({
     required this.id,
     required this.message,
+    this.title,
     required this.type,
     this.isImportant = false,
     this.isIgnored = false,
@@ -48,12 +51,14 @@ final class InAppNotificationData {
 
   factory InAppNotificationData.warning({
     required Object message,
+    String? title,
     bool isImportant = false,
     bool isIgnored = false,
   }) {
     final type = InAppNotificationType.warning;
     return InAppNotificationData(
-      id: Object.hash(message, type, isImportant, isIgnored),
+      id: Object.hash(title, message, type, isImportant, isIgnored),
+      title: title,
       message: message,
       type: type,
       isImportant: isImportant,
@@ -63,12 +68,14 @@ final class InAppNotificationData {
 
   factory InAppNotificationData.success({
     required Object message,
+    String? title,
     bool isImportant = false,
     bool isIgnored = false,
   }) {
     final type = InAppNotificationType.success;
     return InAppNotificationData(
-      id: Object.hash(message, type, isImportant, isIgnored),
+      id: Object.hash(title, message, type, isImportant, isIgnored),
+      title: title,
       message: message,
       type: type,
       isImportant: isImportant,
@@ -78,12 +85,14 @@ final class InAppNotificationData {
 
   factory InAppNotificationData.info({
     required Object message,
+    String? title,
     bool isImportant = false,
     bool isIgnored = false,
   }) {
     final type = InAppNotificationType.info;
     return InAppNotificationData(
-      id: Object.hash(message, type, isImportant, isIgnored),
+      id: Object.hash(title, message, type, isImportant, isIgnored),
+      title: title,
       message: message,
       type: type,
       isImportant: isImportant,
@@ -92,6 +101,11 @@ final class InAppNotificationData {
   }
 
   bool isEqual(InAppNotificationData? compare) {
-    return id == compare?.id && message == compare?.message && type == compare?.type && isImportant == compare?.isImportant && isIgnored == compare?.isIgnored;
+    return id == compare?.id &&
+        title == compare?.title &&
+        message == compare?.message &&
+        type == compare?.type &&
+        isImportant == compare?.isImportant &&
+        isIgnored == compare?.isIgnored;
   }
 }

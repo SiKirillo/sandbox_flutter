@@ -6,6 +6,9 @@ part of '../common.dart';
 /// keeps its own selection and copies [value] in when the parent changes.
 /// [isDisabled] blocks opening. [valueFormatter] turns a non-string item into
 /// the closed-field label.
+///
+/// Opens with [showMenu] so it works inside [LookupBoundary] trees where
+/// DropdownButton2 cannot find a Material ancestor.
 class CustomDropdownMenu<T> extends StatefulWidget {
   final List<T> items;
   final T? value;
@@ -35,46 +38,35 @@ class CustomDropdownMenu<T> extends StatefulWidget {
 
 class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
   bool _isExpanded = false;
-  late final ValueNotifier<T?> _selectedValue;
+  late T? _selectedValue;
+  final _buttonKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
-    _selectedValue = ValueNotifier<T?>(widget.value);
+    _selectedValue = widget.value;
   }
 
   @override
   void didUpdateWidget(covariant CustomDropdownMenu<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.value != _selectedValue.value) {
-      _selectedValue.value = widget.value;
+    if (widget.value != _selectedValue) {
+      _selectedValue = widget.value;
     }
   }
 
-  @override
-  void dispose() {
-    _selectedValue.dispose();
-    super.dispose();
-  }
-
   void _onChangedHandler(T? value) {
-    _selectedValue.value = value;
-    if (widget.onChanged == null) return;
-    widget.onChanged!(value);
-  }
-
-  void _onMenuStateHandler(bool value) {
-    if (_isExpanded == value) return;
     setState(() {
-      _isExpanded = value;
+      _selectedValue = value;
+      _isExpanded = false;
     });
+    widget.onChanged?.call(value);
   }
 
   String _valueToStringFormatter(T? value) {
     if (widget.valueFormatter != null && value != null) {
       return widget.valueFormatter!(value);
     }
-
     return value.toString();
   }
 
@@ -86,185 +78,182 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
   }
 
   Color _getBorderColor() {
-    /// On disabled
     if (widget.isDisabled) {
       return PaletteColors.dropdownBorder();
     }
-
-    /// On error
     if (widget.errorText != null) {
       return PaletteColors.dropdownBorderError();
     }
-
-    /// On focused
     if (_isExpanded) {
       return PaletteColors.dropdownBorderFocused();
     }
-
-    /// Default
     return PaletteColors.dropdownBorder();
   }
 
   Color _getIconColor() {
-    /// On disabled
     if (widget.isDisabled) {
       return PaletteColors.dropdownIconDisable();
     }
-
     return PaletteColors.dropdownIconActive();
   }
 
   TextStyle _getTextStyle() {
-    final baseStyle = Theme.of(context).inputDecorationTheme.labelStyle ?? Theme.of(context).textTheme.bodyLarge ?? const TextStyle();
-    final textStyle = baseStyle.copyWith(
+    final textStyle = TextTypography.regular16().copyWith(
       color: PaletteColors.dropdownText(),
       decorationThickness: 0.0,
     );
 
-    /// On disabled
     if (widget.isDisabled) {
-      return textStyle.copyWith(
-        color: PaletteColors.dropdownTextDisable(),
-      );
+      return textStyle.copyWith(color: PaletteColors.dropdownTextDisable());
     }
 
-    /// On empty value
-    if (widget.value == null) {
-      return textStyle.copyWith(
-        color: PaletteColors.dropdownTextHint(),
-      );
+    if (_selectedValue == null) {
+      return textStyle.copyWith(color: PaletteColors.dropdownTextHint());
     }
 
     return textStyle;
   }
 
-  BoxDecoration _getButtonDecoration(BuildContext context) {
-    return widget.options.decoration ?? BoxDecoration(
-      color: PaletteColors.dropdownBG(),
-      border: Border.all(
-        width: 1.0,
-        color: _getBorderColor(),
-      ),
-      borderRadius: widget.options.borderRadius,
-    );
+  BoxDecoration _getButtonDecoration() {
+    return widget.options.decoration ??
+        BoxDecoration(
+          color: PaletteColors.dropdownBG(),
+          border: Border.all(width: 1.0, color: _getBorderColor()),
+          borderRadius: widget.options.borderRadius,
+        );
   }
 
-  BoxDecoration _getDropdownDecoration(BuildContext context) {
-    return widget.options.dropdownDecoration ?? BoxDecoration(
-      color: PaletteColors.dropdownItemBG(),
-      borderRadius: widget.options.dropdownBorderRadius,
-      boxShadow: [
-        BoxShadow(
-          color: Color(0xFF000000).withValues(alpha: 0.12),
-          offset: Offset(0.0, 8.0),
-          blurRadius: 12.0,
-        ),
-      ],
+  Future<void> _openMenu() async {
+    if (widget.isDisabled || widget.items.isEmpty) {
+      return;
+    }
+
+    final box = _buttonKey.currentContext?.findRenderObject() as RenderBox?;
+    final overlay =
+        Overlay.of(context).context.findRenderObject() as RenderBox?;
+    if (box == null || overlay == null) {
+      return;
+    }
+
+    final buttonOffset = box.localToGlobal(Offset.zero, ancestor: overlay);
+    final buttonSize = box.size;
+    final position = RelativeRect.fromLTRB(
+      buttonOffset.dx,
+      buttonOffset.dy + buttonSize.height + 6.0,
+      overlay.size.width - buttonOffset.dx - buttonSize.width,
+      overlay.size.height - buttonOffset.dy - buttonSize.height - 6.0,
     );
+
+    setState(() => _isExpanded = true);
+
+    final selected = await showMenu<T>(
+      context: context,
+      position: position,
+      color: PaletteColors.dropdownItemBG(),
+      elevation: 8.0,
+      shape: RoundedRectangleBorder(
+        borderRadius: widget.options.dropdownBorderRadius,
+        side: BorderSide(color: PaletteColors.dropdownBorder()),
+      ),
+      constraints: BoxConstraints(
+        minWidth: buttonSize.width,
+        maxWidth: buttonSize.width,
+      ),
+      items: widget.items.map((item) {
+        final isSelected = item == _selectedValue;
+        return PopupMenuItem<T>(
+          value: item,
+          height: widget.options.itemHeight,
+          padding: widget.options.itemPadding,
+          child: CustomText(
+            text: _itemToDisplayString(item),
+            style: TextTypography.regular16().copyWith(
+              color: isSelected
+                  ? PaletteColors.accentSoft()
+                  : PaletteColors.dropdownText(),
+            ),
+          ),
+        );
+      }).toList(),
+    );
+
+    if (!mounted) {
+      return;
+    }
+
+    setState(() => _isExpanded = false);
+    if (selected != null) {
+      _onChangedHandler(selected);
+    }
   }
 
   Widget _buildErrorWidget() {
-    return Container(
-      alignment: Alignment.centerLeft,
-      padding: EdgeInsets.symmetric(
-        vertical: 10.0,
-        horizontal: 12.0,
+    return CustomText(
+      text: widget.errorText!,
+      style: TextTypography.regular12().copyWith(
+        height: 1.35,
+        color: PaletteColors.textFieldError(),
       ),
-      decoration: BoxDecoration(
-        color: PaletteColors.textFieldTextErrorBG(),
-        borderRadius: BorderRadius.all(Radius.circular(6.0)),
-      ),
-      child: AnimatedDefaultTextStyle(
-        duration: Duration.zero,
-        style: (Theme.of(context).inputDecorationTheme.errorStyle ?? const TextStyle()).copyWith(
-          fontSize: 11.0,
-          fontWeight: FontWeight.w500,
-          height: 14.0 / 11.0,
-          color: PaletteColors.inAppToastText(),
-        ),
-        child: CustomText(
-          text: widget.errorText!,
-          maxLines: Theme.of(context).inputDecorationTheme.errorMaxLines,
-          isVerticalCentered: false,
-        ),
-      ),
+      maxLines: 2,
+      isVerticalCentered: false,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final buttonDecoration = _getButtonDecoration(context);
+    final buttonDecoration = _getButtonDecoration();
+
     return AbsorbPointer(
       absorbing: widget.isDisabled,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          DropdownButtonHideUnderline(
-            child: DropdownButton2<T>(
-              valueListenable: _selectedValue,
-              items: widget.items.map((item) {
-                return DropdownItem<T>(
-                  value: item,
-                  height: widget.options.itemHeight,
-                  alignment: Alignment.centerLeft,
-                  child: CustomText(
-                    text: _itemToDisplayString(item),
-                    style: Theme.of(context).inputDecorationTheme.hintStyle,
-                  ),
-                );
-              }).toList(),
-              onChanged: _onChangedHandler,
-              onMenuStateChange: _onMenuStateHandler,
-              customButton: Container(
-                height: widget.options.height,
-                width: widget.options.width,
-                padding: widget.options.padding,
+          Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              key: _buttonKey,
+              onTap: _openMenu,
+              borderRadius: widget.options.borderRadius is BorderRadius
+                  ? widget.options.borderRadius as BorderRadius
+                  : BorderRadius.circular(12.0),
+              child: Ink(
                 decoration: buttonDecoration,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: CustomText(
-                        text: widget.value != null
-                            ? _valueToStringFormatter(widget.value)
-                            : (widget.hintText ?? ''),
-                        style: _getTextStyle(),
-                        isVerticalCentered: false,
+                child: Container(
+                  height: widget.options.height,
+                  width: widget.isExpanded
+                      ? double.maxFinite
+                      : widget.options.width,
+                  padding: widget.options.padding,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CustomText(
+                          text: _selectedValue != null
+                              ? _valueToStringFormatter(_selectedValue)
+                              : (widget.hintText ?? ''),
+                          style: _getTextStyle(),
+                          isVerticalCentered: false,
+                        ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 8.0,
-                    ),
-                    SvgPicture.asset(
-                      ImageConstants.chevronDown,
-                      height: 16.0,
-                      width: 16.0,
-                      colorFilter: ColorFilter.mode(_getIconColor(), BlendMode.srcIn),
-                    ),
-                  ],
+                      SizedBox(width: 8.0),
+                      SvgPicture.asset(
+                        ImageConstants.chevronDown,
+                        height: 16.0,
+                        width: 16.0,
+                        colorFilter: ColorFilter.mode(
+                          _getIconColor(),
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              buttonStyleData: ButtonStyleData(
-                decoration: buttonDecoration,
-              ),
-              dropdownStyleData: DropdownStyleData(
-                width: widget.options.width,
-                padding: widget.options.dropdownPadding,
-                decoration: _getDropdownDecoration(context),
-                elevation: 0,
-              ),
-              menuItemStyleData: MenuItemStyleData(
-                padding: widget.options.itemPadding,
-                overlayColor: WidgetStateProperty.all(widget.options.splashColor),
-              ),
-              alignment: Alignment.centerLeft,
-              isExpanded: widget.isExpanded,
-              isDense: true,
             ),
           ),
           if (widget.errorText != null && !widget.isDisabled) ...[
-            SizedBox(
-              height: 6.0,
-            ),
+            SizedBox(height: 6.0),
             _buildErrorWidget(),
           ],
         ],
@@ -293,13 +282,13 @@ class CustomDropdownOptions {
 
   const CustomDropdownOptions({
     this.height = 56.0,
-    this.itemHeight = 56.0,
+    this.itemHeight = 44.0,
     this.width,
     this.padding = const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 12.0),
     this.dropdownPadding = const EdgeInsets.fromLTRB(0.0, 6.0, 0.0, 6.0),
-    this.itemPadding = const EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 12.0),
-    this.borderRadius = const BorderRadius.all(Radius.circular(8.0)),
-    this.dropdownBorderRadius = const BorderRadius.all(Radius.circular(8.0)),
+    this.itemPadding = const EdgeInsets.fromLTRB(10.0, 0.0, 10.0, 0.0),
+    this.borderRadius = const BorderRadius.all(Radius.circular(12.0)),
+    this.dropdownBorderRadius = const BorderRadius.all(Radius.circular(12.0)),
     this.decoration,
     this.dropdownDecoration,
     this.splashColor,

@@ -10,10 +10,12 @@ class SizeConstants {
   static const defaultButtonHeight = 56.0;
   static const defaultButtonIconSize = 24.0;
   static const defaultAppBarSize = 64.0;
-  static const defaultNavigationBarSize = 58.0;
-  static const defaultTextInputPadding = EdgeInsets.fromLTRB(16.0, 19.0, 16.0, 19.0);
+  /// Mockup tab row is 52 px before the home-indicator inset.
+  static const defaultNavigationBarSize = 52.0;
+  /// Mockup fields are 48 px tall with 12 px horizontal inset.
+  static const defaultTextInputPadding = EdgeInsets.fromLTRB(12.0, 14.0, 12.0, 14.0);
   static const defaultTextInputOtpPadding = EdgeInsets.fromLTRB(16.0, 23.0, 12.0, 15.0);
-  static const defaultTextInputSearchPadding = EdgeInsets.fromLTRB(16.0, 15.0, 16.0, 15.0);
+  static const defaultTextInputSearchPadding = EdgeInsets.fromLTRB(12.0, 14.0, 12.0, 14.0);
 
   static const defaultSmallDeviceSize = 375.0;
   static const defaultTabletDeviceSize = 540.0;

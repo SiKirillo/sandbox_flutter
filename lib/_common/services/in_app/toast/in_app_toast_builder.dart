@@ -175,8 +175,9 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
     if (_toast?.label is String) {
       return CustomText(
         text: _toast!.label as String,
-        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-          fontWeight: FontWeight.w700,
+        style: TextTypography.medium12().copyWith(
+          fontWeight: FontWeight.w500,
+          height: 1.4,
           color: PaletteColors.inAppToastText(),
         ),
         maxLines: 3,
@@ -192,11 +193,9 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
     if (_toast?.description is String) {
       return CustomText(
         text: _toast!.description as String,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          fontSize: 11.0,
-          fontWeight: FontWeight.w500,
-          height: 14.0 / 11.0,
-          color: PaletteColors.inAppToastText(),
+        style: TextTypography.medium12().copyWith(
+          height: 1.4,
+          color: PaletteColors.textSoft(),
         ),
         maxLines: 3,
         isVerticalCentered: false,
@@ -216,62 +215,35 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
       return SizedBox();
     }
 
-    final isCustom = _toast?.label != null || _toast?.actionText != null;
-    if (isCustom) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SvgPicture.asset(
-            ImageConstants.alertTriangle,
-            height: 16.0,
-            width: 16.0,
-          ),
-          SizedBox(width: 8.0),
-          Flexible(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (_toast?.label != null) ...[
-                  _buildLabelWidget(context),
-                  SizedBox(height: 8.0),
-                ],
-                _buildDescriptionWidget(context),
-                if (_toast?.actionText != null) ...[
-                  SizedBox(height: 16.0),
-                  CustomButton(
-                    content: _toast!.actionText!,
-                    onTap: () {
-                      if (_toast?.onAction != null) {
-                        _toast!.onAction!();
-                      }
-                    },
-                    isExpanded: false,
-                    options: const CustomButtonOptions(
-                      height: 32.0,
-                      padding: EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                      variant: CustomButtonVariant.warning,
-                    ),
-                  ),
-                ],
-              ],
+    // Mockup toast is plain text; keep optional title/action without the old
+    // warning-icon chrome.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (_toast?.label != null) ...[
+          _buildLabelWidget(context),
+          if (_toast?.description != null) SizedBox(height: 2.0),
+        ],
+        if (_toast?.description != null) _buildDescriptionWidget(context),
+        if (_toast?.actionText != null) ...[
+          SizedBox(height: 12.0),
+          CustomButton(
+            content: _toast!.actionText!,
+            onTap: () {
+              if (_toast?.onAction != null) {
+                _toast!.onAction!();
+              }
+            },
+            isExpanded: false,
+            options: const CustomButtonOptions(
+              height: 32.0,
+              padding: EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+              borderRadius: BorderRadius.all(Radius.circular(8.0)),
+              variant: CustomButtonVariant.secondary,
             ),
           ),
         ],
-      );
-    }
-
-    return Row(
-      children: [
-        SvgPicture.asset(
-          ImageConstants.alertTriangle,
-          height: 16.0,
-          width: 16.0,
-        ),
-        SizedBox(width: 8.0),
-        Flexible(
-          child: _buildDescriptionWidget(context),
-        ),
       ],
     );
   }
@@ -292,10 +264,18 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
               child: Transform.scale(
                 scaleY: _animationController.value,
                 child: Container(
-                  padding: EdgeInsets.all(12.0),
+                  // Mockup `.toast`: inset 14, radius 6, border-soft, 12/500.
+                  margin: const EdgeInsets.symmetric(horizontal: 14.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 13.0,
+                    vertical: 11.0,
+                  ),
                   decoration: BoxDecoration(
                     color: PaletteColors.inAppToastBG(),
-                    borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                    borderRadius: const BorderRadius.all(Radius.circular(6.0)),
+                    border: Border.all(
+                      color: PaletteColors.buttonBorderAlternative(),
+                    ),
                   ),
                   child: _buildToastWidget(context),
                 ),

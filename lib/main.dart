@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart' ;
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' as material_ui;
 import 'package:provider/provider.dart';
@@ -166,8 +167,12 @@ Future<void> _init() async {
   EasyLocalization.logger.enableBuildModes = [];
   await locator<LocaleProvider>().init();
 
-  /// Init theme (needs prefs from above)
-  await locator<ThemeProvider>().init();
+  /// Init theme (needs prefs from above). Dark matches the product-shell mockup.
+  // Product-shell mockup is dark-only — force dark even if prefs say light.
+  await locator<ThemeProvider>().init(defaultMode: ThemeMode.dark);
+  if (locator<ThemeProvider>().mode != ThemeMode.dark) {
+    await locator<ThemeProvider>().setMode(ThemeMode.dark);
+  }
 
   /// Init navigation
   GoRouter.optionURLReflectsImperativeAPIs = true;
@@ -213,11 +218,16 @@ class FlutterApp extends StatelessWidget {
           return MaterialApp.router(
             title: EnvironmentConstants.appName,
             debugShowCheckedModeBanner: false,
-            theme: ThemeConstants.light,
+            // Product-shell mockup is dark — both slots point at the dark theme
+            // so Material brightness stays aligned with [PaletteColors].
+            theme: ThemeConstants.dark,
             darkTheme: ThemeConstants.dark,
-            themeMode: theme.mode,
+            themeMode: ThemeMode.dark,
             localizationsDelegates: [
               EasyLocalization.of(context)!.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
               ...material_ui.GlobalMaterialLocalizations.delegates,
             ],
             supportedLocales: context.supportedLocales,
@@ -264,14 +274,16 @@ class FlutterApp extends StatelessWidget {
                               SafeArea(
                                 child: InAppNotificationBuilder(),
                               ),
+                              // Mockup toast sits above the tab bar (`bottom: 70`).
                               Positioned(
-                                top: 0.0,
-                                left: 16.0,
-                                right: 16.0,
-                                child: SafeArea(
-                                  child: InAppToastBuilder(
-                                    key: ValueKey('demo-gallery-toast'),
-                                  ),
+                                left: 0.0,
+                                right: 0.0,
+                                bottom:
+                                    SizeConstants.defaultNavigationBarSize +
+                                    MediaQuery.viewPaddingOf(context).bottom +
+                                    18.0,
+                                child: InAppToastBuilder(
+                                  key: ValueKey('app-toast'),
                                 ),
                               ),
                               if (locator<DeviceService>().getFlavorMode() != FlavorMode.prod)

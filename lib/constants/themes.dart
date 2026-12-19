@@ -160,36 +160,56 @@ final class ThemeConstants {
       errorMaxLines: 3,
       helperMaxLines: 3,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(16.0)),
+        borderRadius: BorderRadius.all(Radius.circular(12.0)),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(16.0)),
+        borderRadius: BorderRadius.all(Radius.circular(12.0)),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(16.0)),
+        borderRadius: BorderRadius.all(Radius.circular(12.0)),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(16.0)),
+        borderRadius: BorderRadius.all(Radius.circular(12.0)),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(16.0)),
+        borderRadius: BorderRadius.all(Radius.circular(12.0)),
       ),
       disabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(16.0)),
+        borderRadius: BorderRadius.all(Radius.circular(12.0)),
       ),
     );
   }
 }
 
-/// Montserrat styles named `{weight}{fontSize}`.
+/// Google Sans styles named `{weight}{fontSize}`.
 ///
 /// Size and weight come from here. A feature does not invent a `fontSize`
 /// on a [TextStyle]; it copies one of these styles and overrides color.
+/// Micro / mono chrome (block labels, cover codes) uses [mono].
 abstract final class TextTypography {
   static bool get _isDark => locator<ThemeProvider>().isDark;
-  static const _fontFamily = 'Montserrat';
+  static const _fontFamily = 'GoogleSans';
+  static const _fontFamilyMono = 'SpaceMono';
 
   static Color get _primary => _isDark ? PaletteColors.dark.white : PaletteColors.light.black;
+
+  /// Open Design `--font-mono` for block labels and cover codes.
+  static TextStyle mono({
+    double fontSize = 9.0,
+    FontWeight fontWeight = FontWeight.w500,
+    double? height,
+    double letterSpacing = 0.12 * 9.0,
+    Color? color,
+  }) {
+    return TextStyle(
+      fontFamily: _fontFamilyMono,
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      height: height ?? 1.2,
+      letterSpacing: letterSpacing,
+      color: color ?? _primary,
+    );
+  }
 
   /// Semi-bold — screen titles, section headers
   static TextStyle semiBold40() => TextStyle(

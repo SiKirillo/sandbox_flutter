@@ -21,10 +21,23 @@ final class PaletteColors {
   static Color dialogShadow() => _isDark ? dark.white125 : light.black125;
 
   /// Nav bar
-  static Color navBar() => _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+  static Color navBar() =>
+      _isDark ? dark.darkAlternative : light.scaffoldAlternative;
   static Color navBarShadow() => _isDark ? dark.white25 : light.black25;
   static Color navBarItemDisabled() => _isDark ? dark.gray : light.gray;
   static Color navBarItemActive() => _isDark ? dark.green : light.green;
+
+  /// Elevated tiles / module cards (not the tab bar).
+  static Color elevatedSurface() =>
+      _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+  static Color moduleCover() =>
+      _isDark ? dark.moduleCover : light.moduleCover;
+  static Color moduleCoverActive() =>
+      _isDark ? dark.moduleCoverActive : light.moduleCoverActive;
+  static Color moduleSelected() =>
+      _isDark ? dark.moduleSelected : light.moduleSelected;
+  static Color accentSoft() =>
+      _isDark ? dark.accentSoft : light.accentSoft;
 
   /// Text
   static Color text() => _isDark ? dark.white : light.black;
@@ -47,13 +60,17 @@ final class PaletteColors {
       case CustomButtonVariant.primary:
         return isDark ? dark.green : light.green;
       case CustomButtonVariant.secondary:
-        return isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+        return isDark ? dark.controlSecondary : light.controlSecondary;
       case CustomButtonVariant.warning:
-        return isDark ? dark.red : light.red;
+        // Mockup `--warn` gold; white/red-on-red made the label disappear.
+        return isDark ? dark.orange : light.orange;
     }
   }
 
-  static Color buttonContent(CustomButtonVariant variant, {Brightness? brightness}) {
+  static Color buttonContent(
+    CustomButtonVariant variant, {
+    Brightness? brightness,
+  }) {
     final isDark = brightness != null ? brightness == Brightness.dark : _isDark;
     switch (variant) {
       case CustomButtonVariant.primary:
@@ -61,12 +78,14 @@ final class PaletteColors {
       case CustomButtonVariant.secondary:
         return isDark ? dark.white : light.black;
       case CustomButtonVariant.warning:
-        return isDark ? dark.red : light.red;
+        return isDark ? dark.darkAlternative : light.black;
     }
   }
 
-  static Color buttonBorder() => _isDark ? dark.strokeAlternative : light.stroke;
-  static Color buttonBorderAlternative() => _isDark ? dark.stroke : light.strokeAlternative;
+  static Color buttonBorder() =>
+      _isDark ? dark.strokeAlternative : light.stroke;
+  static Color buttonBorderAlternative() =>
+      _isDark ? dark.stroke : light.strokeAlternative;
   static Color buttonWarning() => _isDark ? dark.red : light.red;
 
   /// Indicator
@@ -74,10 +93,12 @@ final class PaletteColors {
   static Color pageIndicatorActive() => _isDark ? dark.green : light.green;
   static Color progressIndicator() => _isDark ? dark.green : light.green;
   static Color progressIndicatorBG() => _isDark ? dark.dialog : light.dialog;
-  static Color progressIndicatorShadow() => _isDark ? dark.white125 : light.black125;
+  static Color progressIndicatorShadow() =>
+      _isDark ? dark.white125 : light.black125;
 
-  /// Text field
-  static Color textField() => _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+  /// Text field — mockup uses surface-warm (`darkAlternative`) on dark.
+  static Color textField() =>
+      _isDark ? dark.darkAlternative : light.scaffoldAlternative;
   static Color textFieldCursor() => _isDark ? dark.green : light.green;
   static Color textFieldRequired() => _isDark ? dark.red : light.red;
   static Color textFieldError() => _isDark ? dark.red : light.red;
@@ -115,8 +136,12 @@ final class PaletteColors {
     }
   }
 
-  static Color notificationCounter(bool onMainScreen, bool onNotificationScreen) {
-    if (onMainScreen && !onNotificationScreen) return _isDark ? dark.white : light.white;
+  static Color notificationCounter(
+    bool onMainScreen,
+    bool onNotificationScreen,
+  ) {
+    if (onMainScreen && !onNotificationScreen)
+      return _isDark ? dark.white : light.white;
     if (onNotificationScreen) return _isDark ? dark.dialog : light.dialog;
     return _isDark ? dark.dialog : light.dialog;
   }
@@ -139,10 +164,12 @@ final class PaletteColors {
 
   /// Home appbar
   static Color homeAppbarText() => _isDark ? dark.white : light.white;
-  static Color homeAppbarTextAlternative() => _isDark ? dark.black : light.black;
+  static Color homeAppbarTextAlternative() =>
+      _isDark ? dark.black : light.black;
 
   /// Card
-  static Color card() => _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+  static Color card() =>
+      _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
 
   /// Scanner
   static Color scannerBG() => _isDark ? dark.black50 : light.black50;
@@ -151,12 +178,18 @@ final class PaletteColors {
   static Color scannerButtonContent() => _isDark ? dark.black : light.black;
 
   /// Reminders
-  static Color remindersGreen() => _isDark ? dark.remindersGreen : light.remindersGreen;
-  static Color remindersBlue() => _isDark ? dark.remindersBlue : light.remindersBlue;
-  static Color remindersDarkGreen() => _isDark ? dark.remindersDarkGreen : light.remindersDarkGreen;
-  static Color remindersOrange() => _isDark ? dark.remindersOrange : light.remindersOrange;
-  static Color remindersPurple() => _isDark ? dark.remindersPurple : light.remindersPurple;
-  static Color remindersRed() => _isDark ? dark.remindersRed : light.remindersRed;
+  static Color remindersGreen() =>
+      _isDark ? dark.remindersGreen : light.remindersGreen;
+  static Color remindersBlue() =>
+      _isDark ? dark.remindersBlue : light.remindersBlue;
+  static Color remindersDarkGreen() =>
+      _isDark ? dark.remindersDarkGreen : light.remindersDarkGreen;
+  static Color remindersOrange() =>
+      _isDark ? dark.remindersOrange : light.remindersOrange;
+  static Color remindersPurple() =>
+      _isDark ? dark.remindersPurple : light.remindersPurple;
+  static Color remindersRed() =>
+      _isDark ? dark.remindersRed : light.remindersRed;
 
   // ---------------------------------------------------------------------------
   // Sandbox-only API — no HF equivalent → transparent (previous color in comment)
@@ -210,17 +243,18 @@ final class PaletteColors {
   /// was: Color(0xFF000000).withValues(alpha: 0.1)
   static Color appBarDivider() => transparent();
 
-  /// was: white→Color(0xFFFFFFFF), blue→Color(0xFF1245A5)
-  static Color navigationBarBG(CustomNavigationBarType type) => transparent();
+  /// Bar surface. [type] is kept for the existing call sites; both roles share [navBar].
+  static Color navigationBarBG(CustomNavigationBarType type) => navBar();
 
   /// was: Color(0xFF4D4D4D).withValues(alpha: 0.5)
   static Color navigationBarShadow() => transparent();
 
-  /// was: white→Color(0xFF1245A5), blue→Color(0xFFFFFFFF)
-  static Color navigationBarActive(CustomNavigationBarType type) => transparent();
+  /// Selected icon and label. High contrast against [navigationBarBG], not a fill.
+  static Color navigationBarActive(CustomNavigationBarType type) => text();
 
-  /// was: white→Color(0xFFCACACA), blue→Color(0xFFFFFFFF).withValues(alpha: 0.5)
-  static Color navigationBarDisable(CustomNavigationBarType type) => transparent();
+  /// Idle icon and label.
+  static Color navigationBarDisable(CustomNavigationBarType type) =>
+      navBarItemDisabled();
 
   /// was: Color(0xFFFCFCFC)
   static Color textGrey() => transparent();
@@ -304,7 +338,11 @@ final class PaletteColors {
   static Color buttonSmallContent(CustomButtonType type) => transparent();
 
   /// was: Color(0xFF0C3480)
-  static Color buttonHyperlink() => textGreen();
+  /// Mockup `.link-btn` uses accent-soft + soft underline.
+  static Color buttonHyperlink() => accentSoft();
+
+  static Color buttonHyperlinkUnderline() =>
+      accentSoft().withValues(alpha: 0.35);
 
   /// was: Color(0xFFFFFFFF)
   static Color buttonContentWhite() => transparent();
@@ -325,10 +363,10 @@ final class PaletteColors {
   static Color switchInactiveBG() => buttonBorder();
 
   /// was: Color(0xFFFFFFFF)
-  static Color switchActiveThumb() => scaffold();
+  static Color switchActiveThumb() => textWhite();
 
   /// was: Color(0xFFFFFFFF)
-  static Color switchInactiveThumb() => scaffold();
+  static Color switchInactiveThumb() => textWhite();
 
   /// was: Color(0xFF333333)
   static Color popupMenuBG() => transparent();
@@ -345,35 +383,38 @@ final class PaletteColors {
   /// was: appbar→Color(0xFFFFFFFF), card→Color(0xFF1A1A1A)
   static Color popupMenuIcon(CustomPopupMenuType type) => transparent();
 
-  /// was: Color(0xFFF9F9F9)
-  static Color dropdownBG() => transparent();
+  /// Mockup dropdown field = surface-warm + border-soft.
+  static Color dropdownBG() => textField();
 
-  /// was: Color(0xFFFFFFFF)
-  static Color dropdownItemBG() => transparent();
+  static Color dropdownItemBG() =>
+      _isDark ? dark.dropdownMenuBg : light.dropdownMenuBg;
 
-  /// was: Color(0xFFE0E0E0)
-  static Color dropdownBorder() => transparent();
+  static Color dropdownBorder() => buttonBorderAlternative();
 
-  /// was: Color(0xFF00B0EB)
-  static Color dropdownBorderFocused() => transparent();
+  static Color dropdownBorderFocused() => textFieldFocused();
 
-  /// was: Color(0xFFF13545)
-  static Color dropdownBorderError() => transparent();
+  static Color dropdownBorderError() => textFieldError();
 
-  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.86)
-  static Color dropdownIconActive() => transparent();
+  static Color dropdownIconActive() => textGray();
 
-  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.4)
-  static Color dropdownIconDisable() => transparent();
+  static Color dropdownIconDisable() => textFieldTextHint();
 
-  /// was: Color(0xFF4D4D4D)
-  static Color dropdownText() => transparent();
+  static Color dropdownText() => text();
 
-  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.4)
-  static Color dropdownTextDisable() => transparent();
+  static Color dropdownTextDisable() => textGray();
 
-  /// was: Color(0xFF4D4D4D).withValues(alpha: 0.86)
-  static Color dropdownTextHint() => transparent();
+  static Color dropdownTextHint() => textGray();
+
+  static Color noticeBg() => _isDark ? dark.noticeBg : light.noticeBg;
+
+  static Color noticeBorder() =>
+      _isDark ? dark.noticeBorder : light.noticeBorder;
+
+  static Color toastBg() => _isDark ? dark.toastBg : light.toastBg;
+
+  static Color successMark() => _isDark ? dark.success : light.success;
+
+  static Color textSoft() => _isDark ? dark.soft : light.soft;
 
   /// was: Color(0xFF5673AA) — alias of pageIndicatorDisabled HF API
   static Color pageIndicatorDisable() => pageIndicatorDisabled();
@@ -417,17 +458,15 @@ final class PaletteColors {
   /// was: Color(0xFFD1D5DB).withValues(alpha: 0.3)
   static Color cardBorder() => transparent();
 
-  /// was: Color(0xFFF13545).withValues(alpha: 0.08)
-  static Color inAppToastBG() => navBar();
+  /// Mockup `.toast` background `#111214`.
+  static Color inAppToastBG() => toastBg();
 
-  /// was: Color(0xFFF13545)
   static Color inAppToastText() => text();
 
-  /// was: Color(0xFF000000).withValues(alpha: 0.8)
-  static Color inAppNotificationBG() => text();
+  /// Mockup `.inapp-note` background `#1a1c2b`.
+  static Color inAppNotificationBG() => noticeBg();
 
-  /// was: Color(0xFFFFFFFF)
-  static Color inAppNotificationText() => scaffold();
+  static Color inAppNotificationText() => text();
 
   /// was: Color(0xFF000000) — prefer [scannerBG]
   static Color cameraBG() => transparent();

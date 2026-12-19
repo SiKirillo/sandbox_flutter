@@ -10,7 +10,7 @@ Project map for developers and AI coding assistants.
 - API placeholder: `EnvironmentConstants.appAPI` in `lib/constants/environment.dart` (not a real backend)
 - Flutter **3.47.9** · Dart SDK `>=3.13.0 <4.0.0`
 - Version format in `pubspec.yaml`: name `AA.BB.CC`, code `+AABBCCVV` (current `1.0.0+1000001`)
-- Material 3, font Montserrat (`assets/fonts/Montserrat/`)
+- Material 3, fonts Google Sans (body/display) + Space Mono (labels/codes) under `assets/fonts/`
 - Phone is portrait-only; tablet also allows landscape (`DeviceService.orientations` in `ScreenBuilder`)
 - No git submodules. Firebase init in `main.dart` is commented out — do not assume Crashlytics, Remote Config, or FCM are live
 - Signing fingerprints in `EnvironmentConstants` are mocks. Replace them before a real release. Android release builds call `SigningCertificateService` after the first frame and `exit(0)` when the signature is invalid
@@ -44,11 +44,11 @@ Android/iOS have no Gradle product flavors. `FlavorMode` (`dev`, `stable`, `stag
 | `lib/constants/` | Theme, palette, sizes, router, environment, failures — parts of `common.dart` |
 | `lib/features/<feature>/` | Feature modules. Each has a `<feature>.dart` barrel |
 | `lib/features/screen_builder.dart` | Auth-status navigation — a part of `common.dart` |
-| `assets/` | Icons, Montserrat, translations |
-| `.opencode/skills/` | Design, layout, platform UI, and a11y skills for sessions started in this folder |
+| `assets/` | Icons, Google Sans / Space Mono, translations |
+| `.opencode/skills/` | Design, layout, platform UI, and a11y skills. Read them in every agent session; opencode loads them automatically, other sessions open the files by path |
 | `test/` | Small unit/widget tests (`demo_auth_repository_test`, `health_import_models_test`, `permission_result_test`, `widget_test`) |
 
-There is no `.cursor/rules/` directory. Conventions live here and in `.opencode/skills/`.
+There is no `.cursor/rules/` directory. Conventions live here and in `.opencode/skills/`. Agent workflow (skills, subagents, model routing) comes from the user's `custom-ai-settings` install. When this file and a generic skill disagree, this file wins for sandbox_flutter.
 
 ## Key Entry Points
 
@@ -111,6 +111,12 @@ Other routes (all `static const routePath` on the screen):
 
 `/onboarding`, `/login`, and `/home` disable swipe-back (`canSwipe: false`).
 
+## Design and mockups
+
+OpenDesign owns design and mockups for this project. Figma is not used: do not look for Figma files, a Figma MCP, or Figma plugin skills here.
+
+Read a mockup through the OpenDesign MCP while the OpenDesign app is running, or from exported PNG/HTML/PDF frames. If the MCP is unavailable, ask to start OpenDesign or export the frames. Do not read the OpenDesign app's internal files.
+
 ## Design system
 
 No hardcoded `Color`, font size, radius, or duration in `lib/features/**` or `lib/_common/widgets/**`.
@@ -134,7 +140,7 @@ Prefer the wrappers: `ScaffoldWrapper`, `CustomAppBar`, `CustomButton`, `CustomT
 
 `ThemeConstants` sets Android `ZoomPageTransitionsBuilder(allowEnterRouteSnapshotting: false)` on both light and dark. That works around a Material 3 ripple/snapshot bug. Do not remove it.
 
-`FlutterApp` forces `textScaler: TextScaler.linear(1.0)`. System text scaling is intentionally off. Do not "fix" that unless the task is to support Dynamic Type. A tap on the background unfocuses the keyboard.
+`FlutterApp` forces `textScaler: TextScaler.linear(1.0)`. Text scaling stays at 1. System text scaling and Dynamic Type are off. Do not raise the scaler, and do not lay out for 1.3× or 2.0× type. A tap on the background unfocuses the keyboard.
 
 Dialogs and sheets go through `InAppDialogsProvider` and `CustomActionDialog` (`PaletteColors.dialog()`, `surfaceTintColor` already transparent). Toasts: `InAppToastProvider`. Banners: `InAppNotificationProvider`. Full-screen blocking: `InAppOverlayProvider`.
 
@@ -142,7 +148,7 @@ Runtime permissions go through `PermissionService` (`permission_handler`). A new
 
 ## Skills in this repo
 
-`.opencode/skills/` — loaded by opencode sessions started in this folder. Restart the session after editing them.
+`.opencode/skills/` — project skills for sandbox_flutter. Opencode sessions started in this folder load them automatically. Other agent sessions read the files by path. Restart the session after editing them.
 
 | Skill | When |
 |-------|------|

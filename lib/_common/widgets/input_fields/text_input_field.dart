@@ -174,31 +174,19 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
   }
 
   TextStyle _getLabelTextStyle() {
-    final isLabelShown = widget.controller.text.isNotEmpty || _isFocused;
-    final textStyle = TextTypography.regular16().copyWith(
-      color: PaletteColors.textFieldText(),
+    // Mockup `.field label`: 12 / 600 / fg-2, above the control (not floating).
+    final textStyle = TextTypography.semiBold12().copyWith(
+      color: PaletteColors.text(),
+      letterSpacing: 0.01 * 12.0,
       decorationThickness: 0.0,
     );
 
-    /// On disabled
     if (widget.isDisabled) {
-      return textStyle.copyWith(
-        color: PaletteColors.textFieldTextHint(),
-      );
+      return textStyle.copyWith(color: PaletteColors.textFieldTextHint());
     }
 
-    /// On error
-    if (isLabelShown && widget.errorText != null) {
-      return textStyle.copyWith(
-        color: PaletteColors.textFieldError(),
-      );
-    }
-
-    /// On focused
-    if (isLabelShown && _isFocused) {
-      return textStyle.copyWith(
-        color: PaletteColors.textFieldFocused(),
-      );
+    if (widget.errorText != null) {
+      return textStyle.copyWith(color: PaletteColors.textFieldError());
     }
 
     return textStyle;
@@ -238,36 +226,41 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
 
   InputBorder _getBorderDecoration({bool isFocused = false, bool isDisabled = false}) {
     Color? color;
-    if (isDisabled) color ??= PaletteColors.textField();
+    if (isDisabled) color ??= PaletteColors.buttonBorderAlternative();
     if (widget.errorText != null) color ??= PaletteColors.textFieldError();
     if (isFocused) color ??= PaletteColors.textFieldFocused();
 
     return OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(16.0)),
+      borderRadius: BorderRadius.all(Radius.circular(12.0)),
       borderSide: BorderSide(
         width: 1.0,
-        color: color ?? PaletteColors.textField(),
+        // Mockup idle border is `--border-soft` (`stroke`).
+        color: color ?? PaletteColors.buttonBorderAlternative(),
       ),
     );
   }
 
-  Widget? _buildLabelWidget() {
+  Widget? _buildExternalLabelWidget() {
     if (widget.labelText == null) return null;
-    return CustomRichText(
-      span: TextSpan(
-        text: widget.labelText,
-        children: [
-          if (widget.isRequiredField)
-            TextSpan(
-              text: '*',
-              style: TextStyle(
-                height: 1.0,
-                color: widget.isDisabled
-                    ? PaletteColors.textFieldTextHint()
-                    : PaletteColors.textFieldRequired(),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 5.0),
+      child: CustomRichText(
+        span: TextSpan(
+          text: widget.labelText,
+          style: _getLabelTextStyle(),
+          children: [
+            if (widget.isRequiredField)
+              TextSpan(
+                text: ' *',
+                style: TextStyle(
+                  height: 1.0,
+                  color: widget.isDisabled
+                      ? PaletteColors.textFieldTextHint()
+                      : PaletteColors.textFieldRequired(),
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -280,82 +273,96 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
         left: widget.options.prefixPadding.left,
         right: widget.options.prefixPadding.right,
       ),
-      child: widget.prefixIcon,
+      // Keep affix vertically centered in the 48 px field (mockup input-shell).
+      child: SizedBox(
+        height: 48.0,
+        child: Align(
+          alignment: Alignment.center,
+          child: widget.prefixIcon,
+        ),
+      ),
     );
   }
 
   Widget? _buildSuffixIconWidget() {
-    final textStyle = _getTextStyle();
-    final suffixIconBottomPadding = (textStyle.fontSize ?? 0.0) * (textStyle.height ?? 0.0);
-
     return Padding(
       padding: EdgeInsets.only(
         left: widget.options.suffixPadding.left,
         right: widget.options.suffixPadding.right,
-        bottom: (widget.options.maxLines - 1) * suffixIconBottomPadding,
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          if (widget.options.withClearButton && !_isFieldEmpty && _isFocused)
-            CustomButton.icon(
-              content: SvgPicture.asset(
-                ImageConstants.closeCircle,
-                height: 16.0,
-                width: 16.0,
-              ),
-              onTap: _onClearFieldHandler,
-              options: CustomButtonOptions(
-                size: 20.0,
-                padding: EdgeInsets.all(2.0),
-              ),
-            ),
-          if (widget.isValidField) ...[
-            SizedBox(width: 4.0),
-            CustomButton.icon(
-              content: SvgPicture.asset(
-                ImageConstants.check,
-                height: 16.0,
-                width: 16.0,
-              ),
-              onTap: () {},
-              options: CustomButtonOptions(
-                size: 20.0,
-                padding: EdgeInsets.all(2.0),
-              ),
-              isDisabled: true,
-            ),
-          ],
-          if (widget.isProcessing) ...[
-            SizedBox(width: 4.0),
-            CustomProgressIndicator.simple(
-              size: 12.0,
-              color: _getIconColor(isProcessing: true),
-            ),
-          ],
-          if (widget.isProtectedField) ...[
+      child: Align(
+        widthFactor: 1.0,
+        alignment: widget.options.maxLines > 1
+            ? Alignment.topCenter
+            : Alignment.center,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
             if (widget.options.withClearButton && !_isFieldEmpty && _isFocused)
+              CustomButton.icon(
+                content: SvgPicture.asset(
+                  ImageConstants.closeCircle,
+                  height: 16.0,
+                  width: 16.0,
+                ),
+                onTap: _onClearFieldHandler,
+                options: CustomButtonOptions(
+                  size: 32.0,
+                  padding: EdgeInsets.all(8.0),
+                  borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                ),
+              ),
+            if (widget.isValidField) ...[
               SizedBox(width: 4.0),
-            CustomButton.icon(
-              content: SvgPicture.asset(
-                ImageConstants.eye,
-                height: 16.0,
-                width: 16.0,
-                colorFilter: ColorFilter.mode(_getIconColor(isProtected: true), BlendMode.srcIn),
+              CustomButton.icon(
+                content: SvgPicture.asset(
+                  ImageConstants.check,
+                  height: 16.0,
+                  width: 16.0,
+                ),
+                onTap: () {},
+                options: CustomButtonOptions(
+                  size: 20.0,
+                  padding: EdgeInsets.all(2.0),
+                ),
+                isDisabled: true,
               ),
-              onTap: _onToggleObscureHandler,
-              options: CustomButtonOptions(
-                size: 20.0,
-                padding: EdgeInsets.all(2.0),
+            ],
+            if (widget.isProcessing) ...[
+              SizedBox(width: 4.0),
+              CustomProgressIndicator.simple(
+                size: 16.0,
+                color: _getIconColor(isProcessing: true),
               ),
-            ),
+            ],
+            if (widget.isProtectedField) ...[
+              if (widget.options.withClearButton && !_isFieldEmpty && _isFocused)
+                SizedBox(width: 4.0),
+              CustomButton.icon(
+                content: SvgPicture.asset(
+                  ImageConstants.eye,
+                  height: 16.0,
+                  width: 16.0,
+                  colorFilter: ColorFilter.mode(
+                    _getIconColor(isProtected: true),
+                    BlendMode.srcIn,
+                  ),
+                ),
+                onTap: _onToggleObscureHandler,
+                options: CustomButtonOptions(
+                  size: 32.0,
+                  padding: EdgeInsets.all(8.0),
+                  borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                ),
+              ),
+            ],
+            if (widget.suffixIcon != null) ...[
+              SizedBox(width: 4.0),
+              widget.suffixIcon!,
+            ],
           ],
-          if (widget.suffixIcon != null) ...[
-            SizedBox(width: 4.0),
-            widget.suffixIcon!
-          ],
-        ],
+        ),
       ),
     );
   }
@@ -365,6 +372,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (_buildExternalLabelWidget() case final label?) label,
         Focus(
           onFocusChange: _onFocusChangeHandler,
           onKeyEvent: _onKeyEventHandler,
@@ -375,20 +383,21 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
             textInputAction: widget.inputAction,
             style: _getTextStyle(),
             decoration: InputDecoration(
-              label: _buildLabelWidget(),
               hintText: widget.hintText,
-              labelStyle: _getLabelTextStyle(),
               hintStyle: _getHintTextStyle(),
               prefixIcon: _buildPrefixIconWidget(),
               suffixIcon: _buildSuffixIconWidget(),
               isDense: true,
+              filled: true,
               fillColor: PaletteColors.textField(),
               contentPadding: SizeConstants.defaultTextInputPadding,
-              prefixIconConstraints: BoxConstraints(
-                minHeight: SizeConstants.defaultButtonIconSize,
+              prefixIconConstraints: const BoxConstraints(
+                minWidth: 36.0,
+                minHeight: 48.0,
               ),
-              suffixIconConstraints: BoxConstraints(
-                minHeight: SizeConstants.defaultButtonIconSize,
+              suffixIconConstraints: const BoxConstraints(
+                minWidth: 40.0,
+                minHeight: 48.0,
               ),
               border: _getBorderDecoration(),
               enabledBorder: _getBorderDecoration(),
@@ -458,6 +467,9 @@ class _TextInputFieldHelperState extends State<_TextInputFieldHelper> with Singl
       duration: OtherConstants.defaultAnimationDuration,
     );
     _helperText = widget.text;
+    if (widget.isShowing) {
+      _animationController.value = 1.0;
+    }
   }
 
   @override
@@ -482,10 +494,13 @@ class _TextInputFieldHelperState extends State<_TextInputFieldHelper> with Singl
     if (_helperText != null && _helperText != '') {
       return CustomText(
         text: _helperText!,
-        style: TextTypography.regular14().copyWith(
-          color: PaletteColors.textFieldTextHint(),
+        // Mockup `.field-help`: 12 / muted / line-height 1.35.
+        style: TextTypography.regular12().copyWith(
+          height: 1.35,
+          color: PaletteColors.textGray(),
         ),
         maxLines: Theme.of(context).inputDecorationTheme.helperMaxLines,
+        isVerticalCentered: false,
       );
     }
 
@@ -546,6 +561,9 @@ class _TextInputFieldErrorState extends State<_TextInputFieldError> with SingleT
       duration: OtherConstants.defaultAnimationDuration,
     );
     _errorText = widget.text;
+    if (widget.isShowing) {
+      _animationController.value = 1.0;
+    }
   }
 
   @override
@@ -570,8 +588,10 @@ class _TextInputFieldErrorState extends State<_TextInputFieldError> with SingleT
     if (_errorText != null && _errorText != '') {
       return CustomText(
         text: _errorText!,
-        style: TextTypography.regular14().copyWith(
-          color: PaletteColors.notificationContent(InAppNotificationType.warning),
+        // Mockup `.field-error`: plain 12 px danger ink, not a filled banner.
+        style: TextTypography.regular12().copyWith(
+          height: 1.35,
+          color: PaletteColors.textFieldError(),
         ),
         maxLines: Theme.of(context).inputDecorationTheme.errorMaxLines,
         isVerticalCentered: false,
@@ -596,26 +616,7 @@ class _TextInputFieldErrorState extends State<_TextInputFieldError> with SingleT
               heightFactor: _animationController.value,
               child: Transform.scale(
                 scaleY: _animationController.value,
-                child: Container(
-                  padding: EdgeInsets.all(12.0),
-                  decoration: BoxDecoration(
-                    color: PaletteColors.textFieldError(),
-                    borderRadius: BorderRadius.all(Radius.circular(16.0)),
-                  ),
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(
-                        ImageConstants.alertTriangle,
-                        height: 16.0,
-                        width: 16.0,
-                      ),
-                      SizedBox(width: 8.0),
-                      Flexible(
-                        child: _buildErrorWidget(context),
-                      ),
-                    ],
-                  ),
-                ),
+                child: _buildErrorWidget(context),
               ),
             ),
           ),
@@ -645,8 +646,8 @@ class CustomInputFieldOptions {
     this.withClearButton = true,
     this.showPrefixWhileFocused = true,
     this.maxLengthEnforcement,
-    this.prefixPadding = const EdgeInsets.fromLTRB(12.0, 0.0, 4.0, 0.0),
-    this.suffixPadding = const EdgeInsets.fromLTRB(4.0, 0.0, 12.0, 0.0),
+    this.prefixPadding = const EdgeInsets.fromLTRB(12.0, 0.0, 8.0, 0.0),
+    this.suffixPadding = const EdgeInsets.fromLTRB(4.0, 0.0, 8.0, 0.0),
     this.maxLength = 64,
     this.maxLines = 1,
   })  : assert(maxLength >= 0),
