@@ -87,12 +87,22 @@ from tokens, no hardcoded colors.
 
 ## UI check scope
 
-When matching a mockup or rechecking a screen, finish one element or state
-before opening the next. After a fix, recapture only that element and rows
+When matching a mockup or rechecking a screen, finish one shot-list row
+before opening the next. After a fix, recapture only that row and rows
 the change touched. A shared `_common` widget or token change reopens every
 screen that uses it. A local screen fix does not reopen the rest of the app.
-Full-app passes stay at the opening inventory, the final `ui-match` pass,
-and `ui-qa`.
+The shot list covers every Controls-table row. Visual rows use the mockup
+checklist. Action rows need an observed Given/When/Then result. Full-app
+capture stays at the opening inventory and the first `ui-qa` walk.
+
+`ui-qa` writes `qa-progress.md` in one `qa/` folder next to its own
+captures. After a stop or restart, resume from the first open row. Skip a
+closed row only when that ledger has `ui-qa`'s own capture for it. An
+interrupted pass has no verdict until every required shot-list row is
+closed. After a UI or mockup change, keep the ledger and reopen only the
+rows whose UI files, frame, screen CSS, shared mockup layer, assets, or
+spec row changed. If a part cannot be hashed on its own, reopen every row.
+On Windows, capture with on-device `screencap` and `adb pull`.
 
 ## Non-goals
 

@@ -103,6 +103,7 @@ Other routes (all `static const routePath` on the screen):
 
 - `/register` — registration
 - `/widgets` — widget gallery
+- `/account` — account session and sign-in
 - `/camera` — camera (`extra`: `CameraSettingsOptions`)
 - `/camera/preview` — preview (`extra`: `CameraPreviewEntity`)
 - `/scanner` — scanner (`extra`: `ScannerSettingsOptions`)
@@ -117,7 +118,11 @@ OpenDesign owns design and mockups for this project. Figma is not used: do not l
 
 Read a mockup through the OpenDesign MCP while the OpenDesign app is running, or from exported PNG/HTML/PDF frames. If the MCP is unavailable, ask to start OpenDesign or export the frames. Do not read the OpenDesign app's internal files.
 
-UI checks run one element or state at a time. After a fix, recapture only that element and anything the change touched: its other states, a shared `_common` widget or token if those changed, and screens that use the changed widget, route, or session. Recheck a previously accepted element only when the new change affects it. Do not re-walk Home, Widgets, Account, camera, and scanner after every pinpoint fix. Full-app passes stay at the opening inventory, the final `ui-match` pass, and `ui-qa`.
+UI checks run one element or state at a time. After a fix, recapture only that element and anything the change touched: its other states, a shared `_common` widget or token if those changed, and screens that use the changed widget, route, or session. Recheck a previously accepted element only when the new change affects it. Do not re-walk Home, Widgets, Account, camera, and scanner after every pinpoint fix. Freeze the closed shot list in `.agent/<feature>/spec.md` before capture. Every Controls-table row and numbered action requirement needs a shot-list id. Mark each row `visual` or `action`. A visual row is a mockup checklist. An action row records Given/When/Then and the observed result; a still does not close it. If a required state cannot be opened, keep it blocked or mark it deferred in the spec. The UI row map lists every id with full file paths. Full-app capture stays at the opening inventory and the first `ui-qa` walk of a board. After that, hand off when every required shot-list row is green and its capture is newer than the last edit that touched it.
+
+`ui-qa` writes `qa-progress.md` in one `qa/` folder next to its own captures. After a stop or restart, resume from the first open row. Skip a closed row only when that ledger has `ui-qa`'s own capture for it. An interrupted pass has no verdict until every required shot-list row is closed. After a UI or mockup change, keep the ledger and reopen only the rows whose UI files, frame, screen CSS, shared mockup layer, assets, or spec row changed. Shared tokens, chrome, `_common` widgets, router, session, or l10n reopen every dependent row. If a part cannot be hashed on its own, or a row map is missing, reopen every row. `ui-match` writes `.agent/<feature>/mockup-fingerprint.md` and the UI row map; `ui-qa` writes the ledger; `ui-review` is built from passing `ui-qa` captures. A visual pass does not close action requirements.
+
+On this Windows host, capture the phone with `adb -s d7e0913f0521 shell screencap -p /sdcard/ui-match.png` and `adb -s d7e0913f0521 pull`. Do not redirect `adb exec-out` through PowerShell `>`. Record the device logical size against the mockup 393×852 viewport.
 
 ## Design system
 
@@ -161,4 +166,4 @@ Runtime permissions go through `PermissionService` (`permission_handler`). A new
 
 ## Meta
 
-Match surrounding code style and keep the diff to the task. Shared behavior goes in `_common/` and is wired as a `part` of `common.dart`. Feature-only behavior stays in that feature barrel. Destructive git and shell commands need user approval. `flutter analyze` and `flutter test` are the checks before calling a change done.
+Match surrounding code style and keep the diff to the task. Shared behavior goes in `_common/` and is wired as a `part` of `common.dart`. Feature-only behavior stays in that feature barrel. Destructive git and shell commands need user approval. `flutter analyze` and `flutter test` are the checks before calling a change done. Mockup work also needs `ui-match`, `ui-qa`, and a fresh `ui-review/<feature>/`. If `flutter test` cannot start on this host, record `Tests: blocked`; that is not done.
