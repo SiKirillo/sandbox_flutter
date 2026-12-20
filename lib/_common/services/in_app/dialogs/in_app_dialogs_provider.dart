@@ -58,10 +58,17 @@ class InAppDialogsProvider {
             top: MediaQuery.viewPaddingOf(buildContext).top,
           ),
           decoration: BoxDecoration(
-            color: Theme.of(buildContext).bottomSheetTheme.backgroundColor,
+            color: PaletteColors.dialog(),
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(24.0),
             ),
+            boxShadow: [
+              BoxShadow(
+                color: PaletteColors.textBlack().withValues(alpha: 0.45),
+                blurRadius: 40.0,
+                offset: const Offset(0.0, 18.0),
+              ),
+            ],
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.vertical(

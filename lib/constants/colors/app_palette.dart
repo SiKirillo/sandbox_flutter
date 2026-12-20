@@ -62,6 +62,7 @@ final class PaletteColors {
   static Color textGreen() => _isDark ? dark.green : light.green;
   static Color textBlack() => _isDark ? dark.black : light.black;
   static Color textWhite() => _isDark ? dark.white : light.white;
+  static Color accentOn() => _isDark ? dark.accentOn : light.accentOn;
   static Color textGray() => _isDark ? dark.gray : light.gray;
 
   /// Buttons

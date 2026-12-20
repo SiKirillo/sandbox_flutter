@@ -11,6 +11,9 @@ final class ThemeConstants {
     scaffoldBackgroundColor: PaletteColors.light.scaffold,
     canvasColor: PaletteColors.light.scaffold,
     colorScheme: _lightTheme.colorScheme,
+    // lerp drops these, and the sheet reads bottomSheetTheme.backgroundColor.
+    bottomSheetTheme: _lightTheme.bottomSheetTheme,
+    dialogTheme: _lightTheme.dialogTheme,
 
     /// You need to disable the ripple effect during the transition animation
     /// from one screen to another (Material3 bug)
@@ -28,6 +31,9 @@ final class ThemeConstants {
         scaffoldBackgroundColor: PaletteColors.dark.scaffold,
         canvasColor: PaletteColors.dark.scaffold,
         colorScheme: _darkTheme.colorScheme,
+        // lerp drops these, and the sheet reads bottomSheetTheme.backgroundColor.
+        bottomSheetTheme: _darkTheme.bottomSheetTheme,
+        dialogTheme: _darkTheme.dialogTheme,
         pageTransitionsTheme: PageTransitionsTheme(
           builders: <TargetPlatform, PageTransitionsBuilder>{
             TargetPlatform.android: ZoomPageTransitionsBuilder(

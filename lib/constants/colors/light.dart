@@ -41,6 +41,7 @@ final class _LightPaletteColors {
   late final oase50 = oase.withValues(alpha: 0.5);
 
   final white = Color(0xFFFFFFFF);
+  final accentOn = Color(0xFFFFFFFF); // Mockup `--accent-on` on primary buttons
 
   final darkAlternative = Color(0xFF555E59); // Dark Alternative
   final stroke = Color(0xFFD7E0DA); // Stroke Base

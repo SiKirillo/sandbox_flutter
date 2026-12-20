@@ -38,6 +38,8 @@ class DialogWrapper extends StatelessWidget {
   }
 
   Widget? _buildLabelWidget(BuildContext context) {
+    if (label == null) return null;
+
     if (label is String) {
       return CustomText(
         text: label as String,
@@ -56,6 +58,8 @@ class DialogWrapper extends StatelessWidget {
   }
 
   Widget? _buildDescriptionWidget(BuildContext context) {
+    if (description == null) return null;
+
     if (description is String) {
       return CustomText(
         text: description as String,
@@ -147,17 +151,28 @@ class DialogWrapper extends StatelessWidget {
           ),
         if (options.withCloseButton)
           Positioned(
-            top: 0.0,
-            right: 0.0,
+            top: options.closeButtonPadding.top,
+            right: options.closeButtonPadding.right,
             child: GestureDetector(
               onTap: () => _closeButtonHandler(context),
+              behavior: HitTestBehavior.opaque,
               child: Container(
-                padding: options.closeButtonPadding,
-                decoration: BoxDecoration(shape: BoxShape.circle),
+                height: SizeConstants.defaultButtonIconSize,
+                width: SizeConstants.defaultButtonIconSize,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  // Mockup `.sheet-close`: fg-2 at 8% on a 24 circle.
+                  color: PaletteColors.text().withValues(alpha: 0.08),
+                ),
                 child: SvgPicture.asset(
                   ImageConstants.close,
                   height: SizeConstants.defaultButtonIconSize,
                   width: SizeConstants.defaultButtonIconSize,
+                  colorFilter: ColorFilter.mode(
+                    PaletteColors.text(),
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
             ),

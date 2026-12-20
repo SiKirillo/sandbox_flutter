@@ -55,19 +55,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
 
   void _showDialog() {
     locator<InAppDialogsProvider>().showDialogCustom(
-      child: CustomActionDialog(
-        title: 'demo.gallery.dialog_title'.tr(),
-        content: 'demo.gallery.dialog_body'.tr(),
-        cancelText: 'button.close'.tr(),
-        actionText: 'button.its_clear'.tr(),
-        type: CustomActionDialogType.none,
-        isHorizontalPosition: true,
-        // Mockup dialog actions are text links in fg-2; action is bolder.
-        cancelButtonColor: PaletteColors.text(),
-        actionButtonColor: PaletteColors.text(),
-        onCancel: () {},
-        onAction: () {},
-      ),
+      child: const DemoGalleryDialog(),
     );
   }
 
@@ -91,35 +79,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
 
   void _showSheet() {
     locator<InAppDialogsProvider>().showBottomSheetCustom(
-      child: DialogWrapper(
-        label: 'demo.gallery.sheet_title'.tr(),
-        description: 'demo.gallery.sheet_body'.tr(),
-        options: DialogWrapperOptions(
-          withCloseButton: true,
-          // Mockup sheet: centered title 20/700, body 14 / ~50% opacity.
-          labelPadding: const EdgeInsets.fromLTRB(36.0, 28.0, 36.0, 0.0),
-          labelStyle: TextTypography.semiBold20().copyWith(
-            height: 1.2,
-            color: PaletteColors.text(),
-          ),
-          descriptionStyle: TextTypography.medium14().copyWith(
-            height: 1.4,
-            color: PaletteColors.text().withValues(alpha: 0.5),
-          ),
-          labelAlignment: CrossAxisAlignment.center,
-          labelIndent: 8.0,
-          contentPadding: const EdgeInsets.fromLTRB(24.0, 16.0, 24.0, 24.0),
-        ),
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: CustomButton(
-            content: 'demo.gallery.sheet_continue'.tr(),
-            onTap: () => AppNavigation.pop(),
-            isExpanded: false,
-            options: demoShellButtonOptions,
-          ),
-        ),
-      ),
+      child: const DemoGalleryBottomSheet(),
     );
   }
 

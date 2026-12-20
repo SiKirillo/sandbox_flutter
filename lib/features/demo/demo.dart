@@ -24,3 +24,5 @@ part 'presentation/screens/home_screen.dart';
 part 'presentation/screens/home_builder.dart';
 part 'presentation/screens/account_screen.dart';
 part 'presentation/screens/widget_gallery_screen.dart';
+part 'presentation/dialogs/demo_gallery_dialog.dart';
+part 'presentation/bottom_sheets/demo_gallery_bottom_sheet.dart';

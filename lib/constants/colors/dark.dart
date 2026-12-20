@@ -41,6 +41,7 @@ final class _DarkPaletteColors {
   late final oase50 = oase.withValues(alpha: 0.5);
 
   final white = Color(0xFFF2F3F5);
+  final accentOn = Color(0xFFFFFFFF); // Mockup `--accent-on` on primary buttons
   late final white75 = white.withValues(alpha: 0.75);
   late final white50 = white.withValues(alpha: 0.5);
   late final white25 = white.withValues(alpha: 0.25);

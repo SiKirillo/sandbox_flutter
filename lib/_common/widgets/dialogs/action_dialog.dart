@@ -36,8 +36,8 @@ class CustomActionDialog extends StatefulWidget {
     this.onCancel,
     this.onAction,
     this.onPopInvoked,
-  })  : assert(title is Widget || title is String),
-        assert(content is Widget || content is String);
+  }) : assert(title is Widget || title is String),
+       assert(content is Widget || content is String);
 
   @override
   State<CustomActionDialog> createState() => _CustomActionDialogState();
@@ -76,7 +76,9 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       totalTextWidth += _measureTextWidth(widget.actionText!, buttonStyle);
     }
 
-    final buttonCount = (widget.cancelText != null ? 1 : 0) + (widget.actionText != null ? 1 : 0);
+    final buttonCount =
+        (widget.cancelText != null ? 1 : 0) +
+        (widget.actionText != null ? 1 : 0);
     totalTextWidth += buttonCount * (8.0 * 2.0);
 
     if (widget.cancelText != null && widget.actionText != null) {
@@ -154,9 +156,10 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       if (_isMaterialDesign) {
         title = CustomText(
           text: widget.title as String,
-          style: (Theme.of(context).dialogTheme.titleTextStyle ??
-                  TextTypography.semiBold16())
-              .copyWith(color: PaletteColors.text()),
+          style:
+              (Theme.of(context).dialogTheme.titleTextStyle ??
+                      TextTypography.semiBold16())
+                  .copyWith(color: PaletteColors.text()),
           maxLines: 3,
         );
       } else {
@@ -172,7 +175,7 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
           maxLines: 3,
         );
       }
-    } else if (widget.title is Widget)  {
+    } else if (widget.title is Widget) {
       title = widget.title as Widget;
     } else {
       throw ArgumentError.value(
@@ -182,7 +185,10 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       );
     }
 
-    final showIcon = includeIcon && _isMaterialDesign && widget.type != CustomActionDialogType.none;
+    final showIcon =
+        includeIcon &&
+        _isMaterialDesign &&
+        widget.type != CustomActionDialogType.none;
     if (!showIcon) return title;
 
     return Column(
@@ -191,7 +197,9 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
         Align(
           alignment: Alignment.centerLeft,
           child: SvgPicture.asset(
-            widget.type == CustomActionDialogType.error ? ImageConstants.alertTriangle : ImageConstants.info,
+            widget.type == CustomActionDialogType.error
+                ? ImageConstants.alertTriangle
+                : ImageConstants.info,
             height: 26.0,
             width: 26.0,
           ),
@@ -207,24 +215,29 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       if (_isMaterialDesign) {
         return CustomText(
           text: widget.content as String,
-          style: Theme.of(context).dialogTheme.contentTextStyle,
+          // Mockup `.dialog-panel p`: 12 / 500, fg-2 at 70%. Theme styles are
+          // not reliable under the material_ui bridge, so color comes from the palette.
+          style: TextTypography.medium12().copyWith(
+            color: PaletteColors.text().withValues(alpha: 0.7),
+          ),
           maxLines: 10,
         );
       }
 
       return CustomText(
         text: widget.content as String,
-        style: Theme.of(context).dialogTheme.contentTextStyle?.copyWith(
+        style: TextTypography.medium12().copyWith(
           fontFamily: 'OpenSans',
           fontSize: 13.0,
-          fontWeight: FontWeight.w500,      
+          fontWeight: FontWeight.w500,
           height: 18.0 / 13.0,
+          color: PaletteColors.text().withValues(alpha: 0.7),
         ),
         maxLines: 10,
       );
     }
 
-    if (widget.content is Widget)  {
+    if (widget.content is Widget) {
       return widget.content as Widget;
     } else {
       throw ArgumentError.value(
@@ -240,14 +253,23 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
 
     if (shouldUseHorizontal) {
       final buttons = [
-        if (widget.cancelText != null) _buildMaterialButton(widget.cancelText!, _onCancelHandler),
-        if (widget.cancelText != null && widget.actionText != null) SizedBox(width: 16.0),
-        if (widget.actionText != null) _buildMaterialButton(widget.actionText!, _onActionHandler, isAction: true),
+        if (widget.cancelText != null)
+          _buildMaterialButton(widget.cancelText!, _onCancelHandler),
+        if (widget.cancelText != null && widget.actionText != null)
+          SizedBox(width: 4.0),
+        if (widget.actionText != null)
+          _buildMaterialButton(
+            widget.actionText!,
+            _onActionHandler,
+            isAction: true,
+          ),
       ];
 
       return Row(
         mainAxisAlignment: MainAxisAlignment.end,
-        children: widget.isReversedPosition ? buttons.reversed.toList() : buttons,
+        children: widget.isReversedPosition
+            ? buttons.reversed.toList()
+            : buttons,
       );
     }
 
@@ -257,11 +279,16 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
           alignment: Alignment.centerRight,
           child: _buildMaterialButton(widget.cancelText!, _onCancelHandler),
         ),
-      if (widget.cancelText != null && widget.actionText != null) SizedBox(height: 16.0),
+      if (widget.cancelText != null && widget.actionText != null)
+        SizedBox(height: 16.0),
       if (widget.actionText != null)
         Align(
           alignment: Alignment.centerRight,
-          child: _buildMaterialButton(widget.actionText!, _onActionHandler, isAction: true),
+          child: _buildMaterialButton(
+            widget.actionText!,
+            _onActionHandler,
+            isAction: true,
+          ),
         ),
     ];
 
@@ -270,7 +297,11 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
     );
   }
 
-  Widget _buildMaterialButton(String text, VoidCallback onTap, {bool isAction = false}) {
+  Widget _buildMaterialButton(
+    String text,
+    VoidCallback onTap, {
+    bool isAction = false,
+  }) {
     // Mockup `.dialog-text` / `.dialog-text-action`: 14 / 600, action 700.
     return CustomButton.text(
       content: text,
@@ -288,11 +319,17 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
     );
   }
 
-  Widget _buildCupertinoButton(String text, VoidCallback onTap, {bool isAction = false}) {
+  Widget _buildCupertinoButton(
+    String text,
+    VoidCallback onTap, {
+    bool isAction = false,
+  }) {
     return TextButton(
       onPressed: onTap,
       style: ButtonStyle(
-        overlayColor: WidgetStateColor.resolveWith((states) => PaletteColors.transparent()),
+        overlayColor: WidgetStateColor.resolveWith(
+          (states) => PaletteColors.transparent(),
+        ),
       ),
       child: CustomText(
         text: text,
@@ -315,9 +352,7 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       backgroundColor: PaletteColors.dialog(),
       surfaceTintColor: PaletteColors.transparent(),
       child: Container(
-        constraints: BoxConstraints(
-          maxWidth: 280.0,
-        ),
+        constraints: BoxConstraints(maxWidth: 280.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -339,7 +374,7 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
                 child: _buildActionsWidget(),
               ),
             ] else ...[
-              SizedBox(height: 14.0)
+              SizedBox(height: 14.0),
             ],
           ],
         ),
@@ -349,8 +384,14 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
 
   Widget _buildCupertinoDialog(BuildContext context) {
     final buttons = [
-      if (widget.cancelText != null) _buildCupertinoButton(widget.cancelText!, _onCancelHandler),
-      if (widget.actionText != null) _buildCupertinoButton(widget.actionText!, _onActionHandler, isAction: true),
+      if (widget.cancelText != null)
+        _buildCupertinoButton(widget.cancelText!, _onCancelHandler),
+      if (widget.actionText != null)
+        _buildCupertinoButton(
+          widget.actionText!,
+          _onActionHandler,
+          isAction: true,
+        ),
     ];
 
     return cupertino.CupertinoTheme(
@@ -360,7 +401,9 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       child: cupertino.CupertinoAlertDialog(
         title: _buildTitleWidget(includeIcon: false),
         content: _buildContentWidget(),
-        actions: widget.isReversedPosition ? buttons.reversed.toList() : buttons,
+        actions: widget.isReversedPosition
+            ? buttons.reversed.toList()
+            : buttons,
       ),
     );
   }
@@ -370,7 +413,9 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
     return PopScope(
       canPop: widget.isCanPop,
       onPopInvokedWithResult: widget.onPopInvoked,
-      child: _isMaterialDesign ? _buildMaterialDialog(context) : _buildCupertinoDialog(context),
+      child: _isMaterialDesign
+          ? _buildMaterialDialog(context)
+          : _buildCupertinoDialog(context),
     );
   }
 }
@@ -379,8 +424,4 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
 ///
 /// `none` draws no icon. `error` and `info` pick the icon and only affect
 /// the Material layout.
-enum CustomActionDialogType {
-  error,
-  info,
-  none,
-}
+enum CustomActionDialogType { error, info, none }
