@@ -35,6 +35,12 @@ final class PaletteColors {
       _isDark ? dark.moduleCoverActive : light.moduleCoverActive;
   static Color moduleSelected() =>
       _isDark ? dark.moduleSelected : light.moduleSelected;
+  static Color moduleSelectedBorder() =>
+      _isDark ? dark.moduleSelectedBorder : light.moduleSelectedBorder;
+  static Color moduleSelectedInner() =>
+      _isDark ? dark.moduleSelectedInner : light.moduleSelectedInner;
+  static Color moduleSelectedOuter() =>
+      _isDark ? dark.moduleSelectedOuter : light.moduleSelectedOuter;
   static Color accentSoft() => _isDark ? dark.accentSoft : light.accentSoft;
   static Color meta() => _isDark ? dark.meta : light.meta;
   static Color coverChip() => _isDark ? dark.coverChip : light.coverChip;

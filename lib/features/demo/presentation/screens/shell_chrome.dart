@@ -27,6 +27,21 @@ TextStyle _shellMicroStyle() {
   );
 }
 
+/// Home mockup `.micro` is 10px / 0.12em. Other screens keep [_shellMicroStyle].
+TextStyle _homeMicroStyle() {
+  return TextTypography.mono(
+    fontSize: 10.0,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 1.2,
+    color: PaletteColors.textGray(),
+  );
+}
+
+/// Home section heads use mockup `--soft`, while the eyebrow stays `--muted`.
+TextStyle _homeSectionMicroStyle() {
+  return _homeMicroStyle().copyWith(color: PaletteColors.textAlternative());
+}
+
 TextStyle _shellCountStyle() {
   return TextTypography.mono(
     fontSize: 10.0,
@@ -35,6 +50,20 @@ TextStyle _shellCountStyle() {
     color: PaletteColors.textGray(),
   );
 }
+
+const _coverFilterIdle = <double>[
+  0.90, 0, 0, 0, -10, //
+  0, 0.90, 0, 0, -10, //
+  0, 0, 0.90, 0, -10, //
+  0, 0, 0, 1, 0,
+];
+
+const _coverFilterSelected = <double>[
+  0.98, 0, 0, 0, -4, //
+  0, 0.98, 0, 0, -4, //
+  0, 0, 0.98, 0, -4, //
+  0, 0, 0, 1, 0,
+];
 
 /// Brand lockup: FS badge + product name, optional trailing chip.
 class DemoBrandTop extends StatelessWidget {
@@ -135,12 +164,14 @@ class DemoSectionHead extends StatelessWidget {
   final String title;
   final String? count;
   final EdgeInsetsGeometry margin;
+  final TextStyle? titleStyle;
 
   const DemoSectionHead({
     super.key,
     required this.title,
     this.count,
     this.margin = const EdgeInsets.only(top: 20.0, bottom: 8.0),
+    this.titleStyle,
   });
 
   @override
@@ -152,7 +183,7 @@ class DemoSectionHead extends StatelessWidget {
           Expanded(
             child: CustomText(
               text: title.toUpperCase(),
-              style: _shellMicroStyle(),
+              style: titleStyle ?? _shellMicroStyle(),
               isVerticalCentered: false,
             ),
           ),
@@ -192,6 +223,7 @@ class DemoSurfaceTile extends StatelessWidget {
   final String subtitle;
   final VoidCallback? onTap;
   final Widget? trailing;
+  final bool homeRipple;
 
   const DemoSurfaceTile({
     super.key,
@@ -199,39 +231,50 @@ class DemoSurfaceTile extends StatelessWidget {
     required this.subtitle,
     this.onTap,
     this.trailing,
+    this.homeRipple = false,
   });
+
+  CustomListTileOptions get _options => CustomListTileOptions(
+    padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 10.0),
+    borderRadius: BorderRadius.circular(12.0),
+    backgroundColor: PaletteColors.elevatedSurface(),
+    titleStyle: TextTypography.semiBold14().copyWith(
+      color: PaletteColors.text(),
+    ),
+    subtitleStyle: TextTypography.regular12().copyWith(
+      color: PaletteColors.textGray(),
+    ),
+    contentAlignment: CrossAxisAlignment.start,
+    titleAndSubtitleAlignment: MainAxisAlignment.center,
+    showSplash: !homeRipple,
+  );
 
   @override
   Widget build(BuildContext context) {
+    final tile = CustomListTile(
+      title: title,
+      subtitle: subtitle,
+      trailing:
+          trailing ??
+          (onTap == null
+              ? null
+              : Icon(
+                  Icons.chevron_right,
+                  size: 18.0,
+                  color: PaletteColors.textGray(),
+                )),
+      options: _options,
+      onTap: onTap,
+    );
+
     return Padding(
       padding: EdgeInsets.only(bottom: 8.0),
-      child: CustomListTile(
-        title: title,
-        subtitle: subtitle,
-        trailing:
-            trailing ??
-            (onTap == null
-                ? null
-                : Icon(
-                    Icons.chevron_right,
-                    size: 18.0,
-                    color: PaletteColors.textGray(),
-                  )),
-        options: CustomListTileOptions(
-          padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 10.0),
-          borderRadius: BorderRadius.circular(12.0),
-          backgroundColor: PaletteColors.elevatedSurface(),
-          titleStyle: TextTypography.semiBold14().copyWith(
-            color: PaletteColors.text(),
-          ),
-          subtitleStyle: TextTypography.regular12().copyWith(
-            color: PaletteColors.textGray(),
-          ),
-          contentAlignment: CrossAxisAlignment.start,
-          titleAndSubtitleAlignment: MainAxisAlignment.center,
-        ),
-        onTap: onTap,
-      ),
+      child: homeRipple
+          ? _HomePressRipple(
+              borderRadius: BorderRadius.circular(12.0),
+              child: tile,
+            )
+          : tile,
     );
   }
 }
@@ -267,8 +310,120 @@ Widget _coverChip(String text, {required Color color}) {
   );
 }
 
+int _coverCachePx(BuildContext context, double logical) {
+  return (logical * MediaQuery.devicePixelRatioOf(context)).round();
+}
+
+/// Mockup press ripple: circle from the pointer, scale 0→1 and fade in 480ms.
+class _HomePressRipple extends StatefulWidget {
+  final Widget child;
+  final BorderRadius borderRadius;
+
+  const _HomePressRipple({required this.child, required this.borderRadius});
+
+  @override
+  State<_HomePressRipple> createState() => _HomePressRippleState();
+}
+
+class _HomePressRippleState extends State<_HomePressRipple>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ripple;
+  Offset? _origin;
+
+  @override
+  void initState() {
+    super.initState();
+    _ripple =
+        AnimationController(vsync: this, duration: OtherConstants.pressRipple)
+          ..addStatusListener((status) {
+            if (status == AnimationStatus.completed && mounted) {
+              setState(() => _origin = null);
+            }
+          });
+  }
+
+  @override
+  void dispose() {
+    _ripple.dispose();
+    super.dispose();
+  }
+
+  void _onPointerDown(PointerDownEvent event) {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      return;
+    }
+    setState(() => _origin = event.localPosition);
+    _ripple.forward(from: 0.0);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: Listener(
+        onPointerDown: _onPointerDown,
+        child: ClipRRect(
+          borderRadius: widget.borderRadius,
+          child: Stack(
+            children: [
+              widget.child,
+              if (_origin != null)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: AnimatedBuilder(
+                      animation: _ripple,
+                      builder: (context, _) {
+                        return CustomPaint(
+                          painter: _PressRipplePainter(
+                            origin: _origin!,
+                            progress: OtherConstants.pressRippleCurve.transform(
+                              _ripple.value,
+                            ),
+                            color: PaletteColors.text().withValues(alpha: 0.28),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PressRipplePainter extends CustomPainter {
+  final Offset origin;
+  final double progress;
+  final Color color;
+
+  const _PressRipplePainter({
+    required this.origin,
+    required this.progress,
+    required this.color,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Mockup ripple diameter is `max(width, height) * 2`.
+    final maxRadius = size.width > size.height ? size.width : size.height;
+    final radius = maxRadius * progress;
+    final paint = Paint()
+      ..color = color.withValues(alpha: color.a * (1.0 - progress));
+    canvas.drawCircle(origin, radius, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PressRipplePainter oldDelegate) {
+    return oldDelegate.origin != origin ||
+        oldDelegate.progress != progress ||
+        oldDelegate.color != color;
+  }
+}
+
 /// Module card from the home library grid.
-class DemoModuleCard extends StatelessWidget {
+class DemoModuleCard extends StatefulWidget {
   final String title;
   final String hint;
   final String code;
@@ -289,202 +444,342 @@ class DemoModuleCard extends StatelessWidget {
   });
 
   @override
+  State<DemoModuleCard> createState() => _DemoModuleCardState();
+}
+
+class _DemoModuleCardState extends State<DemoModuleCard>
+    with TickerProviderStateMixin {
+  late final AnimationController _selected;
+  late final AnimationController _press;
+  late final AnimationController _ripple;
+  Offset? _rippleOrigin;
+
+  bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = AnimationController(
+      vsync: this,
+      duration: OtherConstants.motionBase,
+      value: widget.selected ? 1.0 : 0.0,
+    );
+    _press = AnimationController(
+      vsync: this,
+      duration: OtherConstants.motionFast,
+    );
+    _ripple =
+        AnimationController(vsync: this, duration: OtherConstants.pressRipple)
+          ..addStatusListener((status) {
+            if (status == AnimationStatus.completed && mounted) {
+              setState(() => _rippleOrigin = null);
+            }
+          });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncSelected(animate: false);
+  }
+
+  @override
+  void didUpdateWidget(covariant DemoModuleCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selected != widget.selected) {
+      _syncSelected(animate: true);
+    }
+  }
+
+  void _syncSelected({required bool animate}) {
+    final target = widget.selected ? 1.0 : 0.0;
+    if (!animate || _reduceMotion) {
+      _selected.value = target;
+      return;
+    }
+    if (widget.selected) {
+      _selected.forward();
+    } else {
+      _selected.reverse();
+    }
+  }
+
+  @override
+  void dispose() {
+    _selected.dispose();
+    _press.dispose();
+    _ripple.dispose();
+    super.dispose();
+  }
+
+  void _onPointerDown(PointerDownEvent event) {
+    if (_reduceMotion) {
+      return;
+    }
+    _press.forward();
+    setState(() => _rippleOrigin = event.localPosition);
+    _ripple.forward(from: 0.0);
+  }
+
+  void _onPointerEnd(PointerEvent event) {
+    if (_reduceMotion) {
+      return;
+    }
+    _press.reverse();
+  }
+
+  Widget _coverImage({
+    required bool selectedLook,
+    required int? cacheWidth,
+    required int? cacheHeight,
+  }) {
+    return ColorFiltered(
+      colorFilter: ColorFilter.matrix(
+        selectedLook ? _coverFilterSelected : _coverFilterIdle,
+      ),
+      child: Image.asset(
+        _moduleCoverAsset(widget.art),
+        fit: BoxFit.cover,
+        alignment: Alignment.center,
+        cacheWidth: cacheWidth,
+        cacheHeight: cacheHeight,
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final borderColor = selected
-        ? PaletteColors.navBarItemActive()
-        : PaletteColors.buttonBorder();
-    final coverColor = selected
-        ? PaletteColors.moduleCoverActive()
-        : PaletteColors.moduleCover();
-    final surface = selected
-        ? PaletteColors.moduleSelected()
-        : PaletteColors.elevatedSurface();
-
-    final cover = Container(
-      height: wide ? double.infinity : 66.0,
-      width: wide ? 96.0 : null,
-      decoration: BoxDecoration(
-        color: coverColor,
-        border: Border(
-          bottom: wide
-              ? BorderSide.none
-              : BorderSide(color: PaletteColors.text125()),
-          right: wide
-              ? BorderSide(color: PaletteColors.text125())
-              : BorderSide.none,
-        ),
-      ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          ColorFiltered(
-            colorFilter: ColorFilter.matrix(
-              selected
-                  ? const <double>[
-                      0.98,
-                      0,
-                      0,
-                      0,
-                      -4,
-                      0,
-                      0.98,
-                      0,
-                      0,
-                      -4,
-                      0,
-                      0,
-                      0.98,
-                      0,
-                      -4,
-                      0,
-                      0,
-                      0,
-                      1,
-                      0,
-                    ]
-                  : const <double>[
-                      0.90,
-                      0,
-                      0,
-                      0,
-                      -10,
-                      0,
-                      0.90,
-                      0,
-                      0,
-                      -10,
-                      0,
-                      0,
-                      0.90,
-                      0,
-                      -10,
-                      0,
-                      0,
-                      0,
-                      1,
-                      0,
-                    ],
-            ),
-            child: Image.asset(
-              _moduleCoverAsset(art),
-              fit: BoxFit.cover,
-              alignment: Alignment.center,
-            ),
-          ),
-          Positioned(
-            bottom: 7.0,
-            right: 9.0,
-            child: _coverChip(
-              code,
-              color: selected
-                  ? PaletteColors.accentSoft()
-                  : PaletteColors.meta(),
-            ),
-          ),
-          if (selected)
-            Positioned(
-              top: 7.0,
-              right: 9.0,
-              child: _coverChip(
-                'demo.home.module_open'.tr().toUpperCase(),
-                color: PaletteColors.accentSoft(),
-              ),
-            ),
-        ],
-      ),
-    );
-
-    final copy = Padding(
-      padding: EdgeInsets.fromLTRB(
-        wide ? 12.0 : 10.0,
-        wide ? 11.0 : 8.0,
-        wide ? 12.0 : 10.0,
-        wide ? 11.0 : 9.0,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: wide
-            ? MainAxisAlignment.center
-            : MainAxisAlignment.start,
-        children: [
-          CustomText(
-            text: title,
-            style: TextTypography.semiBold16().copyWith(
-              fontSize: 15.0,
-              height: 1.2,
-              color: PaletteColors.text(),
-            ),
-            maxLines: 1,
-            isVerticalCentered: false,
-          ),
-          SizedBox(height: 2.0),
-          CustomText(
-            text: hint,
-            style: TextTypography.regular12().copyWith(
-              height: 1.3,
-              color: PaletteColors.textGray(),
-            ),
-            maxLines: 1,
-            isVerticalCentered: false,
-          ),
-        ],
-      ),
-    );
-
-    // Clip so cover art / border follow the 8 px radius; ripple sits above
-    // the CustomPaint so it is visible on the cover.
     final radius = BorderRadius.circular(8.0);
-    final body = wide
-        ? SizedBox(
-            height: 82.0,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                cover,
-                Expanded(child: copy),
-              ],
-            ),
-          )
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [cover, copy],
-          );
+    final dprHeight = widget.wide ? 82.0 : 66.0;
+    final cacheHeight = _coverCachePx(context, dprHeight);
+    final cacheWidth = widget.wide ? _coverCachePx(context, 96.0) : null;
 
-    return ClipRRect(
-      borderRadius: radius,
-      clipBehavior: Clip.antiAlias,
-      child: Material(
-        color: surface,
-        child: Stack(
-          fit: StackFit.passthrough,
-          children: [
-            body,
-            // Border drawn above the cover so the stroke is not clipped away.
-            Positioned.fill(
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: radius,
-                    border: Border.all(
-                      color: borderColor,
-                      width: selected ? 1.5 : 1.0,
+    return Semantics(
+      button: true,
+      selected: widget.selected,
+      label: widget.title,
+      child: ExcludeSemantics(
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: Listenable.merge([_selected, _press, _ripple]),
+            builder: (context, _) {
+              final t = OtherConstants.easeStandard.transform(_selected.value);
+              final pressT = OtherConstants.easeStandard.transform(
+                _press.value,
+              );
+              final surface = Color.lerp(
+                PaletteColors.elevatedSurface(),
+                PaletteColors.moduleSelected(),
+                t,
+              )!;
+              final coverColor = Color.lerp(
+                PaletteColors.moduleCover(),
+                PaletteColors.moduleCoverActive(),
+                t,
+              )!;
+              final chipColor = Color.lerp(
+                PaletteColors.meta(),
+                PaletteColors.accentSoft(),
+                t,
+              )!;
+              final borderColor = Color.lerp(
+                PaletteColors.buttonBorder(),
+                PaletteColors.moduleSelectedBorder(),
+                t,
+              )!;
+
+              final cover = Container(
+                height: widget.wide ? double.infinity : 66.0,
+                width: widget.wide ? 96.0 : null,
+                decoration: BoxDecoration(
+                  color: coverColor,
+                  border: Border(
+                    bottom: widget.wide
+                        ? BorderSide.none
+                        : BorderSide(color: PaletteColors.text125()),
+                    right: widget.wide
+                        ? BorderSide(color: PaletteColors.text125())
+                        : BorderSide.none,
+                  ),
+                ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    _coverImage(
+                      selectedLook: false,
+                      cacheWidth: cacheWidth,
+                      cacheHeight: cacheHeight,
+                    ),
+                    Opacity(
+                      opacity: t,
+                      child: _coverImage(
+                        selectedLook: true,
+                        cacheWidth: cacheWidth,
+                        cacheHeight: cacheHeight,
+                      ),
+                    ),
+                    Positioned(
+                      bottom: 7.0,
+                      right: 9.0,
+                      child: _coverChip(widget.code, color: chipColor),
+                    ),
+                    Positioned(
+                      top: 7.0,
+                      right: 9.0,
+                      child: Opacity(
+                        opacity: t,
+                        child: _coverChip(
+                          'demo.home.module_open'.tr(),
+                          color: PaletteColors.accentSoft(),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+
+              final copy = Padding(
+                padding: EdgeInsets.fromLTRB(
+                  widget.wide ? 12.0 : 10.0,
+                  widget.wide ? 11.0 : 8.0,
+                  widget.wide ? 12.0 : 10.0,
+                  widget.wide ? 11.0 : 9.0,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: widget.wide
+                      ? MainAxisAlignment.center
+                      : MainAxisAlignment.start,
+                  children: [
+                    CustomText(
+                      text: widget.title,
+                      style: TextTypography.semiBold16().copyWith(
+                        fontSize: 15.0,
+                        height: 1.2,
+                        color: PaletteColors.text(),
+                      ),
+                      maxLines: 1,
+                      isVerticalCentered: false,
+                    ),
+                    SizedBox(height: 2.0),
+                    CustomText(
+                      text: widget.hint,
+                      style: TextTypography.regular12().copyWith(
+                        height: 1.3,
+                        color: PaletteColors.textGray(),
+                      ),
+                      maxLines: 1,
+                      isVerticalCentered: false,
+                    ),
+                  ],
+                ),
+              );
+
+              final body = widget.wide
+                  ? SizedBox(
+                      height: 82.0,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          cover,
+                          Expanded(child: copy),
+                        ],
+                      ),
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [cover, copy],
+                    );
+
+              return Transform.translate(
+                offset: Offset(0.0, pressT),
+                child: ClipRRect(
+                  borderRadius: radius,
+                  clipBehavior: Clip.antiAlias,
+                  child: Material(
+                    color: surface,
+                    child: Listener(
+                      onPointerDown: _onPointerDown,
+                      onPointerUp: _onPointerEnd,
+                      onPointerCancel: _onPointerEnd,
+                      child: Stack(
+                        fit: StackFit.passthrough,
+                        children: [
+                          body,
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  borderRadius: radius,
+                                  border: Border.all(color: borderColor),
+                                  boxShadow: t == 0.0
+                                      ? null
+                                      : [
+                                          BoxShadow(
+                                            color: PaletteColors.moduleSelectedOuter()
+                                                .withValues(
+                                                  alpha:
+                                                      PaletteColors.moduleSelectedOuter()
+                                                          .a *
+                                                      t,
+                                                ),
+                                            spreadRadius: 1.0,
+                                          ),
+                                        ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: Opacity(
+                                opacity: t,
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    borderRadius: radius,
+                                    border: Border.all(
+                                      color:
+                                          PaletteColors.moduleSelectedInner(),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          if (_rippleOrigin != null)
+                            Positioned.fill(
+                              child: IgnorePointer(
+                                child: CustomPaint(
+                                  painter: _PressRipplePainter(
+                                    origin: _rippleOrigin!,
+                                    progress: OtherConstants.pressRippleCurve
+                                        .transform(_ripple.value),
+                                    color: PaletteColors.text().withValues(
+                                      alpha: 0.28,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          Positioned.fill(
+                            child: Material(
+                              type: MaterialType.transparency,
+                              child: InkWell(
+                                onTap: widget.onTap,
+                                splashFactory: NoSplash.splashFactory,
+                                splashColor: PaletteColors.transparent(),
+                                highlightColor: PaletteColors.transparent(),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-            // Ripple above CustomPaint so splash is visible on the cover.
-            Positioned.fill(
-              child: Material(
-                type: MaterialType.transparency,
-                child: InkWell(
-                  onTap: onTap,
-                  splashColor: PaletteColors.text().withValues(alpha: 0.14),
-                  highlightColor: PaletteColors.text().withValues(alpha: 0.06),
-                ),
-              ),
-            ),
-          ],
+              );
+            },
+          ),
         ),
       ),
     );

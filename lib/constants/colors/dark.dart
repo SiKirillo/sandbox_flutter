@@ -61,6 +61,9 @@ final class _DarkPaletteColors {
   final moduleCover = Color(0xFF24262B);
   final moduleCoverActive = Color(0xFF292C39);
   final moduleSelected = Color(0xFF30323A);
+  final moduleSelectedBorder = Color(0xB85865F2); // rgba(88,101,242,0.72)
+  final moduleSelectedInner = Color(0x475865F2); // rgba(88,101,242,0.28)
+  final moduleSelectedOuter = Color(0x1F5865F2); // rgba(88,101,242,0.12)
   final accentSoft = Color(0xFFC9CDFB);
   final noticeBg = Color(0xFF1A1C2B); // In-app note card
   final noticeBorder = Color(0x525865F2); // rgba(88,101,242,0.32)

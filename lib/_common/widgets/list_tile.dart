@@ -22,8 +22,8 @@ class CustomListTile extends StatelessWidget {
     this.isDisabled = false,
     this.options = const CustomListTileOptions(),
     this.onTap,
-  })  : assert(title is String || title is Widget),
-        assert(subtitle is String || subtitle is Widget || subtitle == null);
+  }) : assert(title is String || title is Widget),
+       assert(subtitle is String || subtitle is Widget || subtitle == null);
 
   Widget? _buildTitleWidget(BuildContext context) {
     if (title is String) {
@@ -36,11 +36,7 @@ class CustomListTile extends StatelessWidget {
     }
 
     if (title is Widget) return title as Widget;
-    throw ArgumentError.value(
-      title,
-      'title',
-      'Expected String or Widget',
-    );
+    throw ArgumentError.value(title, 'title', 'Expected String or Widget');
   }
 
   Widget? _buildSubtitleWidget(BuildContext context) {
@@ -87,6 +83,11 @@ class CustomListTile extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: options.borderRadius,
+          splashFactory: options.showSplash ? null : NoSplash.splashFactory,
+          splashColor: options.showSplash ? null : PaletteColors.transparent(),
+          highlightColor: options.showSplash
+              ? null
+              : PaletteColors.transparent(),
           child: OpacityWrapper(
             isOpaque: isDisabled,
             child: Ink(
@@ -108,9 +109,7 @@ class CustomListTile extends StatelessWidget {
                           leading!,
                           SizedBox(width: options.leadingIndent),
                         ],
-                        Expanded(
-                          child: _buildTitleAndSubtitleWidget(context),
-                        ),
+                        Expanded(child: _buildTitleAndSubtitleWidget(context)),
                       ],
                     ),
                   ),
@@ -142,6 +141,7 @@ class CustomListTileOptions {
   final CrossAxisAlignment contentAlignment;
   final TextStyle? titleStyle, subtitleStyle;
   final Color? backgroundColor;
+  final bool showSplash;
 
   const CustomListTileOptions({
     this.height,
@@ -156,6 +156,7 @@ class CustomListTileOptions {
     this.titleStyle,
     this.subtitleStyle,
     this.backgroundColor,
-  })  : assert(height == null || height >= 0),
-        assert(titleIndent >= 0 && leadingIndent >= 0 && trailingIndent >= 0);
+    this.showSplash = true,
+  }) : assert(height == null || height >= 0),
+       assert(titleIndent >= 0 && leadingIndent >= 0 && trailingIndent >= 0);
 }

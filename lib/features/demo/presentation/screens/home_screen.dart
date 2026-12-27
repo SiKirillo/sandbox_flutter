@@ -42,16 +42,11 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           child: ListView(
             children: [
-              DemoBrandTop(
-                trailing: DemoStatusBadge(label: badgeLabel),
-              ),
+              DemoBrandTop(trailing: DemoStatusBadge(label: badgeLabel)),
               SizedBox(height: 16.0),
               CustomText(
                 text: 'demo.home.eyebrow'.tr().toUpperCase(),
-                style: TextTypography.mono(
-                  letterSpacing: 1.2,
-                  color: PaletteColors.textGray(),
-                ),
+                style: _homeMicroStyle(),
                 isVerticalCentered: false,
               ),
               SizedBox(height: 8.0),
@@ -59,7 +54,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 text: greeting,
                 style: TextTypography.semiBold24().copyWith(
                   fontSize: 23.0,
+                  fontWeight: FontWeight.w700,
                   height: 1.22,
+                  letterSpacing: -0.345,
                   color: PaletteColors.text(),
                 ),
                 maxLines: 3,
@@ -78,6 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
               DemoSectionHead(
                 title: 'demo.home.modules'.tr(),
                 count: '05',
+                titleStyle: _homeSectionMicroStyle(),
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,20 +159,24 @@ class _HomeScreenState extends State<HomeScreen> {
                 title: 'demo.home.recent'.tr(),
                 count: '03',
                 margin: EdgeInsets.only(top: 18.0, bottom: 8.0),
+                titleStyle: _homeSectionMicroStyle(),
               ),
               DemoSurfaceTile(
                 title: 'demo.home.recent_camera'.tr(),
                 subtitle: 'demo.home.recent_camera_hint'.tr(),
+                homeRipple: true,
                 onTap: () => AppNavigation.push(CameraScreen.routePath),
               ),
               DemoSurfaceTile(
                 title: 'demo.home.recent_scanner'.tr(),
                 subtitle: 'demo.home.recent_scanner_hint'.tr(),
+                homeRipple: true,
                 onTap: () => AppNavigation.push(ScannerScreen.routePath),
               ),
               DemoSurfaceTile(
                 title: 'demo.home.recent_log'.tr(),
                 subtitle: 'demo.home.recent_log_hint'.tr(),
+                homeRipple: true,
                 onTap: () => AppNavigation.push(LoggerScreen.routePath),
               ),
             ],

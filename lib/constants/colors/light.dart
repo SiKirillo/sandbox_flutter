@@ -57,6 +57,9 @@ final class _LightPaletteColors {
   final moduleCover = Color(0xFFD0DAD3);
   final moduleCoverActive = Color(0xFFC5D0C9);
   final moduleSelected = Color(0xFFE6EEE8);
+  final moduleSelectedBorder = Color(0xB85865F2); // rgba(88,101,242,0.72)
+  final moduleSelectedInner = Color(0x475865F2); // rgba(88,101,242,0.28)
+  final moduleSelectedOuter = Color(0x1F5865F2); // rgba(88,101,242,0.12)
   final accentSoft = Color(0xFF5865F2);
   final noticeBg = Color(0xFFE8EAF8);
   final noticeBorder = Color(0x525865F2);
