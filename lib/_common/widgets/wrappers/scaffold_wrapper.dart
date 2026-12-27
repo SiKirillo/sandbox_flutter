@@ -65,6 +65,7 @@ class ScaffoldWrapper extends StatelessWidget {
               : null,
           body: SafeArea(
             top: options.safeArea.isContainsAtLeastOne([SafeAreaType.all, SafeAreaType.vertical, SafeAreaType.top]),
+            bottom: options.safeArea.isContainsAtLeastOne([SafeAreaType.all, SafeAreaType.vertical, SafeAreaType.bottom]),
             left: options.safeArea.isContainsAtLeastOne([SafeAreaType.all, SafeAreaType.horizontal, SafeAreaType.left]),
             right: options.safeArea.isContainsAtLeastOne([SafeAreaType.all, SafeAreaType.horizontal, SafeAreaType.right]),
             child: _buildChildWrapper(context),

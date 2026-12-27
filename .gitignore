@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Agent working files (custom-ai-settings)
+docs/specs/
+ui-review/
+.agent/

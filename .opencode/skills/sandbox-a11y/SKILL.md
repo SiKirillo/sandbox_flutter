@@ -11,14 +11,20 @@ UI, and fix the gaps that custom widgets introduce.
 
 ## Touch targets
 
-- Minimum 48×48 logical px. This project floor is 48, not 44. Defaults already
-  satisfy it: `SizeConstants.defaultButtonHeight` 56, icon button 48
+- Default hit area is 48×48 logical px. Minimum hit area is 20×20. Use 48
+  unless the design or an existing widget already uses a smaller hit area.
+  A hit area smaller than 20 is not allowed. The generic 40px default does
+  not replace this project rule. Defaults already meet 48:
+  `SizeConstants.defaultButtonHeight` 56, icon button 48
   (`CustomButton.icon`), switch 52×32.
 - `CustomButton` sets `tapTargetSize: MaterialTapTargetSize.shrinkWrap`; if you
-  shrink a button below 48 tall, wrap it so the tappable area stays >= 48.
-- `CustomCheckBox` (28 px visual) and `CustomSwitch` are gesture-driven: give
-  the row a generous `InkWell`/`GestureDetector` area and keep a 12–16 px gap
-  between the control and its label so both are easy to hit.
+  shrink a button below 48 tall, wrap it so the tappable area stays >= 48
+  unless the design names a smaller hit area. Never go below 20.
+- `CustomCheckBox` hit target defaults to 24 px (`size` plus `padding`), which
+  is above the 20 minimum. `CustomSwitch` is gesture-driven. When the control
+  sits in a labeled row, give the row a generous `InkWell`/`GestureDetector`
+  area and keep a 12–16 px gap between the control and its label so both are
+  easy to hit. Raise a lone checkbox toward 48 when it is the only target.
 - Do not attach destructive actions to drag-only gestures without a visible
   alternative.
 

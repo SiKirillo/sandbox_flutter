@@ -87,13 +87,17 @@ from tokens, no hardcoded colors.
 
 ## UI check scope
 
-When matching a mockup or rechecking a screen, finish one shot-list row
-before opening the next. After a fix, recapture only that row and rows
-the change touched. A shared `_common` widget or token change reopens every
-screen that uses it. A local screen fix does not reopen the rest of the app.
-The shot list covers every Controls-table row. Visual rows use the mockup
-checklist. Action rows need an observed Given/When/Then result. Full-app
-capture stays at the opening inventory and the first `ui-qa` walk.
+When matching a mockup or rechecking a screen, capture one screen state
+at a time. One capture closes every visual row visible on that state; each
+row still gets its own verdict. After a fix, recapture only that state and
+rows the change touched. A shared `_common` widget or token change reopens
+every screen that uses it. A local screen fix does not reopen the rest of
+the app. The shot list lives in `docs/specs/<feature>/spec.md`, or in
+`contract.md` on a light mockup change. If only `.agent/<feature>/` exists,
+copy it into `docs/specs/<feature>/` first. The shot list covers every
+Controls-table row. Visual rows use the mockup checklist. Action rows need
+an observed Given/When/Then result. Full-app capture stays at the opening
+inventory and the first `ui-qa` walk.
 
 `ui-qa` writes `qa-progress.md` in one `qa/` folder next to its own
 captures. After a stop or restart, resume from the first open row. Skip a

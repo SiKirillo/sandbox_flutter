@@ -31,6 +31,7 @@ class InAppDialogsProvider {
     final buildContext = context ?? _key.currentContext;
     if (buildContext == null) {
       LoggerService.logWarning('InAppDialogsProvider -> showBottomSheet(): build context is null');
+      return null;
     }
 
     return await showModalBottomSheet<T>(
@@ -48,7 +49,7 @@ class InAppDialogsProvider {
       enableDrag: isDraggable,
       useRootNavigator: true,
       useSafeArea: withSafeArea,
-      context: buildContext!,
+      context: buildContext,
       builder: (_) {
         final bottomSheet = Container(
           padding: EdgeInsets.only(
@@ -100,12 +101,13 @@ class InAppDialogsProvider {
     final buildContext = context ?? _key.currentContext;
     if (buildContext == null) {
       LoggerService.logWarning('InAppDialogsProvider -> showDialog(): build context is null');
+      return null;
     }
 
     return await showDialog<T>(
       barrierColor: withBarrierColor ? null : PaletteColors.transparent(),
       useRootNavigator: true,
-      context: buildContext!,
+      context: buildContext,
       builder: (_) {
         if (withBlur) {
           return BackdropFilter(
@@ -134,10 +136,11 @@ class InAppDialogsProvider {
     final buildContext = context ?? _key.currentContext;
     if (buildContext == null) {
       LoggerService.logWarning('InAppDialogsProvider -> showGeneralDialogCustom(): build context is null');
+      return null;
     }
 
     return await showGeneralDialog<T>(
-      context: buildContext!,
+      context: buildContext,
       useRootNavigator: true,
       barrierDismissible: barrierDismissible,
       barrierLabel: barrierLabel,
