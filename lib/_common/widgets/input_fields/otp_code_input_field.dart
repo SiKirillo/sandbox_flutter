@@ -12,6 +12,7 @@ class CustomOtpCodeInputField extends StatefulWidget {
   final CustomInputFieldOptions options;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
+  final ValueChanged<bool>? onFocusChange;
 
   const CustomOtpCodeInputField({
     super.key,
@@ -23,15 +24,18 @@ class CustomOtpCodeInputField extends StatefulWidget {
     this.options = const CustomInputFieldOptions(),
     this.onChanged,
     this.onFieldSubmitted,
+    this.onFocusChange,
   }) : assert(count >= 0);
 
   static final globalKey = GlobalKey<_CustomOtpCodeInputFieldState>();
 
   @override
-  State<CustomOtpCodeInputField> createState() => _CustomOtpCodeInputFieldState();
+  State<CustomOtpCodeInputField> createState() =>
+      _CustomOtpCodeInputFieldState();
 }
 
-class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with sms.CodeAutoFill {
+class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField>
+    with sms.CodeAutoFill {
   final _codeControllers = <TextEditingController>[];
   final _codeFocusNodes = <FocusNode>[];
 
@@ -43,19 +47,25 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
     super.initState();
     final inviteParentCodeFormatted = List<String?>.filled(widget.count, null);
     if (widget.initialValue != null) {
-      inviteParentCodeFormatted.setAll(0, widget.initialValue!.split('').take(widget.count));
+      inviteParentCodeFormatted.setAll(
+        0,
+        widget.initialValue!.split('').take(widget.count),
+      );
     }
 
-    _codeControllers.addAll(List.generate(
-      widget.count,
-      (index) => TextEditingController(
-        text: inviteParentCodeFormatted[index],
+    _codeControllers.addAll(
+      List.generate(
+        widget.count,
+        (index) =>
+            TextEditingController(text: inviteParentCodeFormatted[index]),
       ),
-    ));
-    _codeFocusNodes.addAll(List.generate(
-      widget.count,
-      (index) => FocusNode(),
-    ));
+    );
+    _codeFocusNodes.addAll(
+      List.generate(
+        widget.count,
+        (index) => FocusNode()..addListener(_onCellFocusChange),
+      ),
+    );
 
     listenForCode();
 
@@ -68,8 +78,22 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
 
   @override
   void dispose() {
+    for (final node in _codeFocusNodes) {
+      node.removeListener(_onCellFocusChange);
+      node.dispose();
+    }
+    for (final controller in _codeControllers) {
+      controller.dispose();
+    }
     cancel();
     super.dispose();
+  }
+
+  void _onCellFocusChange() {
+    if (widget.onFocusChange == null) {
+      return;
+    }
+    widget.onFocusChange!(_codeFocusNodes.any((node) => node.hasFocus));
   }
 
   void clear() {
@@ -85,10 +109,14 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
     }
 
     if (widget.onChanged != null) {
-      widget.onChanged!(_codeControllers.map((controller) => controller.value.text).join());
+      widget.onChanged!(
+        _codeControllers.map((controller) => controller.value.text).join(),
+      );
     }
 
-    final allInputFieldsValue = _codeControllers.map((controller) => controller.value.text).join();
+    final allInputFieldsValue = _codeControllers
+        .map((controller) => controller.value.text)
+        .join();
     if (_codeControllers.length == allInputFieldsValue.length) {
       FocusManager.instance.primaryFocus?.unfocus();
       _onFieldSubmittedHandler();
@@ -110,7 +138,9 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
     }
 
     if (widget.onChanged != null) {
-      widget.onChanged!(_codeControllers.map((controller) => controller.value.text).join());
+      widget.onChanged!(
+        _codeControllers.map((controller) => controller.value.text).join(),
+      );
     }
 
     _isPasteEvent = false;
@@ -131,7 +161,9 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
   void _onFieldSubmittedHandler() {
     if (widget.onFieldSubmitted == null) return;
 
-    final allInputFieldsValue = _codeControllers.map((controller) => controller.value.text).join();
+    final allInputFieldsValue = _codeControllers
+        .map((controller) => controller.value.text)
+        .join();
     if (_codeControllers.length == allInputFieldsValue.length) {
       widget.onFieldSubmitted!(allInputFieldsValue);
     }
@@ -162,20 +194,26 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
     }
 
     if (widget.onChanged != null) {
-      widget.onChanged!(_codeControllers.map((controller) => controller.value.text).join());
+      widget.onChanged!(
+        _codeControllers.map((controller) => controller.value.text).join(),
+      );
     }
 
-    final allInputFieldsValue = _codeControllers.map((controller) => controller.value.text).join();
+    final allInputFieldsValue = _codeControllers
+        .map((controller) => controller.value.text)
+        .join();
     if (_codeControllers.length == allInputFieldsValue.length) {
       FocusManager.instance.primaryFocus?.unfocus();
       _onFieldSubmittedHandler();
     } else {
-      FocusScope.of(context).requestFocus(_codeFocusNodes[math.min(j, _codeControllers.length - 1)]);
+      FocusScope.of(
+        context,
+      ).requestFocus(_codeFocusNodes[math.min(j, _codeControllers.length - 1)]);
     }
   }
 
   KeyEventResult _onKeyEventHandler(int index, KeyEvent event) {
-   if (event is KeyUpEvent) {
+    if (event is KeyUpEvent) {
       return KeyEventResult.handled;
     }
 
@@ -202,26 +240,28 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
     final inputFieldElements = <Widget>[];
     for (int i = 0; i < _codeControllers.length; i++) {
       // Mockup `.otp-row`: equal columns, 8 px gap, 48 px cells.
-      inputFieldElements.add(Expanded(
-        child: SizedBox(
-          height: 48.0,
-          child: _OtpCodeInputTextField(
-            key: ValueKey(_codeControllers[i].hashCode),
-            controller: _codeControllers[i],
-            focusNode: _codeFocusNodes[i],
-            isDisabled: widget.isDisabled,
-            isOnError: widget.errorText != null || widget.isOnError,
-            inputAction: i == _codeControllers.length - 1
-                ? TextInputAction.send
-                : TextInputAction.next,
-            onChanged: (value) => _onChangedHandler(i, value),
-            onEditingComplete: () => _onEditingCompleteHandler(i),
-            onFieldSubmitted: (value) => _onFieldSubmittedHandler(),
-            onOverflow: (value) => _onOverflowHandler(i, value),
-            onKeyEvent: (event) => _onKeyEventHandler(i, event),
+      inputFieldElements.add(
+        Expanded(
+          child: SizedBox(
+            height: 48.0,
+            child: _OtpCodeInputTextField(
+              key: ValueKey(_codeControllers[i].hashCode),
+              controller: _codeControllers[i],
+              focusNode: _codeFocusNodes[i],
+              isDisabled: widget.isDisabled,
+              isOnError: widget.errorText != null || widget.isOnError,
+              inputAction: i == _codeControllers.length - 1
+                  ? TextInputAction.send
+                  : TextInputAction.next,
+              onChanged: (value) => _onChangedHandler(i, value),
+              onEditingComplete: () => _onEditingCompleteHandler(i),
+              onFieldSubmitted: (value) => _onFieldSubmittedHandler(),
+              onOverflow: (value) => _onOverflowHandler(i, value),
+              onKeyEvent: (event) => _onKeyEventHandler(i, event),
+            ),
           ),
         ),
-      ));
+      );
 
       if (i + 1 < _codeControllers.length) {
         inputFieldElements.add(SizedBox(width: 8.0));
@@ -237,9 +277,7 @@ class _CustomOtpCodeInputFieldState extends State<CustomOtpCodeInputField> with 
       children: [
         Container(
           color: PaletteColors.transparent(),
-          child: Row(
-            children: _buildInputFieldBody(),
-          ),
+          child: Row(children: _buildInputFieldBody()),
         ),
         if (widget.errorText != null)
           Padding(
@@ -360,7 +398,10 @@ class _OtpCodeInputTextFieldState extends State<_OtpCodeInputTextField> {
     return textStyle;
   }
 
-  InputBorder _getBorderDecoration({bool isFocused = false, bool isDisabled = false}) {
+  InputBorder _getBorderDecoration({
+    bool isFocused = false,
+    bool isDisabled = false,
+  }) {
     Color? color;
     if (isDisabled) color ??= PaletteColors.buttonBorderAlternative();
     if (widget.isOnError) color ??= PaletteColors.textFieldError();
@@ -396,15 +437,13 @@ class _OtpCodeInputTextFieldState extends State<_OtpCodeInputTextField> {
           contentPadding: const EdgeInsets.symmetric(vertical: 14.0),
           fillColor: PaletteColors.textField(),
         ),
+
         /// Don't ruin formatters order
         inputFormatters: [
           FilteringTextInputFormatter.deny(RegExp(r'\s')),
           FilteringTextInputFormatter.allow(RegExp(r'\d')),
           UncommonSymbolsInputFormatter(),
-          OverflowInputFormatter(
-            maxSymbols: 1,
-            onOverflow: _onOverflowHandler,
-          ),
+          OverflowInputFormatter(maxSymbols: 1, onOverflow: _onOverflowHandler),
           LengthLimitingTextInputFormatter(1),
         ],
         cursorColor: widget.isOnError

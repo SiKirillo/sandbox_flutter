@@ -30,20 +30,20 @@ class InAppDialogsProvider {
     LoggerService.logTrace('InAppDialogsProvider -> showBottomSheet()');
     final buildContext = context ?? _key.currentContext;
     if (buildContext == null) {
-      LoggerService.logWarning('InAppDialogsProvider -> showBottomSheet(): build context is null');
+      LoggerService.logWarning(
+        'InAppDialogsProvider -> showBottomSheet(): build context is null',
+      );
       return null;
     }
 
     return await showModalBottomSheet<T>(
-      constraints: BoxConstraints(
-        maxWidth: double.maxFinite,
-      ),
+      constraints: BoxConstraints(maxWidth: double.maxFinite),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(24.0),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.0)),
       ),
-      barrierColor: withBarrierColor ? null : PaletteColors.transparent(),
+      barrierColor: withBarrierColor
+          ? PaletteColors.barrier()
+          : PaletteColors.transparent(),
       backgroundColor: PaletteColors.transparent(),
       isScrollControlled: true,
       enableDrag: isDraggable,
@@ -60,9 +60,7 @@ class InAppDialogsProvider {
           ),
           decoration: BoxDecoration(
             color: PaletteColors.dialog(),
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(24.0),
-            ),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24.0)),
             boxShadow: [
               BoxShadow(
                 color: PaletteColors.textBlack().withValues(alpha: 0.45),
@@ -72,9 +70,7 @@ class InAppDialogsProvider {
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(24.0),
-            ),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24.0)),
             child: child,
           ),
         );
@@ -100,12 +96,16 @@ class InAppDialogsProvider {
     LoggerService.logTrace('InAppDialogsProvider -> showDialog()');
     final buildContext = context ?? _key.currentContext;
     if (buildContext == null) {
-      LoggerService.logWarning('InAppDialogsProvider -> showDialog(): build context is null');
+      LoggerService.logWarning(
+        'InAppDialogsProvider -> showDialog(): build context is null',
+      );
       return null;
     }
 
     return await showDialog<T>(
-      barrierColor: withBarrierColor ? null : PaletteColors.transparent(),
+      barrierColor: withBarrierColor
+          ? PaletteColors.barrier()
+          : PaletteColors.transparent(),
       useRootNavigator: true,
       context: buildContext,
       builder: (_) {
@@ -135,7 +135,9 @@ class InAppDialogsProvider {
     LoggerService.logTrace('InAppDialogsProvider -> showGeneralDialogCustom()');
     final buildContext = context ?? _key.currentContext;
     if (buildContext == null) {
-      LoggerService.logWarning('InAppDialogsProvider -> showGeneralDialogCustom(): build context is null');
+      LoggerService.logWarning(
+        'InAppDialogsProvider -> showGeneralDialogCustom(): build context is null',
+      );
       return null;
     }
 
@@ -147,12 +149,17 @@ class InAppDialogsProvider {
       barrierColor: barrierColor ?? PaletteColors.transparent(),
       transitionDuration: transitionDuration,
       pageBuilder: (dialogContext, animation, secondaryAnimation) => child,
-      transitionBuilder: transitionBuilder ?? (context, animation, secondaryAnimation, child) {
-        return FadeTransition(
-          opacity: CurvedAnimation(parent: animation, curve: Curves.easeInOut),
-          child: child,
-        );
-      },
+      transitionBuilder:
+          transitionBuilder ??
+          (context, animation, secondaryAnimation, child) {
+            return FadeTransition(
+              opacity: CurvedAnimation(
+                parent: animation,
+                curve: Curves.easeInOut,
+              ),
+              child: child,
+            );
+          },
     );
   }
 }

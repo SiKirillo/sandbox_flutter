@@ -19,6 +19,46 @@ class CustomSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (reduceMotion) {
+      return Semantics(
+        toggled: value,
+        button: true,
+        child: GestureDetector(
+          onTap: () => onChanged(!value),
+          child: SizedBox(
+            height: size.height,
+            width: size.width,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: value
+                    ? PaletteColors.switchActiveBG()
+                    : PaletteColors.switchInactiveBG(),
+                borderRadius: BorderRadius.circular(size.height / 2),
+              ),
+              child: Align(
+                alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.all(2.0),
+                  child: SizedBox.square(
+                    dimension: size.height - 4.0,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: value
+                            ? PaletteColors.switchActiveThumb()
+                            : PaletteColors.switchInactiveThumb(),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     return SizedBox(
       height: size.height,
       width: size.width,

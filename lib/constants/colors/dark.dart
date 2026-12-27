@@ -52,6 +52,7 @@ final class _DarkPaletteColors {
   final strokeAlternative = Color(0xFF4E5058); // Stronger chrome
 
   final transparent = Color(0x00000000);
+  final barrier = Color(0x8A000000); // rgba(0,0,0,.54)
 
   /// Scaffold & dialogs
   final scaffold = Color(0xFF313338); // App bg

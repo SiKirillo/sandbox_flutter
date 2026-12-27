@@ -17,6 +17,10 @@ CustomButtonOptions get demoShellButtonOptions => CustomButtonOptions(
   textStyle: TextTypography.semiBold14().copyWith(height: 1.0),
 );
 
+/// Gallery mockup buttons add press-ripple and the 1px press offset.
+CustomButtonOptions get demoGalleryButtonOptions =>
+    demoShellButtonOptions.copyWith(pressMotion: true);
+
 TextStyle _shellMicroStyle() {
   // Mockup `.block-label` / `.micro` — Space Mono, 9px, wide tracking.
   return TextTypography.mono(
@@ -40,6 +44,16 @@ TextStyle _homeMicroStyle() {
 /// Home section heads use mockup `--soft`, while the eyebrow stays `--muted`.
 TextStyle _homeSectionMicroStyle() {
   return _homeMicroStyle().copyWith(color: PaletteColors.textAlternative());
+}
+
+/// Account mockup `.micro` is 10px / 0.12em. Widgets keep [_shellMicroStyle].
+TextStyle _accountMicroStyle() {
+  return _homeMicroStyle();
+}
+
+/// Account section heads use mockup `--soft`.
+TextStyle _accountSectionMicroStyle() {
+  return _homeSectionMicroStyle();
 }
 
 TextStyle _shellCountStyle() {
@@ -270,7 +284,7 @@ class DemoSurfaceTile extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(bottom: 8.0),
       child: homeRipple
-          ? _HomePressRipple(
+          ? PressRippleHost(
               borderRadius: BorderRadius.circular(12.0),
               child: tile,
             )
@@ -312,114 +326,6 @@ Widget _coverChip(String text, {required Color color}) {
 
 int _coverCachePx(BuildContext context, double logical) {
   return (logical * MediaQuery.devicePixelRatioOf(context)).round();
-}
-
-/// Mockup press ripple: circle from the pointer, scale 0→1 and fade in 480ms.
-class _HomePressRipple extends StatefulWidget {
-  final Widget child;
-  final BorderRadius borderRadius;
-
-  const _HomePressRipple({required this.child, required this.borderRadius});
-
-  @override
-  State<_HomePressRipple> createState() => _HomePressRippleState();
-}
-
-class _HomePressRippleState extends State<_HomePressRipple>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _ripple;
-  Offset? _origin;
-
-  @override
-  void initState() {
-    super.initState();
-    _ripple =
-        AnimationController(vsync: this, duration: OtherConstants.pressRipple)
-          ..addStatusListener((status) {
-            if (status == AnimationStatus.completed && mounted) {
-              setState(() => _origin = null);
-            }
-          });
-  }
-
-  @override
-  void dispose() {
-    _ripple.dispose();
-    super.dispose();
-  }
-
-  void _onPointerDown(PointerDownEvent event) {
-    if (MediaQuery.disableAnimationsOf(context)) {
-      return;
-    }
-    setState(() => _origin = event.localPosition);
-    _ripple.forward(from: 0.0);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: Listener(
-        onPointerDown: _onPointerDown,
-        child: ClipRRect(
-          borderRadius: widget.borderRadius,
-          child: Stack(
-            children: [
-              widget.child,
-              if (_origin != null)
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: AnimatedBuilder(
-                      animation: _ripple,
-                      builder: (context, _) {
-                        return CustomPaint(
-                          painter: _PressRipplePainter(
-                            origin: _origin!,
-                            progress: OtherConstants.pressRippleCurve.transform(
-                              _ripple.value,
-                            ),
-                            color: PaletteColors.text().withValues(alpha: 0.28),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PressRipplePainter extends CustomPainter {
-  final Offset origin;
-  final double progress;
-  final Color color;
-
-  const _PressRipplePainter({
-    required this.origin,
-    required this.progress,
-    required this.color,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Mockup ripple diameter is `max(width, height) * 2`.
-    final maxRadius = size.width > size.height ? size.width : size.height;
-    final radius = maxRadius * progress;
-    final paint = Paint()
-      ..color = color.withValues(alpha: color.a * (1.0 - progress));
-    canvas.drawCircle(origin, radius, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _PressRipplePainter oldDelegate) {
-    return oldDelegate.origin != origin ||
-        oldDelegate.progress != progress ||
-        oldDelegate.color != color;
-  }
 }
 
 /// Module card from the home library grid.
@@ -750,7 +656,7 @@ class _DemoModuleCardState extends State<DemoModuleCard>
                             Positioned.fill(
                               child: IgnorePointer(
                                 child: CustomPaint(
-                                  painter: _PressRipplePainter(
+                                  painter: PressRipplePainter(
                                     origin: _rippleOrigin!,
                                     progress: OtherConstants.pressRippleCurve
                                         .transform(_ripple.value),
@@ -790,126 +696,148 @@ class _DemoModuleCardState extends State<DemoModuleCard>
 ///
 /// The Ember disc and switch stop are drawn so the later theme can reuse this
 /// control. A tap keeps Midnight; [PaletteColors] does not switch.
-class DemoThemeCard extends StatelessWidget {
+class DemoThemeCard extends StatefulWidget {
   final VoidCallback? onTap;
 
   const DemoThemeCard({super.key, this.onTap});
 
   @override
+  State<DemoThemeCard> createState() => _DemoThemeCardState();
+}
+
+class _DemoThemeCardState extends State<DemoThemeCard> {
+  bool _pressed = false;
+
+  void _setPressed(bool value) {
+    if (_pressed == value) return;
+    setState(() => _pressed = value);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return Semantics(
       button: true,
       label: 'demo.gallery.theme_midnight'.tr(),
-      child: Material(
-        color: PaletteColors.elevatedSurface(),
-        borderRadius: BorderRadius.circular(14.0),
-        child: InkWell(
-          onTap: onTap,
+      child: AnimatedScale(
+        scale: _pressed && !reduceMotion ? 0.995 : 1.0,
+        duration: reduceMotion ? Duration.zero : OtherConstants.motionFast,
+        curve: OtherConstants.easeStandard,
+        child: Material(
+          color: PaletteColors.elevatedSurface(),
           borderRadius: BorderRadius.circular(14.0),
-          child: Ink(
-            height: 76.0,
-            padding: const EdgeInsets.all(12.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14.0),
-              border: Border.all(
-                color: PaletteColors.buttonBorderAlternative(),
+          child: InkWell(
+            onTap: widget.onTap,
+            onHighlightChanged: _setPressed,
+            splashFactory: NoSplash.splashFactory,
+            splashColor: PaletteColors.transparent(),
+            highlightColor: PaletteColors.transparent(),
+            borderRadius: BorderRadius.circular(14.0),
+            child: Ink(
+              height: 76.0,
+              padding: const EdgeInsets.all(12.0),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14.0),
+                border: Border.all(
+                  color: PaletteColors.buttonBorderAlternative(),
+                ),
+                gradient: RadialGradient(
+                  center: const Alignment(-0.52, 0.0),
+                  radius: 0.9,
+                  colors: [
+                    PaletteColors.themeMidnightGlow(),
+                    PaletteColors.elevatedSurface().withValues(alpha: 0.0),
+                  ],
+                ),
               ),
-              gradient: RadialGradient(
-                center: const Alignment(-0.52, 0.0),
-                radius: 0.9,
-                colors: [
-                  PaletteColors.themeMidnightGlow(),
-                  PaletteColors.elevatedSurface().withValues(alpha: 0.0),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44.0,
+                    height: 44.0,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          PaletteColors.themeMidnightStart(),
+                          PaletteColors.themeMidnightEnd(),
+                        ],
+                      ),
+                      border: Border.all(color: PaletteColors.buttonBorder()),
+                    ),
+                  ),
+                  SizedBox(width: 12.0),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomText(
+                          text: 'demo.gallery.theme_midnight'.tr(),
+                          style: TextTypography.semiBold14().copyWith(
+                            color: PaletteColors.text(),
+                          ),
+                          isVerticalCentered: false,
+                        ),
+                        SizedBox(height: 2.0),
+                        CustomText(
+                          text: 'demo.gallery.theme_midnight_hint'.tr(),
+                          style: TextTypography.regular12().copyWith(
+                            fontSize: 11.0,
+                            height: 1.35,
+                            color: PaletteColors.textGray(),
+                          ),
+                          maxLines: 1,
+                          isVerticalCentered: false,
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(width: 12.0),
+                  Container(
+                    width: 60.0,
+                    height: 34.0,
+                    padding: const EdgeInsets.all(3.0),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(999.0),
+                      gradient: LinearGradient(
+                        colors: [
+                          PaletteColors.themeMidnightStart(),
+                          PaletteColors.themeMidnightEnd(),
+                          EmberPaletteColors.themeStart,
+                        ],
+                        stops: const [0.0, 0.52, 1.0],
+                      ),
+                      border: Border.all(
+                        color: PaletteColors.buttonBorderAlternative(),
+                      ),
+                    ),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        width: 28.0,
+                        height: 28.0,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: PaletteColors.text(),
+                          shape: BoxShape.circle,
+                        ),
+                        child: SvgPicture.asset(
+                          ImageConstants.themeMoon,
+                          width: 16.0,
+                          height: 16.0,
+                          colorFilter: ColorFilter.mode(
+                            PaletteColors.scaffold(),
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 44.0,
-                  height: 44.0,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        PaletteColors.themeMidnightStart(),
-                        PaletteColors.themeMidnightEnd(),
-                      ],
-                    ),
-                    border: Border.all(color: PaletteColors.buttonBorder()),
-                  ),
-                ),
-                SizedBox(width: 12.0),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CustomText(
-                        text: 'demo.gallery.theme_midnight'.tr(),
-                        style: TextTypography.semiBold14().copyWith(
-                          color: PaletteColors.text(),
-                        ),
-                        isVerticalCentered: false,
-                      ),
-                      SizedBox(height: 2.0),
-                      CustomText(
-                        text: 'demo.gallery.theme_midnight_hint'.tr(),
-                        style: TextTypography.regular12().copyWith(
-                          fontSize: 11.0,
-                          height: 1.35,
-                          color: PaletteColors.textGray(),
-                        ),
-                        maxLines: 1,
-                        isVerticalCentered: false,
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(width: 12.0),
-                Container(
-                  width: 60.0,
-                  height: 34.0,
-                  padding: const EdgeInsets.all(3.0),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(999.0),
-                    gradient: LinearGradient(
-                      colors: [
-                        PaletteColors.themeMidnightStart(),
-                        PaletteColors.themeMidnightEnd(),
-                        EmberPaletteColors.themeStart,
-                      ],
-                      stops: const [0.0, 0.52, 1.0],
-                    ),
-                    border: Border.all(
-                      color: PaletteColors.buttonBorderAlternative(),
-                    ),
-                  ),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Container(
-                      width: 28.0,
-                      height: 28.0,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: PaletteColors.text(),
-                        shape: BoxShape.circle,
-                      ),
-                      child: SvgPicture.asset(
-                        ImageConstants.themeMoon,
-                        width: 16.0,
-                        height: 16.0,
-                        colorFilter: ColorFilter.mode(
-                          PaletteColors.scaffold(),
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
             ),
           ),
         ),

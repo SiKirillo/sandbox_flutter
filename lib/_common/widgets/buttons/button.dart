@@ -3,12 +3,7 @@ part of '../../common.dart';
 /// Visual kind of [CustomButton]: filled, bordered, icon, or text.
 ///
 /// The type picks the decoration and the default size. It is not a separate widget.
-enum CustomButtonType {
-  filled,
-  bordered,
-  icon,
-  text,
-}
+enum CustomButtonType { filled, bordered, icon, text }
 
 /// Color role for [CustomButton], resolved by [PaletteColors.button].
 ///
@@ -50,7 +45,10 @@ class CustomButton extends StatelessWidget {
   const CustomButton.icon({
     super.key,
     required this.content,
-    this.options = const CustomButtonOptions(size: 48.0, borderRadius: BorderRadius.all(Radius.circular(48.0))),
+    this.options = const CustomButtonOptions(
+      size: 48.0,
+      borderRadius: BorderRadius.all(Radius.circular(48.0)),
+    ),
     this.type = CustomButtonType.icon,
     this.isExpanded = false,
     this.isDisabled = false,
@@ -61,7 +59,10 @@ class CustomButton extends StatelessWidget {
   const CustomButton.text({
     super.key,
     required this.content,
-    this.options = const CustomButtonOptions(height: 32.0, padding: EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0)),
+    this.options = const CustomButtonOptions(
+      height: 32.0,
+      padding: EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+    ),
     this.type = CustomButtonType.text,
     this.isExpanded = false,
     this.isDisabled = false,
@@ -77,7 +78,8 @@ class CustomButton extends StatelessWidget {
     switch (type) {
       case CustomButtonType.filled:
         return BoxDecoration(
-          color: options.backgroundColor ?? PaletteColors.button(options.variant),
+          color:
+              options.backgroundColor ?? PaletteColors.button(options.variant),
           borderRadius: options.borderRadius,
           boxShadow: options.boxShadow,
         );
@@ -85,7 +87,9 @@ class CustomButton extends StatelessWidget {
       case CustomButtonType.bordered:
         return BoxDecoration(
           color: options.backgroundColor ?? PaletteColors.transparent(),
-          border: Border.all(color: options.borderColor ?? PaletteColors.buttonBorder()),
+          border: Border.all(
+            color: options.borderColor ?? PaletteColors.buttonBorder(),
+          ),
           borderRadius: options.borderRadius,
           boxShadow: options.boxShadow,
         );
@@ -101,10 +105,8 @@ class CustomButton extends StatelessWidget {
 
   Color _resolveContentColor() {
     return switch (type) {
-      CustomButtonType.bordered =>
-        options.contentColor ?? PaletteColors.text(),
-      _ =>
-        options.contentColor ?? PaletteColors.buttonContent(options.variant),
+      CustomButtonType.bordered => options.contentColor ?? PaletteColors.text(),
+      _ => options.contentColor ?? PaletteColors.buttonContent(options.variant),
     };
   }
 
@@ -125,6 +127,7 @@ class CustomButton extends StatelessWidget {
         text: content as String,
         style: baseStyle.copyWith(color: contentColor),
         textAlign: TextAlign.center,
+
         /// Without this text takes the full max width from parent constraints.
         // textWidthBasis: hugContent ? TextWidthBasis.longestLine : null,
         maxLines: 3,
@@ -133,11 +136,7 @@ class CustomButton extends StatelessWidget {
     }
 
     if (content is Widget) return content as Widget;
-    throw ArgumentError.value(
-      content,
-      'content',
-      'Expected String or Widget',
-    );
+    throw ArgumentError.value(content, 'content', 'Expected String or Widget');
   }
 
   @override
@@ -188,9 +187,15 @@ class CustomButton extends StatelessWidget {
 
     final isIcon = type == CustomButtonType.icon;
     final height = isIcon ? options.size : options.height;
-    final width = isExpanded ? double.maxFinite : (isIcon ? options.size : options.width);
+    final width = isExpanded
+        ? double.maxFinite
+        : (isIcon ? options.size : options.width);
 
-    return AbsorbPointer(
+    final radius = options.borderRadius is BorderRadius
+        ? options.borderRadius as BorderRadius
+        : BorderRadius.circular(12.0);
+
+    Widget button = AbsorbPointer(
       absorbing: isDisabled || isLoading,
       child: Opacity(
         opacity: isDisabled ? 0.45 : 1.0,
@@ -205,16 +210,29 @@ class CustomButton extends StatelessWidget {
               padding: options.padding,
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              // foregroundColor: _getSplashColor(),
-              shape: RoundedRectangleBorder(
-                borderRadius: options.borderRadius,
-              ),
+              splashFactory: options.pressMotion
+                  ? NoSplash.splashFactory
+                  : null,
+              overlayColor: options.pressMotion
+                  ? PaletteColors.transparent()
+                  : options.splashColor,
+              shape: RoundedRectangleBorder(borderRadius: options.borderRadius),
             ),
             child: _buildContentWidget(context),
           ),
         ),
       ),
     );
+
+    if (options.pressMotion && !isDisabled && !isLoading) {
+      button = PressRippleHost(
+        borderRadius: radius,
+        pressOffset: type != CustomButtonType.text,
+        child: button,
+      );
+    }
+
+    return button;
   }
 }
 
@@ -236,6 +254,7 @@ final class CustomButtonOptions {
   final List<BoxShadow>? boxShadow;
   final TextStyle? textStyle;
   final CustomButtonVariant variant;
+  final bool pressMotion;
 
   const CustomButtonOptions({
     this.height = SizeConstants.defaultButtonHeight,
@@ -253,6 +272,7 @@ final class CustomButtonOptions {
     this.boxShadow,
     this.textStyle,
     this.variant = CustomButtonVariant.primary,
+    this.pressMotion = false,
   });
 
   CustomButtonOptions copyWith({
@@ -271,6 +291,7 @@ final class CustomButtonOptions {
     List<BoxShadow>? boxShadow,
     TextStyle? textStyle,
     CustomButtonVariant? variant,
+    bool? pressMotion,
   }) {
     return CustomButtonOptions(
       height: height ?? this.height,
@@ -288,6 +309,7 @@ final class CustomButtonOptions {
       boxShadow: boxShadow ?? this.boxShadow,
       textStyle: textStyle ?? this.textStyle,
       variant: variant ?? this.variant,
+      pressMotion: pressMotion ?? this.pressMotion,
     );
   }
 }

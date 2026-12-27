@@ -139,7 +139,7 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
 
   TextStyle _getHintTextStyle() {
     return TextTypography.medium12().copyWith(
-      color: PaletteColors.textFieldTextHint(),
+      color: PaletteColors.textGray(),
       decorationThickness: 0.0,
     );
   }
@@ -150,8 +150,8 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
       return PaletteColors.textFieldTextHint();
     }
 
-    /// On focused processing
-    if (isProcessing && widget.isProcessing && _isFocused) {
+    /// Mockup `.spin` uses the accent stroke on the processing field.
+    if (isProcessing && widget.isProcessing) {
       return PaletteColors.textFieldFocused();
     }
 
@@ -196,9 +196,9 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
 
   Widget? _buildPrefixIconWidget() {
     return Padding(
-      padding: EdgeInsets.only(
-        left: widget.options.prefixPadding.left,
-        right: widget.options.prefixPadding.right,
+      padding: const EdgeInsets.only(
+        left: 12.0,
+        right: 2.0,
       ),
       child: SizedBox(
         height: 48.0,
@@ -207,10 +207,15 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SvgPicture.asset(
-              ImageConstants.search,
-              height: 20.0,
-              width: 20.0,
-              colorFilter: ColorFilter.mode(_getIconColor(), BlendMode.srcIn),
+              ImageConstants.searchAffix,
+              width: 8.0,
+              height: 8.0,
+              colorFilter: ColorFilter.mode(
+                widget.isDisabled
+                    ? PaletteColors.textFieldTextHint()
+                    : PaletteColors.textGray(),
+                BlendMode.srcIn,
+              ),
             ),
             if (widget.prefixIcon != null) ...[
               SizedBox(width: 4.0),
@@ -293,9 +298,9 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
               suffixIcon: _buildSuffixIconWidget(),
               isDense: true,
               filled: true,
-              contentPadding: SizeConstants.defaultTextInputSearchPadding,
+              contentPadding: const EdgeInsets.fromLTRB(0.0, 14.0, 12.0, 14.0),
               prefixIconConstraints: const BoxConstraints(
-                minWidth: 40.0,
+                minWidth: 22.0,
                 minHeight: 48.0,
               ),
               suffixIconConstraints: const BoxConstraints(

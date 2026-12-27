@@ -26,6 +26,7 @@ class CustomCheckBox extends StatelessWidget {
 
   BoxDecoration _borderDecoration() {
     return BoxDecoration(
+      color: options.fillColor ?? PaletteColors.textField(),
       borderRadius: BorderRadius.circular(options.borderRadius),
       border: Border.all(
         color: options.borderColor ?? PaletteColors.checkboxBorder(),
@@ -80,7 +81,9 @@ class CustomCheckBox extends StatelessWidget {
           width: options.size,
           padding: options.padding,
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : options.duration,
             child: _buildCheckbox(),
           ),
         ),
@@ -103,6 +106,8 @@ class CustomCheckBoxOptions {
   final Color? tappedColor;
   final Color? borderColor;
   final Color? checkColor;
+  final Color? fillColor;
+  final Duration duration;
 
   const CustomCheckBoxOptions({
     this.size = 24.0,
@@ -113,5 +118,7 @@ class CustomCheckBoxOptions {
     this.tappedColor,
     this.borderColor,
     this.checkColor,
+    this.fillColor,
+    this.duration = OtherConstants.motionBase,
   });
 }

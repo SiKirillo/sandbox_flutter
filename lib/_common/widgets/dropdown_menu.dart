@@ -216,6 +216,15 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
             child: InkWell(
               key: _buttonKey,
               onTap: _openMenu,
+              splashFactory:
+                  widget.options.splashColor == PaletteColors.transparent()
+                  ? NoSplash.splashFactory
+                  : null,
+              splashColor: widget.options.splashColor,
+              highlightColor:
+                  widget.options.splashColor == PaletteColors.transparent()
+                  ? PaletteColors.transparent()
+                  : null,
               borderRadius: widget.options.borderRadius is BorderRadius
                   ? widget.options.borderRadius as BorderRadius
                   : BorderRadius.circular(12.0),
@@ -239,16 +248,18 @@ class _CustomDropdownMenuState<T> extends State<CustomDropdownMenu<T>> {
                           isVerticalCentered: false,
                         ),
                       ),
-                      SizedBox(width: 8.0),
-                      SvgPicture.asset(
-                        ImageConstants.chevronDown,
-                        height: 16.0,
-                        width: 16.0,
-                        colorFilter: ColorFilter.mode(
-                          _getIconColor(),
-                          BlendMode.srcIn,
+                      if (widget.options.showChevron) ...[
+                        SizedBox(width: 8.0),
+                        SvgPicture.asset(
+                          ImageConstants.chevronDown,
+                          height: 16.0,
+                          width: 16.0,
+                          colorFilter: ColorFilter.mode(
+                            _getIconColor(),
+                            BlendMode.srcIn,
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                 ),
@@ -282,6 +293,7 @@ class CustomDropdownOptions {
   final BoxDecoration? decoration;
   final BoxDecoration? dropdownDecoration;
   final Color? splashColor;
+  final bool showChevron;
 
   const CustomDropdownOptions({
     this.height = 56.0,
@@ -295,5 +307,6 @@ class CustomDropdownOptions {
     this.decoration,
     this.dropdownDecoration,
     this.splashColor,
+    this.showChevron = true,
   });
 }

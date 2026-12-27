@@ -5,8 +5,13 @@ class LoginScreen extends StatefulWidget {
 
   /// When true, the form is the Account tab body and does not build its own scaffold.
   final bool embedded;
+  final AccountGateIntent gateIntent;
 
-  const LoginScreen({super.key, this.embedded = false});
+  const LoginScreen({
+    super.key,
+    this.embedded = false,
+    this.gateIntent = AccountGateIntent.initial,
+  });
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -15,9 +20,14 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _nameController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _nameFocus = FocusNode();
+  final _passwordFocus = FocusNode();
   bool _canSubmit = false;
   bool _busy = false;
   String? _errorText;
+  String? _statusText;
+  bool _statusIsError = false;
+  bool _intentConsumed = false;
 
   @override
   void initState() {
@@ -28,6 +38,22 @@ class _LoginScreenState extends State<LoginScreen> {
     _nameController.addListener(_refreshSubmit);
     _passwordController.addListener(_refreshSubmit);
     _canSubmit = true;
+    if (widget.embedded &&
+        widget.gateIntent == AccountGateIntent.afterCreateAccount) {
+      _statusText = 'demo.login.create_status'.tr();
+      _intentConsumed = true;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => _consumeGateIntent());
+  }
+
+  @override
+  void didUpdateWidget(covariant LoginScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.gateIntent != oldWidget.gateIntent &&
+        widget.gateIntent != AccountGateIntent.initial) {
+      _intentConsumed = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _consumeGateIntent());
+    }
   }
 
   @override
@@ -36,6 +62,8 @@ class _LoginScreenState extends State<LoginScreen> {
     _passwordController.removeListener(_refreshSubmit);
     _nameController.dispose();
     _passwordController.dispose();
+    _nameFocus.dispose();
+    _passwordFocus.dispose();
     super.dispose();
   }
 
@@ -43,12 +71,16 @@ class _LoginScreenState extends State<LoginScreen> {
     final next =
         _nameController.text.trim().isNotEmpty &&
         _passwordController.text.isNotEmpty;
-    if (next == _canSubmit && _errorText == null) {
+    if (next == _canSubmit && _errorText == null && _statusText == null) {
       return;
     }
     setState(() {
       _canSubmit = next;
       _errorText = null;
+      if (next && _statusIsError) {
+        _statusText = null;
+        _statusIsError = false;
+      }
     });
   }
 
@@ -66,8 +98,77 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  void _consumeGateIntent() {
+    if (!mounted || !widget.embedded) {
+      return;
+    }
+    if (widget.gateIntent != AccountGateIntent.afterCreateAccount) {
+      return;
+    }
+    if (!_intentConsumed) {
+      _intentConsumed = true;
+      setState(() {
+        _statusText = 'demo.login.create_status'.tr();
+        _statusIsError = false;
+      });
+    }
+    _focusName();
+  }
+
+  void _focusName() {
+    _nameFocus.requestFocus();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) {
+        return;
+      }
+      final fieldContext = _nameFocus.context;
+      if (fieldContext == null) {
+        return;
+      }
+      Scrollable.ensureVisible(
+        fieldContext,
+        alignment: 0.15,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : OtherConstants.defaultAnimationDuration,
+      );
+    });
+  }
+
+  void _showEmptyStatus() {
+    setState(() {
+      _statusText = 'demo.login.empty_status'.tr();
+      _statusIsError = true;
+    });
+    if (_nameController.text.trim().isEmpty) {
+      _focusName();
+      return;
+    }
+    _passwordFocus.requestFocus();
+  }
+
+  void _onCreateAccountLink() {
+    if (_busy) {
+      return;
+    }
+    if (!widget.embedded) {
+      AppNavigation.push(RegistrationScreen.routePath);
+      return;
+    }
+    setState(() {
+      _statusText = 'demo.login.create_status'.tr();
+      _statusIsError = false;
+    });
+    _focusName();
+  }
+
   Future<void> _onLogin() {
+    if (widget.embedded && !_canSubmit) {
+      _showEmptyStatus();
+      return Future.value();
+    }
     return _guard(() async {
+      final name = _nameController.text.trim();
       final error = await locator<DemoAuthRepository>().login(
         name: _nameController.text,
         password: _passwordController.text,
@@ -83,6 +184,17 @@ class _LoginScreenState extends State<LoginScreen> {
         return;
       }
 
+      if (widget.embedded) {
+        locator<InAppNotificationProvider>().addNotification(
+          InAppNotificationData.success(
+            title: 'demo.account.signed_in_title'.tr(),
+            message: 'demo.account.signed_in_body'.tr(
+              namedArgs: {'name': name.isEmpty ? 'Alex Rivera' : name},
+            ),
+            isImportant: true,
+          ),
+        );
+      }
       locator<AppBloc>().add(UpdateStatus_AppEvent(status: AppStatus.loggedIn));
     });
   }
@@ -90,89 +202,109 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _onGuest() {
     return _guard(() async {
       await locator<DemoAuthRepository>().signInAsGuest();
+      if (widget.embedded) {
+        locator<InAppNotificationProvider>().addNotification(
+          InAppNotificationData.success(
+            title: 'demo.account.guest_session_title'.tr(),
+            message: 'demo.account.guest_session_body'.tr(),
+            isImportant: true,
+          ),
+        );
+      }
       locator<AppBloc>().add(UpdateStatus_AppEvent(status: AppStatus.loggedIn));
     });
   }
 
-  void _onRegister() {
-    AppNavigation.push(RegistrationScreen.routePath);
-  }
+  CustomButtonOptions get _buttonOptions =>
+      widget.embedded ? demoGalleryButtonOptions : demoShellButtonOptions;
 
   List<Widget> _formChildren(BuildContext context) {
+    final titleStyle = widget.embedded
+        ? TextTypography.bold30().copyWith(color: PaletteColors.text())
+        : TextTypography.semiBold32().copyWith(color: PaletteColors.text());
     return [
-      SizedBox(height: widget.embedded ? 28.0 : 32.0),
+      SizedBox(height: widget.embedded ? 24.0 : 32.0),
       CustomText(
         text: 'demo.login.title'.tr(),
-        style: TextTypography.semiBold32().copyWith(
-          color: PaletteColors.text(),
-        ),
+        style: titleStyle,
         maxLines: 2,
         isVerticalCentered: false,
       ),
-      SizedBox(height: 8.0),
-      CustomText(
-        text: 'demo.login.description'.tr(),
-        style: TextTypography.regular16().copyWith(
-          height: 1.45,
-          color: PaletteColors.textAlternative(),
-        ),
-        maxLines: 4,
-        isVerticalCentered: false,
-      ),
-      SizedBox(height: 32.0),
+      SizedBox(height: widget.embedded ? 7.0 : 8.0),
+      _authLead(),
+      SizedBox(height: widget.embedded ? 24.0 : 32.0),
       CustomTextInputField(
         controller: _nameController,
+        focusNode: _nameFocus,
+        nextFocusNode: _passwordFocus,
         labelText: 'demo.auth.name'.tr(),
         hintText: 'demo.auth.name_hint'.tr(),
         inputAction: TextInputAction.next,
         options: CustomInputFieldOptions(allowSpaces: true),
       ),
-      SizedBox(height: 16.0),
+      SizedBox(height: widget.embedded ? 14.0 : 16.0),
       CustomTextInputField(
         controller: _passwordController,
+        focusNode: _passwordFocus,
         labelText: 'demo.auth.password'.tr(),
         hintText: 'demo.auth.password_hint'.tr(),
         isProtectedField: true,
         errorText: _errorText,
         onFieldSubmitted: (_) {
-          if (_canSubmit && !_busy) {
+          if (_busy) {
+            return;
+          }
+          if (widget.embedded || _canSubmit) {
             _onLogin();
           }
         },
       ),
-      SizedBox(height: 24.0),
+      if (widget.embedded) ...[
+        SizedBox(height: 14.0),
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 18.0),
+          child: _statusText == null
+              ? const SizedBox.shrink()
+              : CustomText(
+                  text: _statusText!,
+                  style: TextTypography.regular12().copyWith(
+                    height: 1.4,
+                    color: _statusIsError
+                        ? PaletteColors.textRed()
+                        : PaletteColors.textGray(),
+                  ),
+                  maxLines: 3,
+                  isVerticalCentered: false,
+                ),
+        ),
+        SizedBox(height: 2.0),
+      ] else
+        SizedBox(height: 24.0),
       // Mockup always: Sign in → Continue as guest → Create account link.
       CustomButton(
         content: 'demo.login.submit'.tr(),
         onTap: _onLogin,
-        isDisabled: !_canSubmit || _busy,
+        isDisabled: widget.embedded ? _busy : (!_canSubmit || _busy),
         isLoading: _busy,
-        options: demoShellButtonOptions,
+        options: _buttonOptions,
       ),
       SizedBox(height: 8.0),
       CustomButton(
         content: 'demo.auth.guest'.tr(),
         onTap: _onGuest,
         isDisabled: _busy,
-        options: demoShellButtonOptions.copyWith(
+        options: _buttonOptions.copyWith(
           variant: CustomButtonVariant.secondary,
         ),
       ),
       SizedBox(height: 6.0),
-      Center(
-        child: CustomHyperlinkButton(
-          content: 'demo.login.create_account'.tr(),
-          onTap: _busy ? () {} : _onRegister,
-        ),
-      ),
+      Center(child: _createAccountLink()),
       // Mockup `.session-note` under the form.
       Padding(
         padding: const EdgeInsets.only(top: 22.0),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            border: Border(
-              top: BorderSide(color: PaletteColors.text125()),
-            ),
+            border: Border(top: BorderSide(color: PaletteColors.text125())),
           ),
           child: Padding(
             padding: const EdgeInsets.only(top: 14.0),
@@ -209,6 +341,47 @@ class _LoginScreenState extends State<LoginScreen> {
     ];
   }
 
+  Widget _authLead() {
+    final style = TextTypography.regular16().copyWith(
+      height: 1.45,
+      color: PaletteColors.textAlternative(),
+    );
+    final lead = CustomText(
+      text: 'demo.login.description'.tr(),
+      style: style,
+      maxLines: 4,
+      isVerticalCentered: false,
+    );
+    if (!widget.embedded) {
+      return lead;
+    }
+    // Mockup `.auth-sub` wraps at 29ch.
+    final maxWidth = '0'.calculateSize(style: style).width * 29;
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: maxWidth),
+        child: lead,
+      ),
+    );
+  }
+
+  Widget _createAccountLink() {
+    final link = CustomHyperlinkButton(
+      content: widget.embedded
+          ? 'demo.account.create'.tr()
+          : 'demo.login.create_account'.tr(),
+      onTap: _busy ? () {} : _onCreateAccountLink,
+    );
+    if (!widget.embedded) {
+      return link;
+    }
+    return PressRippleHost(
+      borderRadius: BorderRadius.circular(12.0),
+      child: link,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget.embedded) {
@@ -223,16 +396,14 @@ class _LoginScreenState extends State<LoginScreen> {
             DemoBrandTop(
               trailing: CustomText(
                 text: 'demo.nav.account'.tr().toUpperCase(),
-                style: TextTypography.mono(
-                  letterSpacing: 1.2,
-                  color: PaletteColors.textGray(),
-                ),
+                style: _accountMicroStyle(),
               ),
             ),
             ..._formChildren(context),
             DemoSectionHead(
               title: 'demo.account.on_device'.tr(),
               margin: EdgeInsets.only(top: 22.0, bottom: 8.0),
+              titleStyle: _accountSectionMicroStyle(),
             ),
             DemoSurfaceTile(
               title: 'demo.account.guest_marker'.tr(),
@@ -243,7 +414,7 @@ class _LoginScreenState extends State<LoginScreen> {
               subtitle: 'demo.account.password_hint'.tr(),
             ),
             DemoSurfaceTile(
-              title: 'demo.login.create_account'.tr(),
+              title: 'demo.account.create'.tr(),
               subtitle: 'demo.account.create_hint'.tr(),
             ),
           ],

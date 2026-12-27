@@ -46,6 +46,7 @@ final class ImageConstants {
   static const minus = '$_base/minus.svg';
   static const plus = '$_base/plus.svg';
   static const search = '$_base/search.svg';
+  static const searchAffix = '$_base/search-affix.svg';
   static const settings = '$_base/settings.svg';
   static const slidersHorizontal = '$_base/sliders-horizontal.svg';
   static const success = '$_base/success.svg';

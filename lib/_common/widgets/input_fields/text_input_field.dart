@@ -158,9 +158,10 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
       decorationThickness: 0.0,
     );
 
-    /// On disabled
+    /// On disabled. Mockup `.field.is-disabled input` is `--fg` at opacity .55,
+    /// which lands on the muted export tone.
     if (widget.isDisabled) {
-      return textStyle.copyWith(color: PaletteColors.textFieldTextHint());
+      return textStyle.copyWith(color: PaletteColors.textGray());
     }
 
     /// On error
@@ -179,10 +180,6 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
       decorationThickness: 0.0,
     );
 
-    if (widget.isDisabled) {
-      return textStyle.copyWith(color: PaletteColors.textFieldTextHint());
-    }
-
     if (widget.errorText != null) {
       return textStyle.copyWith(color: PaletteColors.textFieldError());
     }
@@ -192,7 +189,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
 
   TextStyle _getHintTextStyle() {
     return TextTypography.regular16().copyWith(
-      color: PaletteColors.textFieldTextHint(),
+      color: PaletteColors.textGray(),
       decorationThickness: 0.0,
     );
   }
@@ -215,8 +212,8 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
       return PaletteColors.textFieldError();
     }
 
-    /// On focused processing
-    if (isProcessing && widget.isProcessing && _isFocused) {
+    /// Mockup `.spin` uses the accent stroke on the processing field.
+    if (isProcessing && widget.isProcessing) {
       return PaletteColors.textFieldFocused();
     }
 

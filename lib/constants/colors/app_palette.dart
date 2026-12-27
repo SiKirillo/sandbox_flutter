@@ -14,6 +14,9 @@ final class PaletteColors {
 
   static Color transparent() => _isDark ? dark.transparent : light.transparent;
 
+  /// Mockup `.modal-scrim` `rgba(0, 0, 0, .54)`.
+  static Color barrier() => _isDark ? dark.barrier : light.barrier;
+
   /// Scaffold & dialogs
   static Color scaffold() => _isDark ? dark.scaffold : light.scaffold;
   static Color scaffoldGreen() => _isDark ? dark.green : light.green;

@@ -241,7 +241,9 @@
       "title": "Вход",
       "description": "Вернитесь к модулям и логам этой сессии.",
       "submit": "Войти",
-      "create_account": "Создать аккаунт"
+      "create_account": "Создать аккаунт",
+      "empty_status": "Введите имя и пароль.",
+      "create_status": "Сначала введите имя и пароль."
     },
     "register": {
       "title": "Регистрация",
@@ -313,7 +315,17 @@
       "note_import_body": "Импорт Health Connect завершён.",
       "note_camera": "Камера",
       "note_camera_hint": "Понедельник · превью сохранено",
-      "note_camera_body": "Превью камеры сохранено локально."
+      "note_camera_body": "Превью камеры сохранено локально.",
+      "create": "Создать аккаунт",
+      "member_email": "alex@sandbox.dev",
+      "signed_out_title": "Вы вышли",
+      "signed_out_body": "Войдите или продолжите как гость на вкладке Account.",
+      "signed_in_title": "Вход выполнен",
+      "signed_in_body": "С возвращением, {name}. Это остаётся над экраном.",
+      "guest_session_title": "Гостевая сессия",
+      "guest_session_body": "Выйти можно на вкладке Account.",
+      "create_banner_title": "Создание аккаунта",
+      "create_banner_body": "Введите имя и пароль. Это останется на устройстве."
     },
     "gallery": {
       "lead": "Все общие контролы с полями, которые они реально принимают.",

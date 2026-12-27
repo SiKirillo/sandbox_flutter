@@ -25,8 +25,10 @@ class DialogWrapper extends StatelessWidget {
     this.isDisabled = false,
     this.onPopInvoked,
     required this.child,
-  })  : assert(label is String || label is Widget || label == null),
-        assert(description is String || description is Widget || description == null);
+  }) : assert(label is String || label is Widget || label == null),
+       assert(
+         description is String || description is Widget || description == null,
+       );
 
   void _closeButtonHandler(BuildContext context) {
     if (onClose != null) {
@@ -63,9 +65,10 @@ class DialogWrapper extends StatelessWidget {
     if (description is String) {
       return CustomText(
         text: description as String,
-        style: options.descriptionStyle ?? Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: PaletteColors.textGray(),
-        ),
+        style:
+            options.descriptionStyle ??
+            Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: PaletteColors.textGray()),
         textAlign: TextAlign.center,
         maxLines: 5,
       );
@@ -108,22 +111,20 @@ class DialogWrapper extends StatelessWidget {
                         if (labelWidget != null)
                           Padding(
                             padding: options.withCloseButton
-                                ? EdgeInsets.only(right: options.closeButtonPadding.right)
+                                ? EdgeInsets.only(
+                                    right: options.closeButtonPadding.right,
+                                  )
                                 : EdgeInsets.zero,
                             child: labelWidget,
                           ),
                         if (labelWidget != null && descriptionWidget != null)
-                          SizedBox(
-                            height: options.labelIndent,
-                          ),
+                          SizedBox(height: options.labelIndent),
                         ?descriptionWidget,
                       ],
                     ),
                   ),
                 ],
-                SizedBox(
-                  height: options.contentPadding.top,
-                ),
+                SizedBox(height: options.contentPadding.top),
                 Flexible(
                   child: Container(
                     width: double.maxFinite,
@@ -153,25 +154,33 @@ class DialogWrapper extends StatelessWidget {
           Positioned(
             top: options.closeButtonPadding.top,
             right: options.closeButtonPadding.right,
-            child: GestureDetector(
-              onTap: () => _closeButtonHandler(context),
-              behavior: HitTestBehavior.opaque,
-              child: Container(
-                height: SizeConstants.defaultButtonIconSize,
-                width: SizeConstants.defaultButtonIconSize,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  // Mockup `.sheet-close`: fg-2 at 8% on a 24 circle.
-                  color: PaletteColors.text().withValues(alpha: 0.08),
-                ),
-                child: SvgPicture.asset(
-                  ImageConstants.close,
-                  height: SizeConstants.defaultButtonIconSize,
-                  width: SizeConstants.defaultButtonIconSize,
-                  colorFilter: ColorFilter.mode(
-                    PaletteColors.text(),
-                    BlendMode.srcIn,
+            child: Semantics(
+              button: true,
+              label: 'button.close'.tr(),
+              child: PressRippleHost(
+                borderRadius: BorderRadius.circular(12.0),
+                child: GestureDetector(
+                  onTap: () => _closeButtonHandler(context),
+                  behavior: HitTestBehavior.opaque,
+                  child: Container(
+                    height: SizeConstants.defaultButtonIconSize,
+                    width: SizeConstants.defaultButtonIconSize,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      // Mockup `.sheet-close`: fg-2 at 8% on a 24 circle.
+                      color: PaletteColors.text().withValues(alpha: 0.08),
+                    ),
+                    child: SvgPicture.asset(
+                      ImageConstants.close,
+                      // Mockup `.sheet-close` glyph sits inside the 24 circle.
+                      height: 14.0,
+                      width: 14.0,
+                      colorFilter: ColorFilter.mode(
+                        PaletteColors.text(),
+                        BlendMode.srcIn,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -196,19 +205,19 @@ class DialogWrapper extends StatelessWidget {
       onPopInvokedWithResult: onPopInvoked,
       child: Container(
         constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height - MediaQuery.viewPaddingOf(context).vertical,
+          maxHeight:
+              MediaQuery.sizeOf(context).height -
+              MediaQuery.viewPaddingOf(context).vertical,
           maxWidth: double.maxFinite,
         ),
         padding: EdgeInsets.only(
-          bottom: options.withKeyboardResize ? MediaQuery.viewInsetsOf(context).bottom : 0.0,
+          bottom: options.withKeyboardResize
+              ? MediaQuery.viewInsetsOf(context).bottom
+              : 0.0,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            Flexible(
-              child: _buildDialogWidget(context),
-            ),
-          ],
+          children: [Flexible(child: _buildDialogWidget(context))],
         ),
       ),
     );

@@ -26,22 +26,22 @@ final class ThemeConstants {
     ),
   );
 
-  static ThemeData get dark =>
-      ThemeData.lerp(ThemeData.dark(), _darkTheme, 1.0).copyWith(
-        scaffoldBackgroundColor: PaletteColors.dark.scaffold,
-        canvasColor: PaletteColors.dark.scaffold,
-        colorScheme: _darkTheme.colorScheme,
-        // lerp drops these, and the sheet reads bottomSheetTheme.backgroundColor.
-        bottomSheetTheme: _darkTheme.bottomSheetTheme,
-        dialogTheme: _darkTheme.dialogTheme,
-        pageTransitionsTheme: PageTransitionsTheme(
-          builders: <TargetPlatform, PageTransitionsBuilder>{
-            TargetPlatform.android: ZoomPageTransitionsBuilder(
-              allowEnterRouteSnapshotting: false,
-            ),
-          },
+  static ThemeData
+  get dark => ThemeData.lerp(ThemeData.dark(), _darkTheme, 1.0).copyWith(
+    scaffoldBackgroundColor: PaletteColors.dark.scaffold,
+    canvasColor: PaletteColors.dark.scaffold,
+    colorScheme: _darkTheme.colorScheme,
+    // lerp drops these, and the sheet reads bottomSheetTheme.backgroundColor.
+    bottomSheetTheme: _darkTheme.bottomSheetTheme,
+    dialogTheme: _darkTheme.dialogTheme,
+    pageTransitionsTheme: PageTransitionsTheme(
+      builders: <TargetPlatform, PageTransitionsBuilder>{
+        TargetPlatform.android: ZoomPageTransitionsBuilder(
+          allowEnterRouteSnapshotting: false,
         ),
-      );
+      },
+    ),
+  );
 
   static final _lightTheme = ThemeData(
     // useMaterial3: false,
@@ -245,6 +245,16 @@ abstract final class TextTypography {
     height: 36 / 32,
     color: _primary,
   );
+
+  /// Mockup `.page-title`: 30 / 700 / 1.14 / -0.02em.
+  static TextStyle bold30() => TextStyle(
+    fontFamily: _fontFamily,
+    fontSize: 30,
+    fontWeight: FontWeight.w700,
+    height: 1.14,
+    letterSpacing: -0.6,
+    color: _primary,
+  );
   static TextStyle semiBold28() => TextStyle(
     fontFamily: _fontFamily,
     fontSize: 28,
@@ -252,11 +262,30 @@ abstract final class TextTypography {
     height: 32 / 28,
     color: _primary,
   );
+
+  /// Mockup `.profile-head h2`: 28 / 750 / -.02em. Weight 750 maps to w700.
+  static TextStyle bold28() => TextStyle(
+    fontFamily: _fontFamily,
+    fontSize: 28,
+    fontWeight: FontWeight.w700,
+    height: 32 / 28,
+    letterSpacing: -0.56,
+    color: _primary,
+  );
   static TextStyle semiBold24() => TextStyle(
     fontFamily: _fontFamily,
     fontSize: 24,
     fontWeight: FontWeight.w600,
     height: 28 / 24,
+    color: _primary,
+  );
+
+  /// Mockup `.avatar`: 22 / 750. Weight 750 maps to w700.
+  static TextStyle bold22() => TextStyle(
+    fontFamily: _fontFamily,
+    fontSize: 22,
+    fontWeight: FontWeight.w700,
+    height: 1.0,
     color: _primary,
   );
   static TextStyle semiBold20() => TextStyle(

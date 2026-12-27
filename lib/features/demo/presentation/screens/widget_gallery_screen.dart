@@ -105,10 +105,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
           SizedBox(height: 10.0),
           CustomText(
             text: 'demo.nav.widgets'.tr(),
-            style: TextTypography.semiBold32().copyWith(
-              fontSize: 30.0,
-              height: 1.14,
-              letterSpacing: -0.4,
+            style: TextTypography.bold30().copyWith(
               color: PaletteColors.text(),
             ),
             isVerticalCentered: false,
@@ -218,34 +215,41 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
               _otpTouched = true;
               _otpValue = value;
             }),
+            onFocusChange: (hasFocus) {
+              if (!hasFocus) {
+                setState(() => _otpTouched = true);
+              }
+            },
           ),
           SizedBox(height: 18.0),
           DemoBlockLabel(text: 'demo.gallery.block_dropdown'.tr()),
-          CustomDropdownMenu<String>(
-            items: _dropdownItems,
-            value: _dropdownValue,
-            hintText: 'demo.gallery.dropdown'.tr(),
-            errorText: _dropdownTouched && _dropdownValue == null
-                ? 'demo.gallery.dropdown'.tr()
-                : null,
-            valueFormatter: (key) => key.tr(),
-            onChanged: (value) => setState(() {
-              _dropdownTouched = true;
-              _dropdownValue = value;
-            }),
-            onClosed: () => setState(() => _dropdownTouched = true),
-            options: CustomDropdownOptions(
-              height: 48.0,
-              itemHeight: 44.0,
-              padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-              itemPadding: const EdgeInsets.fromLTRB(10.0, 0.0, 10.0, 0.0),
-              borderRadius: const BorderRadius.all(Radius.circular(12.0)),
-              dropdownBorderRadius: const BorderRadius.all(
-                Radius.circular(12.0),
-              ),
-              dropdownPadding: const EdgeInsets.all(6.0),
-              splashColor: PaletteColors.navBarItemActive().withValues(
-                alpha: 0.12,
+          PressRippleHost(
+            borderRadius: BorderRadius.circular(12.0),
+            child: CustomDropdownMenu<String>(
+              items: _dropdownItems,
+              value: _dropdownValue,
+              hintText: 'demo.gallery.dropdown'.tr(),
+              errorText: _dropdownTouched && _dropdownValue == null
+                  ? 'demo.gallery.dropdown'.tr()
+                  : null,
+              valueFormatter: (key) => key.tr(),
+              onChanged: (value) => setState(() {
+                _dropdownTouched = true;
+                _dropdownValue = value;
+              }),
+              onClosed: () => setState(() => _dropdownTouched = true),
+              options: CustomDropdownOptions(
+                height: 48.0,
+                itemHeight: 44.0,
+                padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                itemPadding: const EdgeInsets.fromLTRB(10.0, 0.0, 10.0, 0.0),
+                borderRadius: const BorderRadius.all(Radius.circular(12.0)),
+                dropdownBorderRadius: const BorderRadius.all(
+                  Radius.circular(12.0),
+                ),
+                dropdownPadding: const EdgeInsets.all(6.0),
+                splashColor: PaletteColors.transparent(),
+                showChevron: false,
               ),
             ),
           ),
@@ -276,10 +280,16 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
                   ],
                 ),
               ),
-              CustomSwitch(
-                value: _switchValue,
-                size: Size(52.0, 32.0),
-                onChanged: (value) => setState(() => _switchValue = value),
+              SizedBox(
+                width: 52.0,
+                height: 48.0,
+                child: Center(
+                  child: CustomSwitch(
+                    value: _switchValue,
+                    size: Size(52.0, 30.0),
+                    onChanged: (value) => setState(() => _switchValue = value),
+                  ),
+                ),
               ),
             ],
           ),
@@ -295,8 +305,11 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
                     value: _checkValue,
                     onTap: (value) => setState(() => _checkValue = value),
                     options: CustomCheckBoxOptions(
-                      size: 28.0,
-                      checkIconSize: 16.0,
+                      size: 24.0,
+                      padding: EdgeInsets.zero,
+                      borderWidth: 1.0,
+                      checkIconSize: 14.0,
+                      duration: OtherConstants.motionFast,
                     ),
                   ),
                 ),
@@ -339,8 +352,11 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
                     isProcessing: true,
                     onTap: (_) {},
                     options: CustomCheckBoxOptions(
-                      size: 28.0,
-                      checkIconSize: 16.0,
+                      size: 24.0,
+                      padding: EdgeInsets.zero,
+                      borderWidth: 1.0,
+                      checkIconSize: 14.0,
+                      duration: OtherConstants.motionFast,
                     ),
                   ),
                 ),
@@ -375,6 +391,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
             title: 'demo.gallery.tile_title'.tr(),
             subtitle: 'demo.gallery.tile_sub'.tr(),
             onTap: () {},
+            homeRipple: true,
           ),
           SizedBox(height: 10.0),
           DemoBlockLabel(text: 'demo.gallery.block_buttons'.tr()),
@@ -383,13 +400,13 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
           CustomButton(
             content: 'demo.gallery.primary'.tr(),
             onTap: () {},
-            options: demoShellButtonOptions,
+            options: demoGalleryButtonOptions,
           ),
           SizedBox(height: 8.0),
           CustomButton(
             content: 'demo.gallery.secondary'.tr(),
             onTap: () {},
-            options: demoShellButtonOptions.copyWith(
+            options: demoGalleryButtonOptions.copyWith(
               variant: CustomButtonVariant.secondary,
             ),
           ),
@@ -397,7 +414,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
           CustomButton(
             content: 'demo.gallery.warning'.tr(),
             onTap: () {},
-            options: demoShellButtonOptions.copyWith(
+            options: demoGalleryButtonOptions.copyWith(
               variant: CustomButtonVariant.warning,
             ),
           ),
@@ -406,25 +423,30 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
             content: 'demo.gallery.bordered'.tr(),
             onTap: () {},
             type: CustomButtonType.bordered,
-            options: demoShellButtonOptions,
+            options: demoGalleryButtonOptions,
           ),
           SizedBox(height: 8.0),
           CustomButton.text(
             content: 'demo.gallery.text_button'.tr(),
             onTap: () {},
-            options: CustomButtonOptions(
+            isExpanded: true,
+            options: demoGalleryButtonOptions.copyWith(
               contentColor: PaletteColors.accentSoft(),
-              textStyle: TextTypography.semiBold14().copyWith(height: 1.0),
+              backgroundColor: PaletteColors.transparent(),
             ),
           ),
           SizedBox(height: 8.0),
           Row(
             children: [
               CustomButton.icon(
-                content: Icon(
-                  Icons.add,
-                  size: 22.0,
-                  color: PaletteColors.text(),
+                content: SvgPicture.asset(
+                  ImageConstants.plus,
+                  width: 22.0,
+                  height: 22.0,
+                  colorFilter: ColorFilter.mode(
+                    PaletteColors.text(),
+                    BlendMode.srcIn,
+                  ),
                 ),
                 onTap: () {},
                 options: CustomButtonOptions(
@@ -432,6 +454,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
                   padding: EdgeInsets.zero,
                   backgroundColor: PaletteColors.elevatedSurface(),
                   borderRadius: const BorderRadius.all(Radius.circular(12.0)),
+                  pressMotion: true,
                 ),
               ),
               SizedBox(width: 8.0),
@@ -452,7 +475,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
                     );
                   },
                   isDisabled: _loadingBusy,
-                  options: demoShellButtonOptions,
+                  options: demoGalleryButtonOptions,
                 ),
               ),
               SizedBox(width: 8.0),
@@ -461,7 +484,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
                   content: 'demo.gallery.disabled'.tr(),
                   onTap: () {},
                   isDisabled: true,
-                  options: demoShellButtonOptions.copyWith(
+                  options: demoGalleryButtonOptions.copyWith(
                     variant: CustomButtonVariant.secondary,
                   ),
                 ),
@@ -472,7 +495,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
           CustomButton(
             content: 'demo.gallery.toast'.tr(),
             onTap: _showToast,
-            options: demoShellButtonOptions.copyWith(
+            options: demoGalleryButtonOptions.copyWith(
               variant: CustomButtonVariant.secondary,
             ),
           ),
@@ -480,7 +503,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
           CustomButton(
             content: 'demo.gallery.notify'.tr(),
             onTap: _showNotification,
-            options: demoShellButtonOptions.copyWith(
+            options: demoGalleryButtonOptions.copyWith(
               variant: CustomButtonVariant.secondary,
             ),
           ),
@@ -488,7 +511,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
           CustomButton(
             content: 'demo.gallery.dialog'.tr(),
             onTap: _showDialog,
-            options: demoShellButtonOptions.copyWith(
+            options: demoGalleryButtonOptions.copyWith(
               variant: CustomButtonVariant.secondary,
             ),
           ),
@@ -496,7 +519,7 @@ class _WidgetGalleryScreenState extends State<WidgetGalleryScreen> {
           CustomButton(
             content: 'demo.gallery.sheet'.tr(),
             onTap: _showSheet,
-            options: demoShellButtonOptions.copyWith(
+            options: demoGalleryButtonOptions.copyWith(
               variant: CustomButtonVariant.secondary,
             ),
           ),

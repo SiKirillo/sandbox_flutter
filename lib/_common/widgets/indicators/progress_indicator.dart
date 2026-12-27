@@ -24,13 +24,18 @@ class CustomProgressIndicator extends StatelessWidget {
   }) : assert(iconSize > 0.0 && indicatorSize > 0.0);
 
   static Widget simple({double? size, double? value, Color? color}) {
-    return SizedBox.square(
-      dimension: size ?? 16.0,
-      child: CircularProgressIndicator(
-        value: value,
-        color: color ?? PaletteColors.progressIndicator(),
-        strokeWidth: 2.5,
-      ),
+    return Builder(
+      builder: (context) {
+        final reduceMotion = MediaQuery.disableAnimationsOf(context);
+        return SizedBox.square(
+          dimension: size ?? 16.0,
+          child: CircularProgressIndicator(
+            value: value ?? (reduceMotion ? 0.75 : null),
+            color: color ?? PaletteColors.progressIndicator(),
+            strokeWidth: 2.5,
+          ),
+        );
+      },
     );
   }
 

@@ -128,6 +128,7 @@ part 'services/offline_first/network_guard.dart';
 /// Widgets
 part 'widgets/animations/animated_switcher.dart';
 part 'widgets/animations/cross_fade_animation.dart';
+part 'widgets/animations/press_ripple.dart';
 
 part 'widgets/buttons/button.dart';
 part 'widgets/buttons/hyperlink_button.dart';

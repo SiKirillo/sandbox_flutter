@@ -48,6 +48,7 @@ final class _LightPaletteColors {
   final strokeAlternative = Color(0xFFC5D0C9); // Stroke Alternative
 
   final transparent = Color(0x00000000);
+  final barrier = Color(0x8A000000); // rgba(0,0,0,.54)
 
   /// Scaffold & dialogs
   final scaffold = Color(0xFFF3F6F4);

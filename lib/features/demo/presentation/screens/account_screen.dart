@@ -1,11 +1,56 @@
 part of '../../demo.dart';
 
+/// One-shot gate entry after logout or guest Create account.
+enum AccountGateIntent { initial, afterLogout, afterCreateAccount }
+
 /// Account tab. A missing session shows the sign-in form. A guest or a
 /// signed-in member shows the profile. Logout lives only here.
-class AccountScreen extends StatelessWidget {
+class AccountScreen extends StatefulWidget {
   static const routePath = '/account';
 
   const AccountScreen({super.key});
+
+  @override
+  State<AccountScreen> createState() => _AccountScreenState();
+}
+
+class _AccountScreenState extends State<AccountScreen> {
+  AccountGateIntent _gateIntent = AccountGateIntent.initial;
+
+  void _notify({required String title, required String message}) {
+    locator<InAppNotificationProvider>().addNotification(
+      InAppNotificationData.success(
+        title: title,
+        message: message,
+        isImportant: true,
+      ),
+    );
+  }
+
+  Future<void> _onCreateAccount() async {
+    setState(() => _gateIntent = AccountGateIntent.afterCreateAccount);
+    await locator<DemoAuthRepository>().clearSession();
+    if (!mounted) {
+      return;
+    }
+    locator<AppBloc>().add(UpdateStatus_AppEvent(status: AppStatus.loggedOut));
+    _notify(
+      title: 'demo.account.create_banner_title'.tr(),
+      message: 'demo.account.create_banner_body'.tr(),
+    );
+  }
+
+  Future<void> _onLogout() async {
+    setState(() => _gateIntent = AccountGateIntent.afterLogout);
+    await locator<AppRepository>().logout();
+    if (!mounted) {
+      return;
+    }
+    _notify(
+      title: 'demo.account.signed_out_title'.tr(),
+      message: 'demo.account.signed_out_body'.tr(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -13,9 +58,14 @@ class AccountScreen extends StatelessWidget {
       builder: (context, _) {
         final auth = locator<DemoAuthRepository>();
         if (!auth.hasSession) {
-          return const LoginScreen(embedded: true);
+          return LoginScreen(embedded: true, gateIntent: _gateIntent);
         }
-        return _AccountProfile(isGuest: auth.isGuest, name: auth.displayName);
+        return _AccountProfile(
+          isGuest: auth.isGuest,
+          name: auth.displayName,
+          onCreateAccount: _onCreateAccount,
+          onLogout: _onLogout,
+        );
       },
     );
   }
@@ -24,8 +74,15 @@ class AccountScreen extends StatelessWidget {
 class _AccountProfile extends StatelessWidget {
   final bool isGuest;
   final String? name;
+  final VoidCallback onCreateAccount;
+  final VoidCallback onLogout;
 
-  const _AccountProfile({required this.isGuest, required this.name});
+  const _AccountProfile({
+    required this.isGuest,
+    required this.name,
+    required this.onCreateAccount,
+    required this.onLogout,
+  });
 
   String get _initials {
     if (isGuest || name == null || name!.trim().isEmpty) {
@@ -62,10 +119,7 @@ class _AccountProfile extends StatelessWidget {
           DemoBrandTop(
             trailing: CustomText(
               text: 'demo.nav.account'.tr().toUpperCase(),
-              style: TextTypography.mono(
-                letterSpacing: 1.2,
-                color: PaletteColors.textGray(),
-              ),
+              style: _accountMicroStyle(),
             ),
           ),
           SizedBox(height: 28.0),
@@ -81,8 +135,7 @@ class _AccountProfile extends StatelessWidget {
               ),
               child: CustomText(
                 text: _initials,
-                style: TextTypography.semiBold24().copyWith(
-                  fontSize: 22.0,
+                style: TextTypography.bold22().copyWith(
                   color: PaletteColors.textWhite(),
                 ),
               ),
@@ -91,8 +144,7 @@ class _AccountProfile extends StatelessWidget {
           SizedBox(height: 14.0),
           CustomText(
             text: _title,
-            style: TextTypography.semiBold28().copyWith(
-              letterSpacing: -0.4,
+            style: TextTypography.bold28().copyWith(
               color: PaletteColors.text(),
             ),
             maxLines: 2,
@@ -117,7 +169,7 @@ class _AccountProfile extends StatelessWidget {
               title: 'demo.account.latest_title'.tr(),
               message: 'demo.account.latest_body'.tr(),
             ),
-            options: demoShellButtonOptions,
+            options: demoGalleryButtonOptions,
           ),
           SizedBox(height: 8.0),
           CustomButton(
@@ -128,16 +180,19 @@ class _AccountProfile extends StatelessWidget {
               message: 'demo.account.edit_body'.tr(),
             ),
             type: CustomButtonType.bordered,
-            options: demoShellButtonOptions,
+            options: demoGalleryButtonOptions,
           ),
           DemoSectionHead(
             title: 'demo.account.personal'.tr(),
             margin: EdgeInsets.only(top: 22.0, bottom: 8.0),
+            titleStyle: _accountSectionMicroStyle(),
           ),
           DemoSurfaceTile(title: 'demo.auth.name'.tr(), subtitle: _title),
           DemoSurfaceTile(
             title: 'demo.account.email'.tr(),
-            subtitle: 'demo.account.not_set'.tr(),
+            subtitle: isGuest
+                ? 'demo.account.not_set'.tr()
+                : 'demo.account.member_email'.tr(),
           ),
           DemoSurfaceTile(
             title: 'demo.account.phone'.tr(),
@@ -146,11 +201,13 @@ class _AccountProfile extends StatelessWidget {
           DemoSectionHead(
             title: 'demo.account.notifications'.tr(),
             margin: EdgeInsets.only(top: 22.0, bottom: 8.0),
+            titleStyle: _accountSectionMicroStyle(),
           ),
           DemoSurfaceTile(
             title: 'demo.account.note_sign_in'.tr(),
             subtitle: 'demo.account.note_sign_in_hint'.tr(),
             trailing: const SizedBox.shrink(),
+            homeRipple: true,
             onTap: () => _notify(
               title: 'demo.account.note_sign_in'.tr(),
               message: 'demo.account.note_sign_in_body'.tr(),
@@ -160,6 +217,7 @@ class _AccountProfile extends StatelessWidget {
             title: 'demo.account.note_import'.tr(),
             subtitle: 'demo.account.note_import_hint'.tr(),
             trailing: const SizedBox.shrink(),
+            homeRipple: true,
             onTap: () => _notify(
               title: 'demo.account.note_import'.tr(),
               message: 'demo.account.note_import_body'.tr(),
@@ -169,6 +227,7 @@ class _AccountProfile extends StatelessWidget {
             title: 'demo.account.note_camera'.tr(),
             subtitle: 'demo.account.note_camera_hint'.tr(),
             trailing: const SizedBox.shrink(),
+            homeRipple: true,
             onTap: () => _notify(
               title: 'demo.account.note_camera'.tr(),
               message: 'demo.account.note_camera_body'.tr(),
@@ -186,17 +245,16 @@ class _AccountProfile extends StatelessWidget {
               children: [
                 if (isGuest) ...[
                   CustomButton(
-                    content: 'demo.login.create_account'.tr(),
-                    onTap: () =>
-                        AppNavigation.push(RegistrationScreen.routePath),
-                    options: demoShellButtonOptions,
+                    content: 'demo.account.create'.tr(),
+                    onTap: onCreateAccount,
+                    options: demoGalleryButtonOptions,
                   ),
                   SizedBox(height: 8.0),
                 ],
                 CustomButton(
                   content: 'button.logout'.tr(),
-                  onTap: () => locator<AppRepository>().logout(),
-                  options: demoShellButtonOptions.copyWith(
+                  onTap: onLogout,
+                  options: demoGalleryButtonOptions.copyWith(
                     variant: CustomButtonVariant.secondary,
                   ),
                 ),

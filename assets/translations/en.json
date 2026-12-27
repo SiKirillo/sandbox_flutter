@@ -28,7 +28,9 @@
       "title": "Sign in",
       "description": "Return to your modules and this session’s logs.",
       "submit": "Sign in",
-      "create_account": "Create an account"
+      "create_account": "Create an account",
+      "empty_status": "Enter both a name and password.",
+      "create_status": "Start by entering a name and password."
     },
     "register": {
       "title": "Create account",
@@ -100,7 +102,17 @@
       "note_import_body": "Health Connect import finished.",
       "note_camera": "Camera",
       "note_camera_hint": "Monday · preview kept",
-      "note_camera_body": "Camera preview saved locally."
+      "note_camera_body": "Camera preview saved locally.",
+      "create": "Create account",
+      "member_email": "alex@sandbox.dev",
+      "signed_out_title": "Signed out",
+      "signed_out_body": "Log in or continue as a guest from Account.",
+      "signed_in_title": "Signed in",
+      "signed_in_body": "Welcome back, {name}. This stays above the screen.",
+      "guest_session_title": "Guest session",
+      "guest_session_body": "You can leave it from Account.",
+      "create_banner_title": "Create account",
+      "create_banner_body": "Enter a name and password. This stays on the device."
     },
     "gallery": {
       "lead": "Every shared control, with the fields it actually takes.",

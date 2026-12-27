@@ -53,7 +53,7 @@ class DemoGalleryBottomSheet extends StatelessWidget {
               content: 'demo.gallery.sheet_continue'.tr(),
               onTap: () => AppNavigation.pop(),
               isExpanded: false,
-              options: demoShellButtonOptions.copyWith(
+              options: demoGalleryButtonOptions.copyWith(
                 // Mockup `.btn-primary` label is `--accent-on` `#FFFFFF`.
                 contentColor: PaletteColors.accentOn(),
               ),

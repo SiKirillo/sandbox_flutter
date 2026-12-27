@@ -315,6 +315,7 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
           fontWeight: isAction ? FontWeight.w700 : FontWeight.w600,
           color: _getButtonColor(isAction),
         ),
+        pressMotion: true,
       ),
     );
   }
