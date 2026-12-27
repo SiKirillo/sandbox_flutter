@@ -13,6 +13,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final _nameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
+  final _nameFocus = FocusNode();
+  final _passwordFocus = FocusNode();
+  final _confirmFocus = FocusNode();
   bool _canSubmit = false;
   bool _busy = false;
   String? _errorText;
@@ -33,6 +36,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     _nameController.dispose();
     _passwordController.dispose();
     _confirmController.dispose();
+    _nameFocus.dispose();
+    _passwordFocus.dispose();
+    _confirmFocus.dispose();
     super.dispose();
   }
 
@@ -84,21 +90,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   @override
   Widget build(BuildContext context) {
     return ScaffoldWrapper(
-      appBar: CustomAppBar(
-        content: 'demo.register.title'.tr(),
-        leading: SizedBox.shrink(),
-        onGoBack: () => AppRouter.configs.pop(),
-        options: CustomAppBarOptions(
-          withBackButton: true,
-          backgroundColor: PaletteColors.scaffold(),
-          contentStyle: TextTypography.semiBold14().copyWith(
-            color: PaletteColors.text(),
-          ),
-        ),
-      ),
       options: ScaffoldWrapperOptions(
-        contentPadding: EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 24.0),
-        safeArea: [SafeAreaType.bottom],
+        contentPadding: EdgeInsets.fromLTRB(16.0, 8.0, 16.0, 24.0),
+        safeArea: [SafeAreaType.top, SafeAreaType.bottom],
         backgroundColor: PaletteColors.scaffold(),
       ),
       child: LayoutBuilder(
@@ -109,36 +103,88 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: GestureDetector(
+                      onTap: () => AppRouter.configs.pop(),
+                      behavior: HitTestBehavior.opaque,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minHeight: 48.0,
+                          minWidth: 48.0,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SvgPicture.asset(
+                              ImageConstants.cameraBack,
+                              width: 18.0,
+                              height: 18.0,
+                              colorFilter: ColorFilter.mode(
+                                PaletteColors.textSoft(),
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                            SizedBox(width: 5.0),
+                            CustomText(
+                              text: 'demo.register.back'.tr(),
+                              style: TextTypography.medium14().copyWith(
+                                color: PaletteColors.textSoft(),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 8.0),
+                  CustomText(
+                    text: 'demo.register.title'.tr(),
+                    style: TextTypography.bold30().copyWith(
+                      color: PaletteColors.text(),
+                    ),
+                    maxLines: 2,
+                    isVerticalCentered: false,
+                  ),
+                  SizedBox(height: 12.0),
                   CustomText(
                     text: 'demo.register.description'.tr(),
                     style: TextTypography.regular16().copyWith(
+                      height: 1.45,
                       color: PaletteColors.textAlternative(),
                     ),
                     maxLines: 4,
                     isVerticalCentered: false,
                   ),
-                  SizedBox(height: 24.0),
+                  SizedBox(height: 14.0),
                   CustomTextInputField(
                     controller: _nameController,
+                    focusNode: _nameFocus,
+                    nextFocusNode: _passwordFocus,
                     labelText: 'demo.auth.name'.tr(),
                     hintText: 'demo.auth.name_hint'.tr(),
                     inputAction: TextInputAction.next,
                     options: CustomInputFieldOptions(allowSpaces: true),
                   ),
-                  SizedBox(height: 16.0),
+                  SizedBox(height: 14.0),
                   CustomTextInputField(
                     controller: _passwordController,
+                    focusNode: _passwordFocus,
+                    nextFocusNode: _confirmFocus,
                     labelText: 'demo.auth.password'.tr(),
                     hintText: 'demo.auth.password_hint'.tr(),
                     isProtectedField: true,
                     inputAction: TextInputAction.next,
+                    options: CustomInputFieldOptions(showPasswordToggle: false),
                   ),
-                  SizedBox(height: 16.0),
+                  SizedBox(height: 14.0),
                   CustomTextInputField(
                     controller: _confirmController,
+                    focusNode: _confirmFocus,
                     labelText: 'demo.register.confirm'.tr(),
                     hintText: 'demo.auth.password_hint'.tr(),
                     isProtectedField: true,
+                    options: CustomInputFieldOptions(showPasswordToggle: false),
                     errorText: _errorText,
                     onFieldSubmitted: (_) {
                       if (_canSubmit && !_busy) {
@@ -160,7 +206,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     content: 'demo.register.submit'.tr(),
                     onTap: _onRegister,
                     isDisabled: !_canSubmit || _busy,
-                    options: demoShellButtonOptions,
+                    options: demoGalleryButtonOptions,
                   ),
                 ],
               ),

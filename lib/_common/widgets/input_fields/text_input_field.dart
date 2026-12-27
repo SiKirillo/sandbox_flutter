@@ -288,10 +288,12 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
   Widget? _buildSuffixIconWidget() {
     final showClear =
         widget.options.withClearButton && !_isFieldEmpty && _isFocused;
+    final showPasswordToggle =
+        widget.isProtectedField && widget.options.showPasswordToggle;
     if (!showClear &&
         !widget.isValidField &&
         !widget.isProcessing &&
-        !widget.isProtectedField &&
+        !showPasswordToggle &&
         widget.suffixIcon == null) {
       return null;
     }
@@ -347,7 +349,7 @@ class _CustomTextInputFieldState extends State<CustomTextInputField> {
                 color: _getIconColor(isProcessing: true),
               ),
             ],
-            if (widget.isProtectedField) ...[
+            if (showPasswordToggle) ...[
               if (widget.options.withClearButton &&
                   !_isFieldEmpty &&
                   _isFocused)
@@ -636,10 +638,13 @@ class _TextInputFieldErrorState extends State<_TextInputFieldError>
 /// Newlines and tabs are stripped unless [allowUncommonSymbols] is true.
 /// [allowSpaces] false rejects every whitespace character, not just doubles.
 /// [maxLength] defaults to 64 and is enforced even when the caller passed
-/// formatters. [withClearButton] defaults to true.
+/// formatters. [withClearButton] defaults to true. [showPasswordToggle]
+/// defaults to true and draws the password visibility button on a protected
+/// field.
 class CustomInputFieldOptions {
   final bool allowSpaces, allowUncommonSymbols;
   final bool withClearButton;
+  final bool showPasswordToggle;
   final bool showPrefixWhileFocused;
   final MaxLengthEnforcement? maxLengthEnforcement;
   final EdgeInsets prefixPadding, suffixPadding;
@@ -649,6 +654,7 @@ class CustomInputFieldOptions {
     this.allowSpaces = true,
     this.allowUncommonSymbols = false,
     this.withClearButton = true,
+    this.showPasswordToggle = true,
     this.showPrefixWhileFocused = true,
     this.maxLengthEnforcement,
     this.prefixPadding = const EdgeInsets.fromLTRB(12.0, 0.0, 8.0, 0.0),

@@ -125,7 +125,6 @@ class CameraPermissionErrorView extends StatelessWidget {
 
 class CameraTopOverlay extends StatelessWidget {
   final Orientation orientation;
-  final IconData flashIcon;
   final VoidCallback onToggleFlash;
   final bool flashActive;
   final bool showGridButton;
@@ -141,7 +140,6 @@ class CameraTopOverlay extends StatelessWidget {
   const CameraTopOverlay({
     super.key,
     required this.orientation,
-    required this.flashIcon,
     required this.onToggleFlash,
     this.flashActive = false,
     this.showGridButton = false,
@@ -1084,10 +1082,21 @@ class CameraPicturePreviewOverlay extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Center(
-              child: InteractiveViewer(
-                maxScale: 5.0,
-                minScale: 1.0,
-                child: Image.file(File(image.path), fit: BoxFit.cover),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 360.0),
+                child: AspectRatio(
+                  aspectRatio: 591 / 788,
+                  child: InteractiveViewer(
+                    maxScale: 5.0,
+                    minScale: 1.0,
+                    child: Image.file(
+                      File(image.path),
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),

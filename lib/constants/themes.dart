@@ -316,6 +316,15 @@ abstract final class TextTypography {
     height: 18 / 14,
     color: _primary,
   );
+
+  /// Mockup Health secondary buttons: 13 / 600.
+  static TextStyle semiBold13() => TextStyle(
+    fontFamily: _fontFamily,
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
+    height: 16 / 13,
+    color: _primary,
+  );
   static TextStyle semiBold12() => TextStyle(
     fontFamily: _fontFamily,
     fontSize: 12,

@@ -152,7 +152,7 @@ class ScannerBloc extends CustomBloc<ScannerBlocEvent, ScannerState> {
     }
 
     LoggerService.logInfo(
-      'ScannerBloc -> scanned: format=${event.code.format?.name ?? 'unknown'}, text=${event.code.text}',
+      'ScannerBloc -> scanned: format=${event.code.format?.name ?? 'unknown'}',
     );
 
     emit(state.updateScans(scannedCodes: {...state.scannedCodes, event.code}));

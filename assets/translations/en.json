@@ -15,7 +15,8 @@
       "page3_title": "Local sign-in",
       "page3_body": "Name and password stay on this device. You can continue as a guest.",
       "start": "Start",
-      "skip": "Skip"
+      "skip": "Skip",
+      "eyebrow": "Onboarding"
     },
     "auth": {
       "name": "Name",
@@ -37,7 +38,8 @@
       "description": "The account stays on this device.",
       "confirm": "Password again",
       "password_rule": "Use at least 4 characters. The name must be unique.",
-      "submit": "Create account"
+      "submit": "Create account",
+      "back": "Back"
     },
     "home": {
       "hello": "Hello, {name}",

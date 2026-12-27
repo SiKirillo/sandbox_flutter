@@ -143,7 +143,8 @@ class _HealthConnectScreenState extends State<HealthConnectScreen> {
   Future<void> _onImportSelected() async {
     final chosen = [
       for (final candidate in _candidates)
-        if (_selectedIds.contains(candidate.id) && candidate.canImport) candidate,
+        if (_selectedIds.contains(candidate.id) && candidate.canImport)
+          candidate,
     ];
     if (chosen.isEmpty) {
       return;
@@ -309,9 +310,13 @@ class _HealthConnectScreenState extends State<HealthConnectScreen> {
                             onTap: () => unawaited(_onOpenHealthConnect()),
                             isDisabled: _isBusy,
                             options: _buttonOptions.copyWith(
-                              padding: const EdgeInsets.fromLTRB(10.0, 0.0, 10.0, 0.0),
-                              textStyle: TextTypography.semiBold14().copyWith(
-                                fontSize: 12.0,
+                              padding: const EdgeInsets.fromLTRB(
+                                10.0,
+                                0.0,
+                                10.0,
+                                0.0,
+                              ),
+                              textStyle: TextTypography.semiBold13().copyWith(
                                 height: 1.0,
                               ),
                             ),
@@ -325,9 +330,13 @@ class _HealthConnectScreenState extends State<HealthConnectScreen> {
                             onTap: () => unawaited(_onRefreshCandidates()),
                             isDisabled: _isBusy,
                             options: _buttonOptions.copyWith(
-                              padding: const EdgeInsets.fromLTRB(10.0, 0.0, 10.0, 0.0),
-                              textStyle: TextTypography.semiBold14().copyWith(
-                                fontSize: 12.0,
+                              padding: const EdgeInsets.fromLTRB(
+                                10.0,
+                                0.0,
+                                10.0,
+                                0.0,
+                              ),
+                              textStyle: TextTypography.semiBold13().copyWith(
                                 height: 1.0,
                               ),
                             ),
@@ -394,7 +403,8 @@ class _HealthConnectScreenState extends State<HealthConnectScreen> {
                             ),
                           ),
                           CustomButton.text(
-                            content: _candidates
+                            content:
+                                _candidates
                                         .where((item) => item.canImport)
                                         .isNotEmpty &&
                                     _candidates
@@ -573,9 +583,7 @@ class _HealthLinkCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12.0),
-              CustomDivider(
-                color: PaletteColors.buttonBorderAlternative(),
-              ),
+              CustomDivider(color: PaletteColors.buttonBorderAlternative()),
               const SizedBox(height: 12.0),
               Row(
                 children: [
@@ -865,14 +873,25 @@ class _HealthEmptyState extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4.0),
-          CustomText(
-            text: 'health.empty_hint'.tr(),
-            style: TextTypography.regular12().copyWith(
-              height: 1.4,
-              color: PaletteColors.textGray(),
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth:
+                  '0'
+                      .calculateSize(
+                        style: TextTypography.regular12().copyWith(height: 1.4),
+                      )
+                      .width *
+                  24,
             ),
-            textAlign: TextAlign.center,
-            maxLines: 3,
+            child: CustomText(
+              text: 'health.empty_hint'.tr(),
+              style: TextTypography.regular12().copyWith(
+                height: 1.4,
+                color: PaletteColors.textGray(),
+              ),
+              textAlign: TextAlign.center,
+              maxLines: 3,
+            ),
           ),
         ],
       ),

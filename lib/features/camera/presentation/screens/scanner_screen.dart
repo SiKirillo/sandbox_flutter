@@ -162,7 +162,6 @@ class _ScannerScreenState extends State<ScannerScreen>
   Widget _buildTopOverlay(ScannerState state, Orientation orientation) {
     return CameraTopOverlay(
       orientation: orientation,
-      flashIcon: state.isTorchOn ? Icons.flashlight_on : Icons.flashlight_off,
       flashActive: state.isTorchOn,
       onToggleFlash: _toggleTorchHandler,
       isOrientationLocked: state.isOrientationLocked,
@@ -210,10 +209,14 @@ class _ScannerScreenState extends State<ScannerScreen>
 
               return Center(
                 child: CustomButton.icon(
-                  content: Icon(
-                    Icons.refresh,
-                    size: 40.0,
-                    color: PaletteColors.cameraButtonWhite(),
+                  content: SvgPicture.asset(
+                    ImageConstants.refresh,
+                    width: 40.0,
+                    height: 40.0,
+                    colorFilter: ColorFilter.mode(
+                      PaletteColors.cameraButtonWhite(),
+                      BlendMode.srcIn,
+                    ),
                   ),
                   onTap: () => locator<ScannerBloc>().add(
                     RestartScannerController_ScannerEvent(),
@@ -299,14 +302,27 @@ class _ScannerScreenState extends State<ScannerScreen>
                 ),
               ),
               SizedBox(height: 14.0),
-              CustomText(
-                text: 'camera.scanner.note'.tr(),
-                style: TextTypography.regular12().copyWith(
-                  height: 1.4,
-                  color: PaletteColors.cameraMuted(),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth:
+                      '0'
+                          .calculateSize(
+                            style: TextTypography.regular12().copyWith(
+                              height: 1.4,
+                            ),
+                          )
+                          .width *
+                      27,
                 ),
-                textAlign: TextAlign.center,
-                maxLines: 2,
+                child: CustomText(
+                  text: 'camera.scanner.note'.tr(),
+                  style: TextTypography.regular12().copyWith(
+                    height: 1.4,
+                    color: PaletteColors.cameraMuted(),
+                  ),
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                ),
               ),
             ],
           ),
@@ -417,7 +433,7 @@ class _ScannerScreenState extends State<ScannerScreen>
       options: ScaffoldWrapperOptions(
         safeArea: [SafeAreaType.all],
         withKeyboardResize: false,
-        backgroundColor: PaletteColors.cameraBG(),
+        backgroundColor: PaletteColors.cameraPreviewBG(),
       ),
       child: BlocBuilder<ScannerBloc, ScannerState>(
         buildWhen: (prev, current) {

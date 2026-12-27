@@ -68,6 +68,9 @@ final class ImageConstants {
   static const healthRun = '$_base/health-run.svg';
   static const healthRide = '$_base/health-ride.svg';
   static const healthWalk = '$_base/health-walk.svg';
+  static const lock = '$_base/lock.svg';
+  static const refresh = '$_base/refresh.svg';
+  static const qrCode = '$_base/qr-code.svg';
 
   /// Module covers and camera stills copied from the Open Design board.
   static const coverCamera = 'assets/covers/camera.jpg';

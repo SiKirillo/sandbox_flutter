@@ -134,15 +134,6 @@ class _CameraScreenState extends State<CameraScreen>
     context.read<CameraBloc>().state.controller!.setZoomLevel(zoom);
   }
 
-  IconData _flashIcon(FlashMode mode) {
-    return switch (mode) {
-      FlashMode.off => Icons.flash_off,
-      FlashMode.auto => Icons.flash_auto,
-      FlashMode.always => Icons.flash_on,
-      FlashMode.torch => Icons.flashlight_on,
-    };
-  }
-
   Future<XFile> _assetToFile(String asset) async {
     final data = await rootBundle.load(asset);
     final dir = await getTemporaryDirectory();
@@ -172,7 +163,6 @@ class _CameraScreenState extends State<CameraScreen>
   Widget _buildTopOverlay(CameraState state, Orientation orientation) {
     return CameraTopOverlay(
       orientation: orientation,
-      flashIcon: _flashIcon(state.selectedFlashMode),
       flashActive: state.selectedFlashMode != FlashMode.off,
       onToggleFlash: () =>
           locator<CameraBloc>().add(ToggleFlashMode_CameraEvent()),
@@ -208,7 +198,7 @@ class _CameraScreenState extends State<CameraScreen>
           builder: (_, state) {
             if (state.isCameraSwitching) {
               return Positioned.fill(
-                child: Container(color: PaletteColors.cameraBG()),
+                child: Container(color: PaletteColors.cameraPreviewBG()),
               );
             }
 
@@ -372,7 +362,7 @@ class _CameraScreenState extends State<CameraScreen>
           builder: (_, state) {
             if (state.isCameraSwitching) {
               return Positioned.fill(
-                child: Container(color: PaletteColors.cameraBG()),
+                child: Container(color: PaletteColors.cameraPreviewBG()),
               );
             }
 
@@ -543,7 +533,7 @@ class _CameraScreenState extends State<CameraScreen>
       options: ScaffoldWrapperOptions(
         safeArea: [SafeAreaType.all],
         withKeyboardResize: false,
-        backgroundColor: PaletteColors.cameraBG(),
+        backgroundColor: PaletteColors.cameraPreviewBG(),
       ),
       child: BlocBuilder<CameraBloc, CameraState>(
         buildWhen: (prev, current) {

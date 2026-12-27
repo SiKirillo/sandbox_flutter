@@ -34,10 +34,14 @@ class QrCodeBottomSheet extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(12.0)),
               ),
               child: Center(
-                child: Icon(
-                  Icons.qr_code_2,
-                  size: 54.0,
-                  color: PaletteColors.textBlack(),
+                child: SvgPicture.asset(
+                  ImageConstants.qrCode,
+                  width: 54.0,
+                  height: 54.0,
+                  colorFilter: ColorFilter.mode(
+                    PaletteColors.textBlack(),
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
             ),
@@ -50,7 +54,8 @@ class QrCodeBottomSheet extends StatelessWidget {
             ),
             SizedBox(height: 8.0),
             CustomText(
-              text: description ?? 'camera.qr_code_bottom_sheet.description'.tr(),
+              text:
+                  description ?? 'camera.qr_code_bottom_sheet.description'.tr(),
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: PaletteColors.textBlack().withValues(alpha: 0.5),
               ),
