@@ -195,6 +195,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         );
       }
+      locator<HealthConnectService>().resetForUserSession();
       locator<AppBloc>().add(UpdateStatus_AppEvent(status: AppStatus.loggedIn));
     });
   }
@@ -202,6 +203,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _onGuest() {
     return _guard(() async {
       await locator<DemoAuthRepository>().signInAsGuest();
+      locator<HealthConnectService>().resetForUserSession();
       if (widget.embedded) {
         locator<InAppNotificationProvider>().addNotification(
           InAppNotificationData.success(
@@ -417,6 +419,7 @@ class _LoginScreenState extends State<LoginScreen> {
               title: 'demo.account.create'.tr(),
               subtitle: 'demo.account.create_hint'.tr(),
             ),
+            const DemoLanguagePreferences(),
           ],
         ),
       );

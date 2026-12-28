@@ -1,10 +1,136 @@
 {
+  "errors": {
+    "init_failed": "Something went wrong. Please restart the app.",
+    "http": {
+      "/api/auth/login": {
+        "post": {
+          "400": {
+            "UNABLE_TO_AUTHENTICATE": "Unable to authenticate the user",
+            "INCORRECT_PASSWORD": "Incorrect password"
+          },
+          "401": "Token is invalid",
+          "403": {
+            "USER_BLOCKED": "User is blocked",
+            "USER_ARCHIVED": "User is archived",
+            "FAILED_LOGIN_ATTEMPTS_EXCEEDED": "Failed login attempts exceeded",
+            "PASSWORD_EXPIRED": "Password has expired"
+          }
+        }
+      },
+      "/api/auth/refresh": {
+        "post": {
+          "400": "Token expired or revoked",
+          "401": "Token is invalid"
+        }
+      },
+      "/api/user/register": {
+        "post": {
+          "400": {
+            "EMPTY_PHONE_NUMBER": "Token is empty or contains an empty phone number",
+            "LOCATION_CHECK_FAILED": "User and store locations do not match",
+            "USER_EXISTS": "A user with this phone number already exists",
+            "NOT_VALID_PASSWORD": "The provided password failed validation",
+            "UNABLE_TO_REGISTER_USER": "Unable to register the user"
+          },
+          "401": "Token is invalid"
+        }
+      },
+      "server_errors": {
+        "500": "Internal server error. Try again later",
+        "501": "This function is not supported by the server",
+        "502": "Gateway error. The server received an invalid response",
+        "503": "Service temporarily unavailable. Try again later",
+        "504": "Server response timed out",
+        "5xx": "Server error. Try again later"
+      }
+    },
+    "validators": {
+      "name": {
+        "unique_format": "Invalid name format",
+        "min_symbols": {
+          "one": "Name must contain at least {quantity} character",
+          "few": "Name must contain at least {quantity} characters",
+          "other": "Name must contain at least {quantity} characters"
+        }
+      },
+      "phone": {
+        "unique_format": "Invalid phone format"
+      },
+      "password": {
+        "unique_format": "Invalid password format",
+        "min_symbols": {
+          "one": "Password must contain at least {quantity} character",
+          "few": "Password must contain at least {quantity} characters",
+          "other": "Password must contain at least {quantity} characters"
+        },
+        "max_symbols": {
+          "one": "Password must contain at most {quantity} character",
+          "few": "Password must contain at most {quantity} characters",
+          "other": "Password must contain at most {quantity} characters"
+        },
+        "not_equal": "Passwords do not match",
+        "are_equal": "The new password must not match the old one"
+      },
+      "otp_code": {
+        "unique_format": "Confirmation code must contain only digits",
+        "min_symbols": {
+          "one": "Confirmation code must contain at least {quantity} digit",
+          "few": "Confirmation code must contain at least {quantity} digits",
+          "other": "Confirmation code must contain at least {quantity} digits"
+        }
+      }
+    },
+    "other": {
+      "no_internet": "No internet connection",
+      "none": "Error",
+      "error": "Error"
+    },
+    "description": {
+      "other": {
+        "unknown": "Unknown error"
+      }
+    }
+  },
+  "permissions": {
+    "camera": {
+      "camera_disabled": {
+        "label": "Camera is disabled or unavailable",
+        "description": "To get camera access, open the app settings and enable the camera",
+        "button": "Open settings"
+      },
+      "camera_not_granted": {
+        "label": "Camera permission",
+        "description": "To scan QR and barcodes, open the app settings and grant the matching permission"
+      }
+    },
+    "location": {
+      "location_disabled": {
+        "label": "Location service is disabled or unavailable",
+        "description": "To get your location, open the app settings and enable the location service",
+        "button": "Open settings"
+      },
+      "location_not_granted": {
+        "label": "Location permission",
+        "description": "To get your location, allow access to your geolocation"
+      }
+    }
+  },
+  "notifications": {
+    "other": {
+      "backend_error": "Server is not responding"
+    }
+  },
   "button": {
     "next": "Next",
     "close": "Close",
     "its_clear": "Got it",
     "logout": "Log out",
-    "logout_processing": "Signing out..."
+    "logout_processing": "Signing out...",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "save": "Save",
+    "prohibit": "Deny",
+    "processing": "Loading data..."
   },
   "demo": {
     "onboarding": {
@@ -114,13 +240,19 @@
       "guest_session_title": "Guest session",
       "guest_session_body": "You can leave it from Account.",
       "create_banner_title": "Create account",
-      "create_banner_body": "Enter a name and password. This stays on the device."
+      "create_banner_body": "Enter a name and password. This stays on the device.",
+      "preferences": "Preferences",
+      "language": "Language",
+      "language_hint": "Saved on this device",
+      "language_en": "English",
+      "language_ru": "Русский",
+      "language_toast_en": "Language set to English.",
+      "language_toast_ru": "Язык изменён: русский."
     },
     "gallery": {
       "lead": "Every shared control, with the fields it actually takes.",
       "eyebrow": "Gallery",
       "library": "Library",
-      "back_library": "‹ Library",
       "block_theme": "Theme",
       "theme_midnight": "Midnight",
       "theme_midnight_hint": "Cool graphite · indigo accent",
@@ -136,8 +268,6 @@
       "block_checkbox": "Checkbox",
       "block_tile": "List tile",
       "block_buttons": "Buttons",
-      "block_controls": "Controls",
-      "block_actions": "Actions",
       "field": "Label",
       "field_hint": "Hint",
       "field_help": "Clear shows only while this field is focused and not empty. The prefix hides on focus.",
@@ -178,10 +308,8 @@
       "dialog_title": "Dialog",
       "dialog_body": "A sample window with two actions.",
       "toast": "Show toast",
-      "toast_title": "Toast",
       "toast_body": "Toast stays above the tab bar.",
       "notify": "Show notification",
-      "notification": "Notification sent",
       "notification_body": "In-app notification, above the gallery."
     },
     "error": {
@@ -189,10 +317,20 @@
       "short_password": "Password must be at least 4 characters",
       "password_mismatch": "Passwords do not match",
       "name_taken": "That name is already taken",
-      "wrong_password": "Wrong name or password"
+      "wrong_password": "Wrong name or password",
+      "accounts_corrupt": "Saved accounts could not be read. Create the account again."
     }
   },
   "camera": {
+    "qr_code_bottom_sheet": {
+      "label": "Scan the QR code",
+      "description": "Scan the QR code to continue",
+      "button": "Scan QR code"
+    },
+    "barcode_manual": {
+      "label": "Enter barcode manually",
+      "hint": "Barcode"
+    },
     "gallery": "Gallery",
     "photo": "Photo",
     "discard": "Discard",
@@ -204,6 +342,8 @@
     "still_keyboard": "Keyboard",
     "still_cables": "Cables",
     "scanner": {
+      "code_added": "{barcode} code added",
+      "code_already_added": "This code was already added",
       "empty": "No code scanned yet",
       "note": "Point the camera at a code. The frame stays centered."
     },
@@ -229,20 +369,15 @@
     "auto_import": "Auto-import activities",
     "auto_on": "On · checks after each workout",
     "auto_off": "Off · manual import only",
-    "ensure_ready": "Connect Health Connect",
     "open_app": "Open Health Connect",
     "refresh_candidates": "Refresh list",
-    "import_all": "Import new",
     "import_count": "Import {count} activities",
     "import_one": "Import 1 activity",
     "import_selected": "Import selected",
-    "ready": "Ready",
     "candidates": "Candidates",
-    "candidates_loaded": "Found entries: {count}",
     "selected_count": "{selected} of {total} selected",
     "select_all": "Select all",
     "clear": "Clear",
-    "no_candidates": "No import candidates",
     "empty_title": "No candidates to import",
     "empty_hint": "New workouts appear here after your next activity.",
     "today": "Today",
@@ -251,22 +386,29 @@
     "toast_imported_one": "1 activity imported to the library.",
     "toast_refreshed": "Candidates refreshed.",
     "toast_open": "Health Connect opens in the health app.",
-    "imported": "Imported",
-    "ready_to_import": "Ready",
-    "unresolved": "Unresolved",
     "android_only": "Health Connect is Android-only",
     "android_version": "Android 9 or newer is required",
     "sdk_update_required": "Update Health Connect",
     "sdk_unavailable": "Health Connect is unavailable",
     "permission_denied": "Health Connect permission denied",
-    "connect_failed": "Failed to connect Health Connect: {error}",
+    "connect_failed": "Failed to connect Health Connect",
     "import_in_progress": "Import already in progress",
     "import_error": "Health Connect import failed",
-    "import_error_details": "Import error: {error}",
-    "import_success": "Imported activities: {count}",
-    "import_empty": "No new activities found",
+    "import_error_details": "Health Connect import failed",
     "daily_activity": "Daily activity",
     "source_current_app": "This app",
     "source_smart_device": "Smart device"
+  },
+  "certificates": {
+    "top_up_section": {
+      "bottom_sheet": {
+        "invalid_number": "Invalid number",
+        "invalid_amount": {
+          "one": "Amount exceeds the available {amount} point",
+          "few": "Amount exceeds the available {amount} points",
+          "other": "Amount exceeds the available {amount} points"
+        }
+      }
+    }
   }
 }

@@ -30,9 +30,7 @@ class InAppDialogsProvider {
     LoggerService.logTrace('InAppDialogsProvider -> showBottomSheet()');
     final buildContext = context ?? _key.currentContext;
     if (buildContext == null) {
-      LoggerService.logWarning(
-        'InAppDialogsProvider -> showBottomSheet(): build context is null',
-      );
+      LoggerService.logWarning('InAppDialogsProvider -> showBottomSheet(): build context is null');
       return null;
     }
 
@@ -96,16 +94,12 @@ class InAppDialogsProvider {
     LoggerService.logTrace('InAppDialogsProvider -> showDialog()');
     final buildContext = context ?? _key.currentContext;
     if (buildContext == null) {
-      LoggerService.logWarning(
-        'InAppDialogsProvider -> showDialog(): build context is null',
-      );
+      LoggerService.logWarning('InAppDialogsProvider -> showDialog(): build context is null');
       return null;
     }
 
     return await showDialog<T>(
-      barrierColor: withBarrierColor
-          ? PaletteColors.barrier()
-          : PaletteColors.transparent(),
+      barrierColor: withBarrierColor ? PaletteColors.barrier() : PaletteColors.transparent(),
       useRootNavigator: true,
       context: buildContext,
       builder: (_) {
@@ -135,9 +129,7 @@ class InAppDialogsProvider {
     LoggerService.logTrace('InAppDialogsProvider -> showGeneralDialogCustom()');
     final buildContext = context ?? _key.currentContext;
     if (buildContext == null) {
-      LoggerService.logWarning(
-        'InAppDialogsProvider -> showGeneralDialogCustom(): build context is null',
-      );
+      LoggerService.logWarning('InAppDialogsProvider -> showGeneralDialogCustom(): build context is null');
       return null;
     }
 
@@ -150,16 +142,15 @@ class InAppDialogsProvider {
       transitionDuration: transitionDuration,
       pageBuilder: (dialogContext, animation, secondaryAnimation) => child,
       transitionBuilder:
-          transitionBuilder ??
-          (context, animation, secondaryAnimation, child) {
-            return FadeTransition(
-              opacity: CurvedAnimation(
-                parent: animation,
-                curve: Curves.easeInOut,
-              ),
-              child: child,
-            );
-          },
+      transitionBuilder ?? (context, animation, secondaryAnimation, child) {
+        return FadeTransition(
+          opacity: CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeInOut,
+          ),
+          child: child,
+        );
+      },
     );
   }
 }

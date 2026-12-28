@@ -26,6 +26,7 @@ final class DemoAuthRepository {
       '${CustomPreferencesDatasource.safeKey}demo.onboarding_done';
 
   AppPreferencesStorage get _prefs => locator<AppPreferencesStorage>();
+  bool _corruptAccountsNotified = false;
 
   static String hashPassword(String password) {
     return sha256.convert(utf8.encode(password)).toString();
@@ -190,6 +191,21 @@ final class DemoAuthRepository {
     return null;
   }
 
+  void _noteCorruptAccounts(Object error) {
+    LoggerService.logWarning(
+      'DemoAuthRepository -> failed to read accounts: $error',
+    );
+    if (_corruptAccountsNotified) {
+      return;
+    }
+    _corruptAccountsNotified = true;
+    locator<InAppNotificationProvider>().addNotification(
+      InAppNotificationData.warning(
+        message: 'demo.error.accounts_corrupt'.tr(),
+      ),
+    );
+  }
+
   List<DemoAccount> _readAccounts() {
     final raw = _prefs.read(_accountsKey);
     if (raw is! String || raw.isEmpty) {
@@ -199,6 +215,7 @@ final class DemoAuthRepository {
     try {
       final decoded = jsonDecode(raw);
       if (decoded is! List) {
+        _noteCorruptAccounts('accounts payload is not a list');
         return [];
       }
       return decoded.map((item) {
@@ -209,9 +226,7 @@ final class DemoAuthRepository {
         );
       }).toList();
     } on Object catch (error) {
-      LoggerService.logWarning(
-        'DemoAuthRepository -> failed to read accounts: $error',
-      );
+      _noteCorruptAccounts(error);
       return [];
     }
   }
@@ -221,6 +236,7 @@ final class DemoAuthRepository {
       for (final account in accounts)
         {'name': account.name, 'hash': account.passwordHash},
     ]);
+    _corruptAccountsNotified = false;
     return _prefs.write(_accountsKey, encoded);
   }
 }

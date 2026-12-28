@@ -215,8 +215,8 @@ class _InAppToastWidgetState extends State<_InAppToastWidget> with SingleTickerP
       return SizedBox();
     }
 
-    // Mockup toast is plain text; keep optional title/action without the old
-    // warning-icon chrome.
+    /// Mockup toast is plain text; keep optional title/action without the old
+    /// warning-icon chrome.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,

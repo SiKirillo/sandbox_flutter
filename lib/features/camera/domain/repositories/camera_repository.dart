@@ -238,6 +238,7 @@ final class CameraRepository {
       if (littleEndian) {
         return bytes[pos] | (bytes[pos + 1] << 8);
       }
+
       return (bytes[pos] << 8) | bytes[pos + 1];
     }
 
@@ -260,6 +261,7 @@ final class CameraRepository {
       if (entry + 12 > end) {
         break;
       }
+
       final tag = read16(entry);
       if (tag == 0x0112) {
         // Orientation — type SHORT, count 1, value in the next 4 bytes

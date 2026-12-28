@@ -24,26 +24,19 @@ final class PaletteColors {
   static Color dialogShadow() => _isDark ? dark.white125 : light.black125;
 
   /// Nav bar
-  static Color navBar() =>
-      _isDark ? dark.darkAlternative : light.scaffoldAlternative;
+  static Color navBar() => _isDark ? dark.darkAlternative : light.scaffoldAlternative;
   static Color navBarShadow() => _isDark ? dark.white25 : light.black25;
   static Color navBarItemDisabled() => _isDark ? dark.gray : light.gray;
   static Color navBarItemActive() => _isDark ? dark.green : light.green;
 
   /// Elevated tiles / module cards (not the tab bar).
-  static Color elevatedSurface() =>
-      _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+  static Color elevatedSurface() => _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
   static Color moduleCover() => _isDark ? dark.moduleCover : light.moduleCover;
-  static Color moduleCoverActive() =>
-      _isDark ? dark.moduleCoverActive : light.moduleCoverActive;
-  static Color moduleSelected() =>
-      _isDark ? dark.moduleSelected : light.moduleSelected;
-  static Color moduleSelectedBorder() =>
-      _isDark ? dark.moduleSelectedBorder : light.moduleSelectedBorder;
-  static Color moduleSelectedInner() =>
-      _isDark ? dark.moduleSelectedInner : light.moduleSelectedInner;
-  static Color moduleSelectedOuter() =>
-      _isDark ? dark.moduleSelectedOuter : light.moduleSelectedOuter;
+  static Color moduleCoverActive() => _isDark ? dark.moduleCoverActive : light.moduleCoverActive;
+  static Color moduleSelected() => _isDark ? dark.moduleSelected : light.moduleSelected;
+  static Color moduleSelectedBorder() => _isDark ? dark.moduleSelectedBorder : light.moduleSelectedBorder;
+  static Color moduleSelectedInner() => _isDark ? dark.moduleSelectedInner : light.moduleSelectedInner;
+  static Color moduleSelectedOuter() => _isDark ? dark.moduleSelectedOuter : light.moduleSelectedOuter;
   static Color accentSoft() => _isDark ? dark.accentSoft : light.accentSoft;
   static Color meta() => _isDark ? dark.meta : light.meta;
   static Color coverChip() => _isDark ? dark.coverChip : light.coverChip;
@@ -52,12 +45,9 @@ final class PaletteColors {
   static Color cameraLine() => _isDark ? dark.cameraLine : light.cameraLine;
   static Color cameraChip() => _isDark ? dark.cameraChip : light.cameraChip;
   static Color cameraBar() => _isDark ? dark.cameraBar : light.cameraBar;
-  static Color themeMidnightStart() =>
-      _isDark ? dark.themeMidnightStart : light.themeMidnightStart;
-  static Color themeMidnightEnd() =>
-      _isDark ? dark.themeMidnightEnd : light.themeMidnightEnd;
-  static Color themeMidnightGlow() =>
-      _isDark ? dark.themeMidnightGlow : light.themeMidnightGlow;
+  static Color themeMidnightStart() => _isDark ? dark.themeMidnightStart : light.themeMidnightStart;
+  static Color themeMidnightEnd() => _isDark ? dark.themeMidnightEnd : light.themeMidnightEnd;
+  static Color themeMidnightGlow() => _isDark ? dark.themeMidnightGlow : light.themeMidnightGlow;
 
   /// Text
   static Color text() => _isDark ? dark.white : light.black;
@@ -88,10 +78,7 @@ final class PaletteColors {
     }
   }
 
-  static Color buttonContent(
-    CustomButtonVariant variant, {
-    Brightness? brightness,
-  }) {
+  static Color buttonContent(CustomButtonVariant variant, {Brightness? brightness}) {
     final isDark = brightness != null ? brightness == Brightness.dark : _isDark;
     switch (variant) {
       case CustomButtonVariant.primary:
@@ -103,10 +90,8 @@ final class PaletteColors {
     }
   }
 
-  static Color buttonBorder() =>
-      _isDark ? dark.strokeAlternative : light.stroke;
-  static Color buttonBorderAlternative() =>
-      _isDark ? dark.stroke : light.strokeAlternative;
+  static Color buttonBorder() => _isDark ? dark.strokeAlternative : light.stroke;
+  static Color buttonBorderAlternative() => _isDark ? dark.stroke : light.strokeAlternative;
   static Color buttonWarning() => _isDark ? dark.red : light.red;
 
   /// Indicator
@@ -114,12 +99,10 @@ final class PaletteColors {
   static Color pageIndicatorActive() => _isDark ? dark.green : light.green;
   static Color progressIndicator() => _isDark ? dark.green : light.green;
   static Color progressIndicatorBG() => _isDark ? dark.dialog : light.dialog;
-  static Color progressIndicatorShadow() =>
-      _isDark ? dark.white125 : light.black125;
+  static Color progressIndicatorShadow() => _isDark ? dark.white125 : light.black125;
 
   /// Text field — mockup uses surface-warm (`darkAlternative`) on dark.
-  static Color textField() =>
-      _isDark ? dark.darkAlternative : light.scaffoldAlternative;
+  static Color textField() => _isDark ? dark.darkAlternative : light.scaffoldAlternative;
   static Color textFieldCursor() => _isDark ? dark.green : light.green;
   static Color textFieldRequired() => _isDark ? dark.red : light.red;
   static Color textFieldError() => _isDark ? dark.red : light.red;
@@ -157,12 +140,11 @@ final class PaletteColors {
     }
   }
 
-  static Color notificationCounter(
-    bool onMainScreen,
-    bool onNotificationScreen,
-  ) {
-    if (onMainScreen && !onNotificationScreen)
+  static Color notificationCounter(bool onMainScreen, bool onNotificationScreen) {
+    if (onMainScreen && !onNotificationScreen) {
       return _isDark ? dark.white : light.white;
+    }
+
     if (onNotificationScreen) return _isDark ? dark.dialog : light.dialog;
     return _isDark ? dark.dialog : light.dialog;
   }
@@ -185,12 +167,10 @@ final class PaletteColors {
 
   /// Home appbar
   static Color homeAppbarText() => _isDark ? dark.white : light.white;
-  static Color homeAppbarTextAlternative() =>
-      _isDark ? dark.black : light.black;
+  static Color homeAppbarTextAlternative() => _isDark ? dark.black : light.black;
 
   /// Card
-  static Color card() =>
-      _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
+  static Color card() => _isDark ? dark.scaffoldAlternative : light.scaffoldAlternative;
 
   /// Scanner
   static Color scannerBG() => _isDark ? dark.black50 : light.black50;
@@ -199,18 +179,12 @@ final class PaletteColors {
   static Color scannerButtonContent() => _isDark ? dark.black : light.black;
 
   /// Reminders
-  static Color remindersGreen() =>
-      _isDark ? dark.remindersGreen : light.remindersGreen;
-  static Color remindersBlue() =>
-      _isDark ? dark.remindersBlue : light.remindersBlue;
-  static Color remindersDarkGreen() =>
-      _isDark ? dark.remindersDarkGreen : light.remindersDarkGreen;
-  static Color remindersOrange() =>
-      _isDark ? dark.remindersOrange : light.remindersOrange;
-  static Color remindersPurple() =>
-      _isDark ? dark.remindersPurple : light.remindersPurple;
-  static Color remindersRed() =>
-      _isDark ? dark.remindersRed : light.remindersRed;
+  static Color remindersGreen() => _isDark ? dark.remindersGreen : light.remindersGreen;
+  static Color remindersBlue() => _isDark ? dark.remindersBlue : light.remindersBlue;
+  static Color remindersDarkGreen() => _isDark ? dark.remindersDarkGreen : light.remindersDarkGreen;
+  static Color remindersOrange() => _isDark ? dark.remindersOrange : light.remindersOrange;
+  static Color remindersPurple() => _isDark ? dark.remindersPurple : light.remindersPurple;
+  static Color remindersRed() => _isDark ? dark.remindersRed : light.remindersRed;
 
   // ---------------------------------------------------------------------------
   // Sandbox-only API — no HF equivalent → transparent (previous color in comment)

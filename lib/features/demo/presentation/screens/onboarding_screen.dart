@@ -41,6 +41,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       final auth = locator<DemoAuthRepository>();
       await auth.clearSession();
       await auth.markOnboardingDone();
+      locator<HealthConnectService>().resetForUserSession();
       locator<AppBloc>().add(
         UpdateStatus_AppEvent(status: AppStatus.loggedOut),
       );
@@ -52,6 +53,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       final auth = locator<DemoAuthRepository>();
       await auth.markOnboardingDone();
       await auth.signInAsGuest();
+      locator<HealthConnectService>().resetForUserSession();
       locator<AppBloc>().add(UpdateStatus_AppEvent(status: AppStatus.loggedIn));
     });
   }

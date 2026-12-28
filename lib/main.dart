@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart' ;
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -28,47 +28,46 @@ import 'features/camera/camera.dart';
 /// the signing certificate with [EnvironmentConstants] and exits when it
 /// does not match.
 Future<void> main() async {
-  runZonedGuarded(
-    () async {
-      try {
-        await _init();
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          unawaited(_verifySignatureAfterFirstFrame());
-        });
+  runZonedGuarded(() async {
+    try {
+      await _init();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        unawaited(_verifySignatureAfterFirstFrame());
+      });
 
-        runApp(
-          EasyLocalization(
-            supportedLocales: LocaleProvider.supportedLocales,
-            startLocale: locator<LocaleProvider>().language.toLocale(),
-            fallbackLocale: Locale('en'),
-            // assetLoader: MergedAssetLoader(),
-            path: 'assets/translations',
-            useOnlyLangCode: true,
-            useFallbackTranslations: true,
-            ignorePluralRules: false,
-            child: FlutterApp(),
-          ),
-        );
-      } catch (error, stackTrace) {
-        LoggerService.logError('Init failed', exception: error, stackTrace: stackTrace);
-        runApp(
-          MaterialApp(
-            home: material_ui.MaterialUiCompatibilityBridge(
-              child: Material(
-                type: MaterialType.transparency,
-                child: ScaffoldWrapper(
-                  child: Center(
-                    child: CustomText(text: 'Something went wrong. Please restart the app.'),
-                  ),
-                ),
+      runApp(
+        EasyLocalization(
+          supportedLocales: LocaleProvider.supportedLocales,
+          startLocale: locator<LocaleProvider>().language.toLocale(),
+          fallbackLocale: Locale('en'),
+          // assetLoader: MergedAssetLoader(),
+          path: 'assets/translations',
+          useOnlyLangCode: true,
+          useFallbackTranslations: true,
+          ignorePluralRules: false,
+          child: FlutterApp(),
+        ),
+      );
+    } catch (error, stackTrace) {
+      LoggerService.logError(
+        'Init failed',
+        exception: error,
+        stackTrace: stackTrace,
+      );
+      runApp(
+        MaterialApp(
+          home: material_ui.MaterialUiCompatibilityBridge(
+            child: Material(
+              type: MaterialType.transparency,
+              child: ScaffoldWrapper(
+                child: Center(child: CustomText(text: _initFailedMessage())),
               ),
             ),
           ),
-        );
-      }
-    },
-    _reportStartupError,
-  );
+        ),
+      );
+    }
+  }, _reportStartupError);
 }
 
 /// Release-only. Runs after the first frame. Crashlytics is already initialized in [_init].
@@ -77,7 +76,10 @@ Future<void> _verifySignatureAfterFirstFrame() async {
   if (locator<DeviceService>().getBuildMode() != BuildMode.release) return;
 
   final device = locator<DeviceService>();
-  final result = await locator<SigningCertificateService>().inspect(BuildMode.release);
+  final result = await locator<SigningCertificateService>().inspect(
+    BuildMode.release,
+  );
+
   final raw = result.raw?.trim() ?? '';
   final normalized = result.normalized ?? '';
   final message = 'SigningCertificate flavor=${device.getFlavorMode().toStringSuffix()} raw="$raw" normalized=$normalized valid=${result.isValid} error=${result.error ?? ''}';
@@ -101,11 +103,31 @@ Future<void> _verifySignatureAfterFirstFrame() async {
   exit(0);
 }
 
+String _initFailedMessage() {
+  try {
+    final translated = 'errors.init_failed'.tr();
+    if (translated.isNotEmpty && translated != 'errors.init_failed') {
+      return translated;
+    }
+  } on Object {
+    /// EasyLocalization may still be uninitialized.
+  }
+  return 'Something went wrong. Please restart the app.\nЧто-то пошло не так. Перезапустите приложение.';
+}
+
 void _reportStartupError(Object error, StackTrace stackTrace) {
   try {
-    LoggerService.logError('Uncaught app exception', exception: error, stackTrace: stackTrace);
+    LoggerService.logError(
+      'Uncaught app exception',
+      exception: error,
+      stackTrace: stackTrace,
+    );
+
     if (!locator<DeviceService>().showExperimentalFeatures) {
-      FirebaseCrashlyticsService.recordError(error: error, stackTrace: stackTrace);
+      FirebaseCrashlyticsService.recordError(
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
 
     locator<InAppOverlayProvider>().hide();
@@ -127,7 +149,9 @@ Future<void> _init() async {
   ]);
 
   /// Init logger
-  await LoggerService.init(isEnabled: locator<DeviceService>().getBuildMode() != BuildMode.release);
+  await LoggerService.init(
+    isEnabled: locator<DeviceService>().getBuildMode() != BuildMode.release,
+  );
   Bloc.observer = LoggerService.talkerBloc;
 
   /// Init remote datasource
@@ -138,7 +162,9 @@ Future<void> _init() async {
       // onExpiredToken: () => locator<AppRepository>().logout(isExpired: true),
       onServerError: (message) {
         locator<InAppOverlayProvider>().hide();
-        locator<InAppNotificationProvider>().addNotification(InAppNotificationData.warning(message: message));
+        locator<InAppNotificationProvider>().addNotification(
+          InAppNotificationData.warning(message: message),
+        );
       },
     ),
   ]);
@@ -214,6 +240,7 @@ class FlutterApp extends StatelessWidget {
         ],
         builder: (context, _) {
           final theme = context.watch<ThemeProvider>();
+          final language = context.watch<LocaleProvider>().language;
 
           return MaterialApp.router(
             title: EnvironmentConstants.appName,
@@ -250,9 +277,7 @@ class FlutterApp extends StatelessWidget {
                     ),
                     child: MediaQuery(
                       /// To prevent system text scaling
-                      data: MediaQuery.of(context).copyWith(
-                        textScaler: TextScaler.linear(1.0),
-                      ),
+                      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.0)),
                       child: DefaultTextStyle(
                         style: Theme.of(context).textTheme.bodyMedium!,
                         child: GestureDetector(
@@ -269,19 +294,22 @@ class FlutterApp extends StatelessWidget {
                               ),
                               if (screen != null)
                                 Positioned.fill(
-                                  child: ScreenBuilder(child: screen),
+                                  child: ScreenBuilder(
+                                    // Screens read copy with 'key'.tr() and do
+                                    // not subscribe to locale, so the shell
+                                    // remounts when the language changes.
+                                    child: KeyedSubtree(
+                                      key: ValueKey(language),
+                                      child: screen,
+                                    ),
+                                  ),
                                 ),
-                              SafeArea(
-                                child: InAppNotificationBuilder(),
-                              ),
+                              SafeArea(child: InAppNotificationBuilder()),
                               // Mockup toast sits above the tab bar (`bottom: 70`).
                               Positioned(
                                 left: 0.0,
                                 right: 0.0,
-                                bottom:
-                                    SizeConstants.defaultNavigationBarSize +
-                                    MediaQuery.viewPaddingOf(context).bottom +
-                                    18.0,
+                                bottom: SizeConstants.defaultNavigationBarSize + MediaQuery.viewPaddingOf(context).bottom + 18.0,
                                 child: InAppToastBuilder(
                                   key: ValueKey('app-toast'),
                                 ),
@@ -297,7 +325,9 @@ class FlutterApp extends StatelessWidget {
                                   bottom: 60.0,
                                   right: 4.0,
                                   child: LoggerScreen.button(
-                                    () => AppRouter.configs.pushNamed(LoggerScreen.routePath),
+                                    () => AppRouter.configs.pushNamed(
+                                      LoggerScreen.routePath,
+                                    ),
                                   ),
                                 ),
                             ],

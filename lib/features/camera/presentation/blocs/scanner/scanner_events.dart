@@ -3,13 +3,10 @@ part of '../../../camera.dart';
 abstract class ScannerBlocEvent {}
 
 class Init_ScannerEvent extends ScannerBlocEvent {
-  final BuildContext context;
+  final List<DeviceOrientation> orientations;
   final ScannerSettingsOptions settings;
 
-  Init_ScannerEvent({
-    required this.context,
-    required this.settings,
-  });
+  Init_ScannerEvent({required this.orientations, required this.settings});
 }
 
 class InitScannerController_ScannerEvent extends ScannerBlocEvent {}
@@ -19,9 +16,7 @@ class RestartScannerController_ScannerEvent extends ScannerBlocEvent {}
 class HandleScannerLifecycle_ScannerEvent extends ScannerBlocEvent {
   final AppLifecycleState lifecycleState;
 
-  HandleScannerLifecycle_ScannerEvent({
-    required this.lifecycleState,
-  });
+  HandleScannerLifecycle_ScannerEvent({required this.lifecycleState});
 }
 
 class TakeScan_ScannerEvent extends ScannerBlocEvent {
@@ -61,9 +56,7 @@ class UpdateFocusPosition_ScannerEvent extends ScannerBlocEvent {
 class UpdatePermissionStatus_ScannerEvent extends ScannerBlocEvent {
   final bool? isPermissionGranted;
 
-  UpdatePermissionStatus_ScannerEvent({
-    this.isPermissionGranted,
-  });
+  UpdatePermissionStatus_ScannerEvent({this.isPermissionGranted});
 }
 
 class Reset_ScannerEvent extends ScannerBlocEvent {}

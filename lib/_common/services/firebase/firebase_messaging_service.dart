@@ -44,6 +44,7 @@ class FirebaseMessagingService {
     if (explicit.isNotEmpty) {
       return explicit.hashCode.abs();
     }
+
     return (messageId ?? '').hashCode.abs();
   }
 
@@ -64,6 +65,7 @@ class FirebaseMessagingService {
       if (_isInitialized) {
         await FirebaseMessaging.instance.register();
       }
+
       return;
     }
 
@@ -97,8 +99,7 @@ class FirebaseMessagingService {
     apnsID = await FirebaseMessaging.instance.getAPNSToken() ?? '';
     LoggerService.logInfo('FirebaseMessagingService -> APNs: $apnsID');
 
-    if (permission.authorizationStatus != AuthorizationStatus.authorized &&
-        permission.authorizationStatus != AuthorizationStatus.provisional) {
+    if (permission.authorizationStatus != AuthorizationStatus.authorized && permission.authorizationStatus != AuthorizationStatus.provisional) {
       return;
     }
 
@@ -123,6 +124,7 @@ class FirebaseMessagingService {
       _logIncomingMessage('foreground', message);
       _showNotification(message);
     });
+
     FirebaseMessaging.onMessageOpenedApp.listen((message) {
       _logIncomingMessage('opened', message);
       onMessageClicked(message.data);
@@ -220,9 +222,7 @@ class FirebaseMessagingService {
       importance: Importance.high,
     );
 
-    _localNotificationsPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-        ?.createNotificationChannel(channel);
+    _localNotificationsPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.createNotificationChannel(channel);
   }
 
   static bool _systemPresentsNotification(RemoteMessage message) {

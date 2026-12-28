@@ -17,6 +17,7 @@ class AppRepository {
         CustomSecureDatasource.deleteStorage(),
         CustomPreferencesDatasource.deletePreferences(),
       ]);
+
       /// After the wipe, otherwise a parallel write can be deleted and the next start looks like a first launch.
       await locator<AppPreferencesStorage>().writeInitialConfiguration(false);
     } else if (isForced) {
@@ -46,9 +47,9 @@ class AppRepository {
       /// Re-init. Await the wipe so `is_first_launch` is rewritten after keys are removed.
       await locator<AppRepository>().init(isForced: true);
       locator<AppBloc>().add(Reset_AppEvent(isSessionExpired: isExpired));
-
       locator<CameraBloc>().add(Reset_CameraEvent());
       locator<ScannerBloc>().add(Reset_ScannerEvent());
+      locator<HealthConnectService>().resetForUserSession();
 
       await Future.delayed(Duration(milliseconds: 1000));
       locator<InAppOverlayProvider>().hide();

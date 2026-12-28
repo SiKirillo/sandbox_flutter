@@ -76,9 +76,7 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       totalTextWidth += _measureTextWidth(widget.actionText!, buttonStyle);
     }
 
-    final buttonCount =
-        (widget.cancelText != null ? 1 : 0) +
-        (widget.actionText != null ? 1 : 0);
+    final buttonCount = (widget.cancelText != null ? 1 : 0) + (widget.actionText != null ? 1 : 0);
     totalTextWidth += buttonCount * (8.0 * 2.0);
 
     if (widget.cancelText != null && widget.actionText != null) {
@@ -156,10 +154,7 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       if (_isMaterialDesign) {
         title = CustomText(
           text: widget.title as String,
-          style:
-              (Theme.of(context).dialogTheme.titleTextStyle ??
-                      TextTypography.semiBold16())
-                  .copyWith(color: PaletteColors.text()),
+          style: (Theme.of(context).dialogTheme.titleTextStyle ?? TextTypography.semiBold16()).copyWith(color: PaletteColors.text()),
           maxLines: 3,
         );
       } else {
@@ -185,10 +180,7 @@ class _CustomActionDialogState extends State<CustomActionDialog> {
       );
     }
 
-    final showIcon =
-        includeIcon &&
-        _isMaterialDesign &&
-        widget.type != CustomActionDialogType.none;
+    final showIcon = includeIcon && _isMaterialDesign && widget.type != CustomActionDialogType.none;
     if (!showIcon) return title;
 
     return Column(

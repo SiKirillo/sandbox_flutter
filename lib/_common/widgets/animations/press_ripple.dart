@@ -133,8 +133,7 @@ class PressRipplePainter extends CustomPainter {
     // Mockup ripple diameter is `max(width, height) * 2`.
     final maxRadius = size.width > size.height ? size.width : size.height;
     final radius = maxRadius * progress;
-    final paint = Paint()
-      ..color = color.withValues(alpha: color.a * (1.0 - progress));
+    final paint = Paint()..color = color.withValues(alpha: color.a * (1.0 - progress));
     canvas.drawCircle(origin, radius, paint);
   }
 

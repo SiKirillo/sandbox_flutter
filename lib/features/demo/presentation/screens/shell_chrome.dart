@@ -845,3 +845,241 @@ class _DemoThemeCardState extends State<DemoThemeCard> {
     );
   }
 }
+
+/// Preferences block with the Account language card.
+class DemoLanguagePreferences extends StatelessWidget {
+  const DemoLanguagePreferences({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: locator<LocaleProvider>(),
+      builder: (context, _) {
+        final language = locator<LocaleProvider>().language;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DemoSectionHead(
+              title: 'demo.account.preferences'.tr(),
+              count: language == LanguageType.ru ? 'RU' : 'EN',
+              margin: const EdgeInsets.only(top: 22.0, bottom: 8.0),
+              titleStyle: _accountSectionMicroStyle(),
+            ),
+            const DemoLanguageCard(),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Mockup `.lang-card` with an EN/RU segmented control.
+class DemoLanguageCard extends StatefulWidget {
+  const DemoLanguageCard({super.key});
+
+  @override
+  State<DemoLanguageCard> createState() => _DemoLanguageCardState();
+}
+
+class _DemoLanguageCardState extends State<DemoLanguageCard>
+    with SingleTickerProviderStateMixin {
+  static LanguageType? _thumbLanguage;
+
+  late final AnimationController _thumb;
+
+  LanguageType get _language => locator<LocaleProvider>().language;
+
+  @override
+  void initState() {
+    super.initState();
+    final start = _thumbLanguage ?? _language;
+    _thumbLanguage = _language;
+    _thumb = AnimationController(
+      vsync: this,
+      duration: OtherConstants.motionBase,
+      value: start == LanguageType.ru ? 1.0 : 0.0,
+    );
+    locator<LocaleProvider>().addListener(_syncThumb);
+    if (start != _language) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _syncThumb());
+    }
+  }
+
+  @override
+  void dispose() {
+    locator<LocaleProvider>().removeListener(_syncThumb);
+    _thumb.dispose();
+    super.dispose();
+  }
+
+  void _syncThumb() {
+    if (!mounted) {
+      return;
+    }
+    final target = _language == LanguageType.ru ? 1.0 : 0.0;
+    _thumbLanguage = _language;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _thumb.value = target;
+      return;
+    }
+    _thumb.animateTo(target, curve: OtherConstants.easeStandard);
+  }
+
+  Future<void> _select(LanguageType language) async {
+    if (_language == language) {
+      return;
+    }
+    await locator<LocaleProvider>().updateLocale(
+      context: context,
+      language: language,
+    );
+    if (!mounted) {
+      return;
+    }
+    locator<InAppToastProvider>().addToast(
+      InAppToastData.custom(
+        key: const ValueKey('app-toast'),
+        description: language == LanguageType.ru
+            ? 'demo.account.language_toast_ru'.tr()
+            : 'demo.account.language_toast_en'.tr(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final language = _language;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: PaletteColors.elevatedSurface(),
+        borderRadius: BorderRadius.circular(16.0),
+        border: Border.all(color: PaletteColors.buttonBorderAlternative()),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            CustomText(
+              text: 'demo.account.language'.tr(),
+              style: TextTypography.semiBold14().copyWith(
+                color: PaletteColors.text(),
+                height: 1.25,
+              ),
+              maxLines: 1,
+              isVerticalCentered: false,
+            ),
+            SizedBox(height: 2.0),
+            CustomText(
+              text: 'demo.account.language_hint'.tr(),
+              style: TextTypography.regular12().copyWith(
+                color: PaletteColors.textGray(),
+                height: 1.35,
+              ),
+              maxLines: 2,
+              isVerticalCentered: false,
+            ),
+            SizedBox(height: 10.0),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: PaletteColors.navBar(),
+                borderRadius: BorderRadius.circular(12.0),
+                border: Border.all(color: PaletteColors.buttonBorder()),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(4.0),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final thumbWidth = constraints.maxWidth / 2;
+                    return SizedBox(
+                      height: 48.0,
+                      child: Stack(
+                        children: [
+                          AnimatedBuilder(
+                            animation: _thumb,
+                            builder: (context, _) {
+                              return Positioned(
+                                left: thumbWidth * _thumb.value,
+                                top: 0.0,
+                                bottom: 0.0,
+                                width: thumbWidth,
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: PaletteColors.navBarItemActive(),
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: _DemoLanguageOption(
+                                  label: 'demo.account.language_en'.tr(),
+                                  selected: language == LanguageType.en,
+                                  onTap: () => _select(LanguageType.en),
+                                ),
+                              ),
+                              Expanded(
+                                child: _DemoLanguageOption(
+                                  label: 'demo.account.language_ru'.tr(),
+                                  selected: language == LanguageType.ru,
+                                  onTap: () => _select(LanguageType.ru),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DemoLanguageOption extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _DemoLanguageOption({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox(
+          height: 48.0,
+          child: Center(
+            child: CustomText(
+              text: label,
+              style: TextTypography.semiBold14().copyWith(
+                height: 1.0,
+                color: selected
+                    ? PaletteColors.textWhite()
+                    : PaletteColors.textGray(),
+              ),
+              maxLines: 1,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

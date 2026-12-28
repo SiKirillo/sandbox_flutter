@@ -40,15 +40,15 @@ class PendingOperation {
   }
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'domain': domain,
-        'type': type,
-        'payload': payload,
-        'createdAt': createdAt.toIso8601String(),
-        'retryCount': retryCount,
-        'groupKey': groupKey,
-        'userKey': userKey,
-      };
+    'id': id,
+    'domain': domain,
+    'type': type,
+    'payload': payload,
+    'createdAt': createdAt.toIso8601String(),
+    'retryCount': retryCount,
+    'groupKey': groupKey,
+    'userKey': userKey,
+  };
 
   factory PendingOperation.fromMap(Map<String, dynamic> map) {
     return PendingOperation(

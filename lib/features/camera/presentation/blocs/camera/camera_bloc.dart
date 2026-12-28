@@ -107,15 +107,12 @@ class CameraBloc extends CustomBloc<CameraBlocEvent, CameraState> {
       return;
     }
 
-    final isPermissionGranted = await locator<PermissionService>()
-        .isCameraGranted();
+    final isPermissionGranted = await locator<PermissionService>().isCameraGranted();
     if (!_isSessionActive(session)) {
       return;
     }
 
-    final supportedOrientations = locator<DeviceService>().orientations(
-      event.context,
-    );
+    final supportedOrientations = event.orientations;
 
     emit(
       state.copyWith(

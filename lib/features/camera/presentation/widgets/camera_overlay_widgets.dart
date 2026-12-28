@@ -41,8 +41,7 @@ class CameraNoCamerasErrorView extends StatelessWidget {
               children: [
                 CustomText(
                   text: 'camera.no_cameras.label'.tr(),
-                  style: Theme.of(context).textTheme.headlineSmall
-                      ?.copyWith(color: PaletteColors.textWhite()),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: PaletteColors.textWhite()),
                   textAlign: TextAlign.center,
                   maxLines: 3,
                 ),
@@ -94,8 +93,7 @@ class CameraPermissionErrorView extends StatelessWidget {
               children: [
                 CustomText(
                   text: 'camera.no_permission.label'.tr(),
-                  style: Theme.of(context).textTheme.headlineSmall
-                      ?.copyWith(color: PaletteColors.textWhite()),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: PaletteColors.textWhite()),
                   textAlign: TextAlign.center,
                   maxLines: 3,
                 ),

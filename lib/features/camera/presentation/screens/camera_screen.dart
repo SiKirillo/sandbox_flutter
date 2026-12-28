@@ -16,8 +16,7 @@ class CameraScreen extends StatefulWidget {
   State<CameraScreen> createState() => _CameraScreenState();
 }
 
-class _CameraScreenState extends State<CameraScreen>
-    with WidgetsBindingObserver {
+class _CameraScreenState extends State<CameraScreen> with WidgetsBindingObserver {
   final _focusAreaKey = GlobalKey<CameraFocusAreaState>();
   double _currentZoomLevel = 1.0;
 
@@ -26,7 +25,15 @@ class _CameraScreenState extends State<CameraScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     Future.delayed(Duration.zero).then((_) {
-      locator<CameraBloc>().add(Init_CameraEvent(context: context));
+      if (!mounted) {
+        return;
+      }
+
+      locator<CameraBloc>().add(
+        Init_CameraEvent(
+          orientations: locator<DeviceService>().orientations(context),
+        ),
+      );
     });
   }
 
@@ -164,17 +171,13 @@ class _CameraScreenState extends State<CameraScreen>
     return CameraTopOverlay(
       orientation: orientation,
       flashActive: state.selectedFlashMode != FlashMode.off,
-      onToggleFlash: () =>
-          locator<CameraBloc>().add(ToggleFlashMode_CameraEvent()),
+      onToggleFlash: () => locator<CameraBloc>().add(ToggleFlashMode_CameraEvent()),
       showGridButton: true,
       isGridShowed: state.isGridShowed,
-      onToggleGrid: () =>
-          locator<CameraBloc>().add(ToggleGridMode_CameraEvent()),
+      onToggleGrid: () => locator<CameraBloc>().add(ToggleGridMode_CameraEvent()),
       isOrientationLocked: state.isOrientationLocked,
-      onToggleOrientation: () =>
-          locator<CameraBloc>().add(ToggleOrientationMode_CameraEvent()),
-      showOrientationButton:
-          locator<DeviceService>().orientations(context).length > 1,
+      onToggleOrientation: () => locator<CameraBloc>().add(ToggleOrientationMode_CameraEvent()),
+      showOrientationButton: locator<DeviceService>().orientations(context).length > 1,
       title: 'demo.home.camera'.tr(),
       backLabel: 'demo.gallery.library'.tr(),
       onBack: () => AppNavigation.pop(),
@@ -193,8 +196,7 @@ class _CameraScreenState extends State<CameraScreen>
       fit: StackFit.expand,
       children: [
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) =>
-              prev.isCameraSwitching != current.isCameraSwitching,
+          buildWhen: (prev, current) => prev.isCameraSwitching != current.isCameraSwitching,
           builder: (_, state) {
             if (state.isCameraSwitching) {
               return Positioned.fill(
@@ -216,8 +218,7 @@ class _CameraScreenState extends State<CameraScreen>
                         height: sizes.cameraViewHeight,
                         width: sizes.cameraViewWidth,
                         child: GestureDetector(
-                          onTapDown: (details) =>
-                              _onFocusHandler(details, constraints),
+                          onTapDown: (details) => _onFocusHandler(details, constraints),
                           onScaleUpdate: _onHandleScaleUpdate,
                           child: CameraPreview(controller),
                         ),
@@ -230,11 +231,9 @@ class _CameraScreenState extends State<CameraScreen>
           },
         ),
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) =>
-              prev.isGridShowed != current.isGridShowed,
+          buildWhen: (prev, current) => prev.isGridShowed != current.isGridShowed,
           builder: (_, state) {
             if (!state.isGridShowed) return SizedBox();
-
             return Positioned.fill(
               top: sizes.topOverlayHeight,
               bottom: sizes.bottomOverlayHeight,
@@ -251,25 +250,19 @@ class _CameraScreenState extends State<CameraScreen>
         ),
         BlocBuilder<CameraBloc, CameraState>(
           buildWhen: (prev, current) {
-            return prev.currentFocusPositionY !=
-                    current.currentFocusPositionY ||
+            return prev.currentFocusPositionY != current.currentFocusPositionY ||
                 prev.currentFocusPositionX != current.currentFocusPositionX;
           },
           builder: (_, state) {
             return Positioned(
-              top:
-                  state.currentFocusPositionY +
-                  CameraFocusArea.calculateSize * 0.5,
-              left:
-                  state.currentFocusPositionX -
-                  CameraFocusArea.calculateSize * 0.5,
+              top: state.currentFocusPositionY + CameraFocusArea.calculateSize * 0.5,
+              left: state.currentFocusPositionX - CameraFocusArea.calculateSize * 0.5,
               child: CameraFocusArea(key: _focusAreaKey),
             );
           },
         ),
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) =>
-              prev.isProcessing != current.isProcessing,
+          buildWhen: (prev, current) => prev.isProcessing != current.isProcessing,
           builder: (_, state) {
             if (!state.isProcessing) return SizedBox();
 
@@ -296,8 +289,7 @@ class _CameraScreenState extends State<CameraScreen>
                   prev.isGridShowed != current.isGridShowed ||
                   prev.isOrientationLocked != current.isOrientationLocked;
             },
-            builder: (_, state) =>
-                _buildTopOverlay(state, Orientation.portrait),
+            builder: (_, state) => _buildTopOverlay(state, Orientation.portrait),
           ),
         ),
         Positioned(
@@ -327,8 +319,7 @@ class _CameraScreenState extends State<CameraScreen>
                 borderSize: sizes.picturePreviewOverlayHeight,
                 aspectRatio: controller.value.aspectRatio,
                 isOrientationLocked: state.isOrientationLocked,
-                showOrientationButton:
-                    locator<DeviceService>().orientations(context).length > 1,
+                showOrientationButton: locator<DeviceService>().orientations(context).length > 1,
                 onCancel: _onDeletePhotoHandler,
                 onSubmit: _onSendPhotoHandler,
                 onToggleOrientation: () => locator<CameraBloc>().add(
@@ -357,8 +348,7 @@ class _CameraScreenState extends State<CameraScreen>
       fit: StackFit.expand,
       children: [
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) =>
-              prev.isCameraSwitching != current.isCameraSwitching,
+          buildWhen: (prev, current) => prev.isCameraSwitching != current.isCameraSwitching,
           builder: (_, state) {
             if (state.isCameraSwitching) {
               return Positioned.fill(
@@ -379,8 +369,7 @@ class _CameraScreenState extends State<CameraScreen>
                       height: sizes.cameraViewWidth,
                       width: sizes.cameraViewHeight,
                       child: GestureDetector(
-                        onTapDown: (details) =>
-                            _onFocusHandler(details, constraints),
+                        onTapDown: (details) => _onFocusHandler(details, constraints),
                         onScaleUpdate: _onHandleScaleUpdate,
                         child: CameraPreview(controller),
                       ),
@@ -392,8 +381,7 @@ class _CameraScreenState extends State<CameraScreen>
           },
         ),
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) =>
-              prev.isGridShowed != current.isGridShowed,
+          buildWhen: (prev, current) => prev.isGridShowed != current.isGridShowed,
           builder: (_, state) {
             if (!state.isGridShowed) return SizedBox();
 
@@ -421,22 +409,13 @@ class _CameraScreenState extends State<CameraScreen>
         ),
         BlocBuilder<CameraBloc, CameraState>(
           buildWhen: (prev, current) {
-            return prev.currentFocusPositionY !=
-                    current.currentFocusPositionY ||
+            return prev.currentFocusPositionY != current.currentFocusPositionY ||
                 prev.currentFocusPositionX != current.currentFocusPositionX;
           },
           builder: (_, state) {
-            final topPosition =
-                state.currentFocusPositionY -
-                CameraFocusArea.calculateSize * 0.5;
-            final leftPosition =
-                state.currentFocusPositionX +
-                CameraFocusArea.calculateSize * 0.5;
-            final rightPosition =
-                sizes.cameraViewHeight +
-                sizes.topOverlayHeight -
-                (state.currentFocusPositionX +
-                    CameraFocusArea.calculateSize * 0.5);
+            final topPosition = state.currentFocusPositionY - CameraFocusArea.calculateSize * 0.5;
+            final leftPosition = state.currentFocusPositionX + CameraFocusArea.calculateSize * 0.5;
+            final rightPosition = sizes.cameraViewHeight + sizes.topOverlayHeight - (state.currentFocusPositionX + CameraFocusArea.calculateSize * 0.5);
 
             return Positioned(
               top: topPosition,
@@ -447,8 +426,7 @@ class _CameraScreenState extends State<CameraScreen>
           },
         ),
         BlocBuilder<CameraBloc, CameraState>(
-          buildWhen: (prev, current) =>
-              prev.isProcessing != current.isProcessing,
+          buildWhen: (prev, current) => prev.isProcessing != current.isProcessing,
           builder: (_, state) {
             if (!state.isProcessing) return SizedBox();
 
@@ -480,8 +458,7 @@ class _CameraScreenState extends State<CameraScreen>
                   prev.isGridShowed != current.isGridShowed ||
                   prev.isOrientationLocked != current.isOrientationLocked;
             },
-            builder: (_, state) =>
-                _buildTopOverlay(state, Orientation.landscape),
+            builder: (_, state) => _buildTopOverlay(state, Orientation.landscape),
           ),
         ),
         Positioned(
@@ -512,8 +489,7 @@ class _CameraScreenState extends State<CameraScreen>
                 borderSize: sizes.picturePreviewOverlayHeight,
                 aspectRatio: controller.value.aspectRatio,
                 isOrientationLocked: state.isOrientationLocked,
-                showOrientationButton:
-                    locator<DeviceService>().orientations(context).length > 1,
+                showOrientationButton: locator<DeviceService>().orientations(context).length > 1,
                 onCancel: _onDeletePhotoHandler,
                 onSubmit: _onSendPhotoHandler,
                 onToggleOrientation: () => locator<CameraBloc>().add(
@@ -571,10 +547,8 @@ class _CameraScreenState extends State<CameraScreen>
               child: NativeDeviceOrientedWidget(
                 key: ValueKey(state.isOrientationLocked),
                 portrait: (_) => _buildCameraPreviewPortrait(state.controller),
-                landscapeLeft: (_) =>
-                    _buildCameraPreviewLandscape(state.controller, true),
-                landscapeRight: (_) =>
-                    _buildCameraPreviewLandscape(state.controller, false),
+                landscapeLeft: (_) => _buildCameraPreviewLandscape(state.controller, true),
+                landscapeRight: (_) => _buildCameraPreviewLandscape(state.controller, false),
                 fallback: (_) => _buildCameraPreviewPortrait(state.controller),
               ),
             ),

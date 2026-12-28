@@ -71,23 +71,20 @@ class _ScreenBuilderState extends State<ScreenBuilder>
       },
       listener: (context, state) {
         switch (state.status) {
-          case AppStatus.welcome:
-            {
-              _onWelcomeStepHandler();
-              break;
-            }
+          case AppStatus.welcome: {
+            _onWelcomeStepHandler();
+            break;
+          }
 
-          case AppStatus.loggedIn:
-            {
-              _onLoggedInStepHandler();
-              break;
-            }
+          case AppStatus.loggedIn: {
+            _onLoggedInStepHandler();
+            break;
+          }
 
-          case AppStatus.loggedOut:
-            {
-              _onLoggedOutStepHandler();
-              break;
-            }
+          case AppStatus.loggedOut: {
+            _onLoggedOutStepHandler();
+            break;
+          }
 
           default:
             break;

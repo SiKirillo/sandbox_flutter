@@ -40,8 +40,7 @@ final class AppRouter {
         ),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, navigationShell) =>
-            HomeBuilder(navigationShell: navigationShell),
+        builder: (_, _, navigationShell) => HomeBuilder(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
             routes: [
@@ -84,7 +83,6 @@ final class AppRouter {
           ),
         ],
       ),
-
       /// Splash
       GoRoute(
         path: SplashScreen.routePath,
@@ -95,7 +93,6 @@ final class AppRouter {
           SplashScreen(),
         ),
       ),
-
       /// Camera & Scanner
       GoRoute(
         path: CameraScreen.routePath,
@@ -104,9 +101,7 @@ final class AppRouter {
           state.pageKey,
           CameraScreen.routePath,
           CameraScreen(
-            settings:
-                (state.extra as CameraSettingsOptions?) ??
-                CameraSettingsOptions(),
+            settings: (state.extra as CameraSettingsOptions?) ?? CameraSettingsOptions(),
           ),
         ),
       ),
@@ -117,9 +112,7 @@ final class AppRouter {
           state.pageKey,
           ScannerScreen.routePath,
           ScannerScreen(
-            settings:
-                (state.extra as ScannerSettingsOptions?) ??
-                ScannerSettingsOptions(),
+            settings: (state.extra as ScannerSettingsOptions?) ?? ScannerSettingsOptions(),
           ),
         ),
       ),
@@ -143,7 +136,6 @@ final class AppRouter {
           LoggerScreen(),
         ),
       ),
-
       /// Health Connect
       GoRoute(
         path: HealthConnectScreen.routePath,
@@ -198,13 +190,11 @@ final class AppRouter {
 /// Guarded navigation helpers on top of [AppRouter.configs].
 class AppNavigation {
   static Future<T?> push<T extends Object?>(String name, {Object? extra}) {
-    if (!NavigationGuard.tryAcquire(name, extra: extra)) {
+    if (!locator<RouteTracker>().tryAcquire(name, extra: extra)) {
       return Future<T?>.value(null);
     }
 
-    return AppRouter.configs
-        .pushNamed<T>(name, extra: extra)
-        .whenComplete(() => NavigationGuard.release(name, extra: extra));
+    return AppRouter.configs.pushNamed<T>(name, extra: extra).whenComplete(() => locator<RouteTracker>().release(name, extra: extra));
   }
 
   static Future<T?> pushPage<T extends Object?>(
@@ -212,18 +202,14 @@ class AppNavigation {
     required String routeName,
     required WidgetBuilder builder,
   }) {
-    if (!NavigationGuard.tryAcquire(routeName)) {
+    if (!locator<RouteTracker>().tryAcquire(routeName)) {
       return Future<T?>.value(null);
     }
 
-    return Navigator.of(context)
-        .push<T>(
-          MaterialPageRoute<T>(
-            settings: RouteSettings(name: routeName),
-            builder: builder,
-          ),
-        )
-        .whenComplete(() => NavigationGuard.release(routeName));
+    return Navigator.of(context).push<T>(MaterialPageRoute<T>(
+      settings: RouteSettings(name: routeName),
+      builder: builder,
+    )).whenComplete(() => locator<RouteTracker>().release(routeName));
   }
 
   static void go(String name, {Object? extra}) {
@@ -240,10 +226,7 @@ class AppNavigation {
     }
   }
 
-  static void popNavigator<T extends Object?>(
-    BuildContext context, [
-    T? result,
-  ]) {
+  static void popNavigator<T extends Object?>(BuildContext context, [T? result]) {
     if (!context.mounted) return;
     Navigator.of(context).pop(result);
   }

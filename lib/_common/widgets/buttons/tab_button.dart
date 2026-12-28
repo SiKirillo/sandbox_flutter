@@ -43,21 +43,18 @@ class CustomTabButton extends StatelessWidget {
           if (length != null) ...[
             SizedBox(width: 6.0),
             Container(
-              constraints: BoxConstraints(
-                minWidth: 18.0,
-              ),
-              padding: EdgeInsets.symmetric(
-                vertical: 2.0,
-                horizontal: 4.0,
-              ),
+              constraints: BoxConstraints(minWidth: 18.0),
+              padding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 4.0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.all(Radius.circular(6.0)),
-                color: Colors.white.withValues(alpha: 0.2),
+                color: _buttonLengthColor,
               ),
               child: Center(
                 child: CustomText(
                   text: length!.toFormattedWithDots(),
-                  style: TextTypography.semiBold16().copyWith(color: _buttonTextColor),
+                  style: TextTypography.semiBold16().copyWith(
+                    color: _buttonTextColor,
+                  ),
                   maxLines: 1,
                 ),
               ),
@@ -68,10 +65,7 @@ class CustomTabButton extends StatelessWidget {
       onTap: onTap,
       options: CustomButtonOptions(
         height: 32.0,
-        padding: EdgeInsets.symmetric(
-          vertical: 6.0,
-          horizontal: 8.0,
-        ),
+        padding: EdgeInsets.symmetric(vertical: 6.0, horizontal: 8.0),
         borderRadius: BorderRadius.all(Radius.circular(8.0)),
         backgroundColor: _buttonColor,
       ),

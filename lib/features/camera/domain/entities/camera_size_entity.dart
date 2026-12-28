@@ -20,22 +20,18 @@ class CameraSizeEntity {
   ) {
     double calculateLongestSide(BuildContext context, bool isPortrait) {
       if (isPortrait) {
-        return MediaQuery.sizeOf(context).longestSide -
-            MediaQuery.viewPaddingOf(context).vertical;
+        return MediaQuery.sizeOf(context).longestSide - MediaQuery.viewPaddingOf(context).vertical;
       }
 
-      return MediaQuery.sizeOf(context).longestSide -
-          MediaQuery.viewPaddingOf(context).horizontal;
+      return MediaQuery.sizeOf(context).longestSide - MediaQuery.viewPaddingOf(context).horizontal;
     }
 
     double calculateShortestSide(BuildContext context, bool isPortrait) {
       if (isPortrait) {
-        return MediaQuery.sizeOf(context).shortestSide -
-            MediaQuery.viewPaddingOf(context).horizontal;
+        return MediaQuery.sizeOf(context).shortestSide - MediaQuery.viewPaddingOf(context).horizontal;
       }
 
-      return MediaQuery.sizeOf(context).shortestSide -
-          MediaQuery.viewPaddingOf(context).vertical;
+      return MediaQuery.sizeOf(context).shortestSide - MediaQuery.viewPaddingOf(context).vertical;
     }
 
     /// Mockup camera chrome: top 48, capture bar 92, review bar 94.
@@ -44,9 +40,7 @@ class CameraSizeEntity {
     final picturePreviewOverlaySize = 118.0;
     final cameraViewHeight = math.max(
       0.0,
-      calculateLongestSide(context, isPortrait) -
-          cameraTopOverlaySize -
-          cameraBottomOverlaySize,
+      calculateLongestSide(context, isPortrait) - cameraTopOverlaySize - cameraBottomOverlaySize,
     );
     final cameraViewWidth = calculateShortestSide(context, isPortrait);
 

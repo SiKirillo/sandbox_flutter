@@ -5,6 +5,14 @@ part of '../../common.dart';
 /// Optional [readyWhen]: gate opens until the predicate is true (e.g. main route).
 /// Cold start waits [startupDelay] before attempting navigation.
 class DeepLinkService extends StatefulWidget {
+  final Widget? child;
+  final DeepLinkParser parser;
+  final Future<void> Function(DeepLinkMatch match) onOpen;
+  final bool Function()? readyWhen;
+  final Duration startupDelay;
+  final Duration readyHold;
+  final Duration dedupeWindow;
+
   const DeepLinkService({
     super.key,
     required this.child,
@@ -15,14 +23,6 @@ class DeepLinkService extends StatefulWidget {
     this.readyHold = const Duration(seconds: 1),
     this.dedupeWindow = const Duration(seconds: 2),
   });
-
-  final Widget? child;
-  final DeepLinkParser parser;
-  final Future<void> Function(DeepLinkMatch match) onOpen;
-  final bool Function()? readyWhen;
-  final Duration startupDelay;
-  final Duration readyHold;
-  final Duration dedupeWindow;
 
   @override
   State<DeepLinkService> createState() => _DeepLinkServiceState();
@@ -85,6 +85,7 @@ class _DeepLinkServiceState extends State<DeepLinkService> {
       _schedulePendingOpenCheck();
       return;
     }
+
     _tryOpenPending();
   }
 
@@ -120,6 +121,7 @@ class _DeepLinkServiceState extends State<DeepLinkService> {
           _schedulePendingOpenCheck();
           return;
         }
+
         _hasReachedReady = true;
       }
     }

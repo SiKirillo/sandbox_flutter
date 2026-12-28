@@ -1,5 +1,6 @@
 {
   "errors": {
+    "init_failed": "Что-то пошло не так. Перезапустите приложение.",
     "http": {
       "/api/auth/login": {
         "post": {
@@ -44,9 +45,6 @@
       }
     },
     "validators": {
-      "email": {
-        "unique_format": "Неверный формат электронной почты"
-      },
       "name": {
         "unique_format": "Неверный формат имени",
         "min_symbols": {
@@ -70,13 +68,6 @@
           "few": "Пароль должен содержать не более {quantity} символов",
           "other": "Пароль должен содержать не более {quantity} символов"
         },
-        "rules": {
-          "description": "Пароль должен:",
-          "min_symbols": "содержать не менее {length} символов;",
-          "at_least_one_digit": "содержать не менее {length} цифры (0 - 9);",
-          "at_least_one_letter": "содержать не менее {length} символа латинского алфавита (A - Z);",
-          "at_least_one_symbol": "содержать не менее {length} специального символа\n(!#$%&()*+,-./:;<=>?@[\\]^_{|}~)."
-        },
         "not_equal": "Пароли не совпадают",
         "are_equal": "Новый пароль не должен совпадать со старым"
       },
@@ -90,18 +81,14 @@
       }
     },
     "other": {
-      "token_expired": {
-        "label": "Ошибка",
-        "description": "Ваша сессия завершена. Возможно, вы вошли в приложение на другом устройстве."
-      },
-      "backend": {
-        "label": "Ошибка загрузки данных с сервера",
-        "description": "Скопируйте код ошибки и сообщите администратору",
-        "error": "Код ошибки:",
-        "button": "Скопировать код ошибки"
-      },
       "no_internet": "Нет подключения к Интернету",
-      "none": "Ошибка"
+      "none": "Ошибка",
+      "error": "Ошибка"
+    },
+    "description": {
+      "other": {
+        "unknown": "Неизвестная ошибка"
+      }
     }
   },
   "permissions": {
@@ -125,24 +112,15 @@
       "location_not_granted": {
         "label": "Разрешение доступа к местоположению",
         "description": "Для того, чтобы получить ваше местоположение, разрешите доступ к вашей геолокации"
-      },
-      "not_granted": "Нет доступа к сервису геолокации"
+      }
     }
   },
   "notifications": {
-    "password": {
-      "password_create_success": "Пароль успешно сохранен",
-      "password_reset_success": "Пароль успешно изменен"
-    },
     "other": {
-      "backend_error": "Сервер не отвечает",
-      "copied": "Скопировано"
+      "backend_error": "Сервер не отвечает"
     }
   },
   "camera": {
-    "label": "Отсканируйте QR-код",
-    "description": "Отсканируйте QR-код, чтобы продолжить",
-    "scores_description": "Отсканируйте QR-код, чтобы продолжить",
     "qr_code_bottom_sheet": {
       "label": "Отсканируйте QR-код",
       "description": "Отсканируйте QR-код, чтобы продолжить",
@@ -173,12 +151,6 @@
       "description": "На этом устройстве камера недоступна.",
       "button": "Повторить"
     },
-    "button": "Отсканировать QR-код",
-    "settings": {
-      "label": "Нет доступа к камере",
-      "description": "Чтобы пользоваться камерой, перейдите в настройки приложения и предоставьте доступ",
-      "button": "Настройки"
-    },
     "no_permission": {
       "label": "Нет доступа к камере",
       "description": "Чтобы пользоваться камерой, перейдите в настройки приложения и предоставьте доступ",
@@ -186,38 +158,16 @@
     }
   },
   "button": {
-    "ok": "Ок",
-    "back": "Назад",
     "continue": "Продолжить",
     "cancel": "Отмена",
-    "done": "Готово",
-    "login": "Войти",
-    "registration": "Зарегистрироваться",
     "logout": "Выйти",
     "logout_processing": "Выход из приложения...",
     "next": "Далее",
-    "forward": "Дальше",
-    "accept": "Подтвердить",
-    "check": "Проверить",
     "close": "Закрыть",
     "save": "Сохранить",
     "prohibit": "Запретить",
     "its_clear": "Понятно",
-    "see_all": "Смотреть все",
-    "processing": "Загрузка данных...",
-    "details": "Подробнее",
-    "disable": "Отключить",
-    "remove": "Удалить",
-    "finish": "Завершить",
-    "clean": "Очистить",
-    "sending_data": "Отправка данных...",
-    "verifying": "Проверка...",
-    "loading": "Загрузкa...",
-    "save_comment": "Сохранить комментарий"
-  },
-  "other": {
-    "unknown": "Неизвестно",
-    "technical_error": "Произошла техническая ошибка"
+    "processing": "Загрузка данных..."
   },
   "demo": {
     "onboarding": {
@@ -261,10 +211,10 @@
       "eyebrow": "Личная библиотека",
       "modules": "Модули",
       "recent": "Недавние",
-      "module_open": "Open",
-      "badge_guest": "Guest",
-      "badge_in": "Signed in",
-      "badge_out": "Signed out",
+      "module_open": "Открыть",
+      "badge_guest": "Гость",
+      "badge_in": "Вошёл",
+      "badge_out": "Вышел",
       "camera": "Камера",
       "camera_hint": "Снимок и предпросмотр",
       "scanner": "Сканер",
@@ -284,9 +234,9 @@
       "signed_out": "Войдите на вкладке Account"
     },
     "nav": {
-      "home": "Home",
-      "widgets": "Widgets",
-      "account": "Account"
+      "home": "Главная",
+      "widgets": "Виджеты",
+      "account": "Аккаунт"
     },
     "account": {
       "guest_name": "Гость",
@@ -327,13 +277,19 @@
       "guest_session_title": "Гостевая сессия",
       "guest_session_body": "Выйти можно на вкладке Account.",
       "create_banner_title": "Создание аккаунта",
-      "create_banner_body": "Введите имя и пароль. Это останется на устройстве."
+      "create_banner_body": "Введите имя и пароль. Это останется на устройстве.",
+      "preferences": "Настройки",
+      "language": "Язык",
+      "language_hint": "Сохранено на этом устройстве",
+      "language_en": "English",
+      "language_ru": "Русский",
+      "language_toast_en": "Language set to English.",
+      "language_toast_ru": "Язык изменён: русский."
     },
     "gallery": {
       "lead": "Все общие контролы с полями, которые они реально принимают.",
       "eyebrow": "Gallery",
       "library": "Library",
-      "back_library": "‹ Library",
       "block_theme": "Тема",
       "theme_midnight": "Midnight",
       "theme_midnight_hint": "Холодный графит · индиго акцент",
@@ -349,8 +305,6 @@
       "block_checkbox": "Checkbox",
       "block_tile": "List tile",
       "block_buttons": "Buttons",
-      "block_controls": "Controls",
-      "block_actions": "Actions",
       "field": "Label",
       "field_hint": "Hint",
       "field_help": "Clear виден, пока поле в фокусе и не пустое. Префикс скрывается в фокусе.",
@@ -391,10 +345,8 @@
       "dialog_title": "Диалог",
       "dialog_body": "Пример окна с двумя действиями.",
       "toast": "Показать тост",
-      "toast_title": "Тост",
       "toast_body": "Тост остаётся над панелью вкладок.",
       "notify": "Показать уведомление",
-      "notification": "Уведомление отправлено",
       "notification_body": "In-app уведомление над галереей."
     },
     "error": {
@@ -402,7 +354,8 @@
       "short_password": "Пароль должен быть не короче 4 символов",
       "password_mismatch": "Пароли не совпадают",
       "name_taken": "Такое имя уже занято",
-      "wrong_password": "Неверное имя или пароль"
+      "wrong_password": "Неверное имя или пароль",
+      "accounts_corrupt": "Не удалось прочитать сохранённые аккаунты. Создайте аккаунт снова."
     }
   },
   "health": {
@@ -416,20 +369,15 @@
     "auto_import": "Автоимпорт активностей",
     "auto_on": "Вкл · проверка после каждой тренировки",
     "auto_off": "Выкл · только ручной импорт",
-    "ensure_ready": "Подключить Health Connect",
     "open_app": "Открыть Health Connect",
     "refresh_candidates": "Обновить список",
-    "import_all": "Импортировать новые",
     "import_count": "Импортировать активности: {count}",
     "import_one": "Импортировать 1 активность",
     "import_selected": "Импортировать выбранные",
-    "ready": "Готово к работе",
     "candidates": "Кандидаты",
-    "candidates_loaded": "Найдено записей: {count}",
     "selected_count": "Выбрано {selected} из {total}",
     "select_all": "Выбрать все",
     "clear": "Снять выбор",
-    "no_candidates": "Нет кандидатов для импорта",
     "empty_title": "Нет кандидатов для импорта",
     "empty_hint": "Новые тренировки появятся здесь после следующей активности.",
     "today": "Сегодня",
@@ -438,22 +386,29 @@
     "toast_imported_one": "В библиотеку импортирована 1 активность.",
     "toast_refreshed": "Список кандидатов обновлён.",
     "toast_open": "Health Connect откроется в приложении здоровья.",
-    "imported": "Импортировано",
-    "ready_to_import": "Готово",
-    "unresolved": "Без каталога",
     "android_only": "Health Connect доступен только на Android",
     "android_version": "Нужен Android 9 или новее",
     "sdk_update_required": "Обновите Health Connect",
     "sdk_unavailable": "Health Connect недоступен",
     "permission_denied": "Нет доступа к данным Health Connect",
-    "connect_failed": "Не удалось подключить Health Connect: {error}",
+    "connect_failed": "Не удалось подключить Health Connect",
     "import_in_progress": "Импорт уже выполняется",
     "import_error": "Ошибка импорта из Health Connect",
-    "import_error_details": "Ошибка импорта: {error}",
-    "import_success": "Импортировано активностей: {count}",
-    "import_empty": "Новых активностей не найдено",
+    "import_error_details": "Ошибка импорта из Health Connect",
     "daily_activity": "Активность за день",
     "source_current_app": "Это приложение",
     "source_smart_device": "Умное устройство"
+  },
+  "certificates": {
+    "top_up_section": {
+      "bottom_sheet": {
+        "invalid_number": "Неверное число",
+        "invalid_amount": {
+          "one": "Сумма превышает доступный {amount} балл",
+          "few": "Сумма превышает доступные {amount} балла",
+          "other": "Сумма превышает доступные {amount} баллов"
+        }
+      }
+    }
   }
 }

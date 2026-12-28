@@ -228,15 +228,13 @@ class _CustomSearchInputFieldState extends State<CustomSearchInputField> {
   }
 
   Widget? _buildSuffixIconWidget() {
-    final showClear =
-        widget.options.withClearButton && !_isFieldEmpty && _isFocused;
+    final showClear = widget.options.withClearButton && !_isFieldEmpty && _isFocused;
     if (!showClear && !widget.isProcessing && widget.suffixIcon == null) {
       return null;
     }
 
     final textStyle = _getTextStyle();
-    final suffixIconBottomPadding =
-        (textStyle.fontSize ?? 0.0) * (textStyle.height ?? 0.0);
+    final suffixIconBottomPadding = (textStyle.fontSize ?? 0.0) * (textStyle.height ?? 0.0);
 
     return Padding(
       padding: EdgeInsets.only(

@@ -111,7 +111,6 @@ part 'services/device_service.dart';
 part 'services/locale_service.dart';
 part 'services/location_service.dart';
 part 'services/signing_certificate_service.dart';
-part 'utils/navigation_guard.dart';
 part 'services/permission_service.dart';
 part 'utils/router_tracker.dart';
 

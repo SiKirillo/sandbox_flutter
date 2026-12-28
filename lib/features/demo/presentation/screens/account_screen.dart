@@ -30,6 +30,7 @@ class _AccountScreenState extends State<AccountScreen> {
   Future<void> _onCreateAccount() async {
     setState(() => _gateIntent = AccountGateIntent.afterCreateAccount);
     await locator<DemoAuthRepository>().clearSession();
+    locator<HealthConnectService>().resetForUserSession();
     if (!mounted) {
       return;
     }
@@ -233,6 +234,7 @@ class _AccountProfile extends StatelessWidget {
               message: 'demo.account.note_camera_body'.tr(),
             ),
           ),
+          const DemoLanguagePreferences(),
           // Mockup `.session-strip`: create + logout under a top rule.
           Container(
             margin: const EdgeInsets.only(top: 32.0),

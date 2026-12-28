@@ -170,7 +170,7 @@ class _InAppNotificationWidget extends StatelessWidget {
         duration: OtherConstants.defaultAnimationDuration,
         offset: isShowing ? Offset.zero : const Offset(0.0, -0.15),
         child: Container(
-          // Mockup `.inapp-note`: top inset ~52, side 10, radius 12, notice border.
+          /// Mockup `.inapp-note`: top inset ~52, side 10, radius 12, notice border.
           margin: EdgeInsets.fromLTRB(
             10.0,
             MediaQuery.paddingOf(context).top + 8.0,

@@ -3,9 +3,9 @@ part of '../../../camera.dart';
 abstract class CameraBlocEvent {}
 
 class Init_CameraEvent extends CameraBlocEvent {
-  final BuildContext context;
+  final List<DeviceOrientation> orientations;
 
-  Init_CameraEvent({required this.context});
+  Init_CameraEvent({required this.orientations});
 }
 
 class InitCamera_CameraEvent extends CameraBlocEvent {}

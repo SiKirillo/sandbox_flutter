@@ -73,8 +73,8 @@ There is no `.cursor/rules/` directory. Conventions live here and in `.opencode/
 - **Offline writes:** `OfflineMutationRunner` applies local state, enqueues a `PendingOperation` in `OutboxRepository`, and flushes only when `OfflineSyncPolicy` allows it. `SyncFlushDelegate` is optional — do not invent a second outbox.
 - **Errors:** repositories return `dartz.Either<Failure, T>`. Failure types live in `lib/constants/failures.dart` (`CommonFailure`, `NetworkFailure`, `HttpFailure`, biometric failures). `Failure.log()` writes through `LoggerService`. Surface failures with `InAppNotificationProvider` (warning/error) or a BLoC state, not with a raw `SnackBar`.
 - **Logging:** only `LoggerService.logInfo` / `logError` / `logWarning` / `logTrace` / `logSuccess`. Do not add `print`, `debugPrint`, `log()`, or a second `Talker`. The one `debugPrint` in `main.dart` is the release signature check.
-- **i18n:** `easy_localization`. Every user-facing string is `'key'.tr()` (or `tr(namedArgs: …)`). Add the key to both `en.json` and `ru.json` in the same change. `EasyLocalization.logger.enableBuildModes` is empty on purpose.
-- **Navigation:** declare routes in `AppRouter` (`lib/constants/router.dart`). Push and go through `AppNavigation`, which holds `NavigationGuard` so a double tap cannot stack the same route. Page transitions use `AppRouter.defaultSwipeablePageBuilder` (`SwipeablePage`, edge swipe, disabled on web). `GoRouter.optionURLReflectsImperativeAPIs` is true.
+- **i18n:** `easy_localization`. Every user-facing string is `'key'.tr()` (or `tr(namedArgs: …)`). Add the key to both `en.json` and `ru.json` in the same change. App languages are `en` and `ru`. English is the default and the fallback. Locale keys use the `safe+` prefix so logout does not wipe the saved language. The Account profile and the embedded Account sign-in gate show the language card. `EasyLocalization.logger.enableBuildModes` is empty on purpose.
+- **Navigation:** declare routes in `AppRouter` (`lib/constants/router.dart`). Push and go through `AppNavigation`, which uses the GetIt `RouteTracker` singleton so a double tap cannot stack the same route. Page transitions use `AppRouter.defaultSwipeablePageBuilder` (`SwipeablePage`, edge swipe, disabled on web). `GoRouter.optionURLReflectsImperativeAPIs` is true.
 - **Barrels:** `common.dart` and each feature `*.dart` use `part` / `part of`. A new file is invisible until both sides are wired: `part 'relative/file.dart';` in the barrel and `part of 'barrel.dart';` (or `part of '../_common/common.dart';`) in the file. Do not import a `part` file directly. Feature barrels import `common.dart` plus the few standalone libraries that are not parts (`logger_service.dart`, in-app providers). `LoggerService` is its own library and has its own parts (`logger_screen.dart`, observers).
 - **Context after await:** `analysis_options.yaml` sets `use_build_context_synchronously: false` and ignores `unnecessary_library_name`. That is not permission to use a `BuildContext` or `mounted` State after `await` without a check. `camel_case_types` is off so existing types like `Init_AppEvent` stay valid — match the local event naming, do not rename it in passing.
 
@@ -96,7 +96,7 @@ Demo auth is not production auth. `AppRepository` / `AppBloc` only move `AppStat
 |--------|-------------|
 | `welcome` | `/onboarding` |
 | `loggedIn` | `/home` |
-| `loggedOut` | `/login` |
+| `loggedOut` | `/account` |
 | `splash` | stays on `/` until init finishes |
 
 Other routes (all `static const routePath` on the screen):

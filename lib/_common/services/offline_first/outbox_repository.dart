@@ -14,20 +14,17 @@ class OutboxRepository {
   Future<bool> Function(PendingOperation operation)? shouldSkipWrite;
 
   Future<void> enqueue(PendingOperation operation) async {
-    LoggerService.logTrace(
-      'OutboxRepository -> enqueue(${operation.domain}/${operation.type})',
-    );
+    LoggerService.logTrace('OutboxRepository -> enqueue(${operation.domain}/${operation.type})');
     await coalesceBeforeWrite?.call(operation);
     if (await shouldSkipWrite?.call(operation) ?? false) {
       return;
     }
+
     await _storage.writeOperation(operation);
   }
 
   Future<void> updateOperation(PendingOperation operation) async {
-    LoggerService.logTrace(
-      'OutboxRepository -> updateOperation(${operation.domain}/${operation.type})',
-    );
+    LoggerService.logTrace('OutboxRepository -> updateOperation(${operation.domain}/${operation.type})');
     await _storage.updateOperation(operation);
   }
 

@@ -78,6 +78,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         return;
       }
 
+      locator<HealthConnectService>().resetForUserSession();
       locator<AppBloc>().add(UpdateStatus_AppEvent(status: AppStatus.loggedIn));
       AppNavigation.go(HomeScreen.routePath);
     } finally {
@@ -175,7 +176,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     hintText: 'demo.auth.password_hint'.tr(),
                     isProtectedField: true,
                     inputAction: TextInputAction.next,
-                    options: CustomInputFieldOptions(showPasswordToggle: false),
                   ),
                   SizedBox(height: 14.0),
                   CustomTextInputField(
@@ -184,7 +184,6 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     labelText: 'demo.register.confirm'.tr(),
                     hintText: 'demo.auth.password_hint'.tr(),
                     isProtectedField: true,
-                    options: CustomInputFieldOptions(showPasswordToggle: false),
                     errorText: _errorText,
                     onFieldSubmitted: (_) {
                       if (_canSubmit && !_busy) {

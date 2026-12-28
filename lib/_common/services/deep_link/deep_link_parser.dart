@@ -24,11 +24,11 @@ final class DeepLinkParser {
     if (customScheme != null && uri.scheme == customScheme) {
       return uri.path.startsWith(pathPrefix) || pathPrefix == '/';
     }
-    if (httpsHost != null &&
-        (uri.scheme == 'https' || uri.scheme == 'http') &&
-        uri.host == httpsHost) {
+
+    if (httpsHost != null && (uri.scheme == 'https' || uri.scheme == 'http') && uri.host == httpsHost) {
       return uri.path.startsWith(pathPrefix);
     }
+
     return false;
   }
 

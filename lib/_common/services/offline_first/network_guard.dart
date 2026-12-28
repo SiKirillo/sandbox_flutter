@@ -6,34 +6,24 @@ class NetworkGuard {
 
   /// Inject from the app (logged-in / guest session). Defaults to true.
   static bool Function() hasAuthSession = () => true;
-
   static String get noConnectionMessage => 'errors.other.no_internet'.tr();
-
   static String get offlineAwareMessage => 'errors.other.no_internet'.tr();
-
   static String get authRequiredOfflineMessage => 'errors.other.no_internet'.tr();
-
   static String get connectionTimeoutMessage => 'errors.http.server_errors.504'.tr();
-
   static String get sendTimeoutMessage => 'errors.http.server_errors.504'.tr();
-
   static String get receiveTimeoutMessage => 'errors.http.server_errors.504'.tr();
-
-  static String get criticalNoConnectionMessage =>
-      hasAuthSession() ? noConnectionMessage : authRequiredOfflineMessage;
-
-  static String get sessionAwareOfflineMessage =>
-      hasAuthSession() ? offlineAwareMessage : authRequiredOfflineMessage;
+  static String get criticalNoConnectionMessage => hasAuthSession() ? noConnectionMessage : authRequiredOfflineMessage;
+  static String get sessionAwareOfflineMessage => hasAuthSession() ? offlineAwareMessage : authRequiredOfflineMessage;
 
   static bool isNoConnectionUserMessage(String message) {
     if (message.isEmpty) {
       return false;
     }
-    if (message == noConnectionMessage ||
-        message == offlineAwareMessage ||
-        message == authRequiredOfflineMessage) {
+
+    if (message == noConnectionMessage || message == offlineAwareMessage || message == authRequiredOfflineMessage) {
       return true;
     }
+
     return _looksLikeNetworkError(message);
   }
 
@@ -41,6 +31,7 @@ class NetworkGuard {
     if (suppressNotifications) {
       return;
     }
+
     locator<InAppNotificationProvider>().addNotification(
       InAppNotificationData.warning(
         message: criticalNotification ? criticalNoConnectionMessage : sessionAwareOfflineMessage,
@@ -56,6 +47,7 @@ class NetworkGuard {
     if (shouldNotify) {
       notifyNoConnection(criticalNotification: criticalNotification);
     }
+
     throw StateError(noConnectionMessage);
   }
 
@@ -90,9 +82,8 @@ class NetworkGuard {
     if (message.isEmpty) {
       return false;
     }
-    return message == connectionTimeoutMessage ||
-        message == sendTimeoutMessage ||
-        message == receiveTimeoutMessage;
+
+    return message == connectionTimeoutMessage || message == sendTimeoutMessage || message == receiveTimeoutMessage;
   }
 
   static bool _looksLikeNetworkError(String rawMessage) {

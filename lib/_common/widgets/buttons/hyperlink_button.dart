@@ -22,15 +22,14 @@ class CustomHyperlinkButton extends StatelessWidget {
   Widget _buildContentWidget(BuildContext context) {
     if (content is String) {
       // Mockup `.link-btn`: 13 / 500 / accent-soft, soft underline.
-      final textStyle = options.textStyle ??
-          TextTypography.medium14().copyWith(
-            fontSize: 13.0,
-            height: 1.2,
-            color: PaletteColors.buttonHyperlink(),
-            decoration: TextDecoration.underline,
-            decorationColor: PaletteColors.buttonHyperlinkUnderline(),
-            decorationThickness: 1.0,
-          );
+      final textStyle = options.textStyle ?? TextTypography.medium14().copyWith(
+        fontSize: 13.0,
+        height: 1.2,
+        color: PaletteColors.buttonHyperlink(),
+        decoration: TextDecoration.underline,
+        decorationColor: PaletteColors.buttonHyperlinkUnderline(),
+        decorationThickness: 1.0,
+      );
 
       return CustomText(
         text: content as String,

@@ -24,12 +24,8 @@ class CustomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height:
-          SizeConstants.defaultNavigationBarSize +
-          MediaQuery.viewPaddingOf(context).bottom,
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.viewPaddingOf(context).bottom,
-      ),
+      height: SizeConstants.defaultNavigationBarSize + MediaQuery.viewPaddingOf(context).bottom,
+      padding: EdgeInsets.only(bottom: MediaQuery.viewPaddingOf(context).bottom),
       decoration: BoxDecoration(
         color: PaletteColors.navigationBarBG(type),
         border: Border(top: BorderSide(color: PaletteColors.buttonBorder())),
@@ -52,27 +48,24 @@ class CustomNavigationBar extends StatelessWidget {
               ),
               if (item.$2.showNotificationPoint)
                 Positioned(
-                  top: 5,
-                  right: 15,
+                  top: 5.0,
+                  right: 15.0,
                   child: Container(
-                    width: 16,
-                    height: 16,
-                    decoration: const BoxDecoration(
-                      color: Colors.red,
+                    height: 16.0,
+                    width: 16.0,
+                    decoration: BoxDecoration(
+                      color: PaletteColors.textRed(),
                       shape: BoxShape.circle,
                     ),
                     alignment: Alignment.center,
-                    child:
-                        (item.$2.countNotifications != null &&
-                            item.$2.countNotifications! > 0)
-                        ? Text(
-                            '${item.$2.countNotifications}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
+                    child: (item.$2.countNotifications != null && item.$2.countNotifications! > 0)
+                        ? CustomText(
+                            text: '${item.$2.countNotifications}',
+                            style: TextTypography.semiBold10().copyWith(
+                              color: PaletteColors.textWhite(),
+                              height: 1.0,
                             ),
-                            textAlign: TextAlign.center,
+                            maxLines: 1,
                           )
                         : null,
                   ),
@@ -125,8 +118,7 @@ class _NavigationBarItem extends StatefulWidget {
   State<_NavigationBarItem> createState() => _NavigationBarItemState();
 }
 
-class _NavigationBarItemState extends State<_NavigationBarItem>
-    with SingleTickerProviderStateMixin {
+class _NavigationBarItemState extends State<_NavigationBarItem> with SingleTickerProviderStateMixin {
   late final AnimationController _animationController;
 
   @override
@@ -281,8 +273,10 @@ class _NavigationBarLabel extends AnimatedWidget {
   final Animation<TextStyle?> animation;
   final NavigationBarData item;
 
-  const _NavigationBarLabel({required this.animation, required this.item})
-    : super(listenable: animation);
+  const _NavigationBarLabel({
+    required this.animation,
+    required this.item,
+  }) : super(listenable: animation);
 
   Animation get _animation => listenable as Animation<TextStyle?>;
 

@@ -1,8 +1,8 @@
 part of '../common.dart';
 
-/// Holds current app language; [init] loads from prefs/device, [updateLocale] saves and applies.
+/// Holds current app language; [init] loads from prefs or English, [updateLocale] saves and applies.
 class LocaleProvider with ChangeNotifier {
-  LanguageType _language = LanguageType.ru;
+  LanguageType _language = LanguageType.en;
   LanguageType get language => _language;
 
   static const supportedLocales = <Locale>[
@@ -24,19 +24,14 @@ class LocaleProvider with ChangeNotifier {
       return;
     }
 
-    /// Read device locale
-    final languageCode = Platform.localeName.split(RegExp(r'[_.]')).first;
-    final deviceLocale = Locale(languageCode);
-    if (supportedLocales.contains(deviceLocale)) {
-      _language = LanguageType.fromLocale(deviceLocale);
-      return;
-    }
-
     /// Default locale
-    _language = LanguageType.ru;
+    _language = LanguageType.en;
   }
 
-  Future<void> updateLocale({required BuildContext context, required LanguageType language}) async {
+  Future<void> updateLocale({
+    required BuildContext context,
+    required LanguageType language,
+  }) async {
     LoggerService.logTrace('LocaleProvider -> updateLocale()');
     if (LanguageType.fromLocale(context.locale) == language) {
       return;
@@ -62,10 +57,6 @@ class MergedAssetLoader extends localization.AssetLoader {
 
     final commonMap = json.decode(commonJson) as Map<String, dynamic>;
     final appMap = json.decode(appJson) as Map<String, dynamic>;
-
-    return {
-      ...commonMap,
-      ...appMap,
-    };
+    return {...commonMap, ...appMap};
   }
 }

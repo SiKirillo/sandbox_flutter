@@ -10,6 +10,7 @@ class AppBloc extends CustomBloc<AppBlocEvent, AppState> {
     /// Common
     on<Init_AppEvent>(_onInit);
     on<UpdateStatus_AppEvent>(_onUpdateStatus);
+
     /// Service
     on<Reset_AppEvent>(_onReset);
     on<HandleFailure_AppEvent>(_onHandleFailure);
@@ -28,13 +29,18 @@ class AppBloc extends CustomBloc<AppBlocEvent, AppState> {
     final auth = locator<DemoAuthRepository>();
     await auth.ensureMockupAccount();
     if (!auth.isOnboardingDone) {
+      locator<HealthConnectService>().resetForUserSession();
       _onUpdateStatus(UpdateStatus_AppEvent(status: AppStatus.welcome), emit);
       return;
     }
+
     if (auth.hasSession) {
+      locator<HealthConnectService>().resetForUserSession();
       _onUpdateStatus(UpdateStatus_AppEvent(status: AppStatus.loggedIn), emit);
       return;
     }
+
+    locator<HealthConnectService>().resetForUserSession();
     _onUpdateStatus(UpdateStatus_AppEvent(status: AppStatus.loggedOut), emit);
   }
 

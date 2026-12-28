@@ -57,11 +57,14 @@ class HealthConnectService extends ChangeNotifier {
   }
 
   Future<void> _reloadPreferences() async {
-    _sessionKey = 'guest';
+    _sessionKey = locator<HealthSessionScope>()();
     final wasEnabled = _autoImportEnabled;
-    _autoImportEnabled = _preferences.read(_scoped(_autoImportKey)) as bool? ?? false;
-    _permissionsPrompted = _preferences.read(_scoped(_permissionsPromptedKey)) as bool? ?? false;
-    _syncPromptShown = _preferences.read(_scoped(_syncPromptShownKey)) as bool? ?? false;
+    _autoImportEnabled =
+        _preferences.read(_scoped(_autoImportKey)) as bool? ?? false;
+    _permissionsPrompted =
+        _preferences.read(_scoped(_permissionsPromptedKey)) as bool? ?? false;
+    _syncPromptShown =
+        _preferences.read(_scoped(_syncPromptShownKey)) as bool? ?? false;
     final stored = _preferences.read(_scoped(_importedIdsKey));
     if (stored is List) {
       _importedIds = stored.map((item) => item.toString()).toList();
@@ -96,7 +99,10 @@ class HealthConnectService extends ChangeNotifier {
     final imported = newIds.toSet();
     _candidateCache = [
       for (final candidate in _candidateCache)
-        if (imported.contains(candidate.id)) candidate.copyWith(alreadyImported: true) else candidate,
+        if (imported.contains(candidate.id))
+          candidate.copyWith(alreadyImported: true)
+        else
+          candidate,
     ];
 
     notifyListeners();
@@ -113,13 +119,17 @@ class HealthConnectService extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get _isCandidateCacheFresh => _candidateCacheAt != null && DateTime.now().difference(_candidateCacheAt!) < _candidateCacheTtl;
+  bool get _isCandidateCacheFresh =>
+      _candidateCacheAt != null &&
+      DateTime.now().difference(_candidateCacheAt!) < _candidateCacheTtl;
 
   List<HealthActivityImportCandidate> unresolvedForDay(DateTime day) {
     final key = _calendarDayKey(day);
     return [
       for (final candidate in _candidateCache)
-        if (!candidate.alreadyImported && candidate.catalogActivity == null && _calendarDayKey(candidate.start) == key)
+        if (!candidate.alreadyImported &&
+            candidate.catalogActivity == null &&
+            _calendarDayKey(candidate.start) == key)
           candidate,
     ];
   }
@@ -162,7 +172,9 @@ class HealthConnectService extends ChangeNotifier {
         return;
       }
 
-      final marked = await withAlreadyImportedStatus(await readImportCandidates());
+      final marked = await withAlreadyImportedStatus(
+        await readImportCandidates(),
+      );
       _replaceCandidateCache(marked);
     } on Exception catch (e, stackTrace) {
       LoggerService.logError(
@@ -261,7 +273,8 @@ class HealthConnectService extends ChangeNotifier {
       await _health.installHealthConnect();
     }
 
-    if (sdkStatus == HealthConnectSdkStatus.sdkUnavailableProviderUpdateRequired) {
+    if (sdkStatus ==
+        HealthConnectSdkStatus.sdkUnavailableProviderUpdateRequired) {
       return HealthConnectReadyResult(
         status: HealthConnectReadyStatus.sdkUpdateRequired,
         message: 'health.sdk_update_required'.tr(),
@@ -345,7 +358,7 @@ class HealthConnectService extends ChangeNotifier {
       await _markPermissionsPrompted();
       return HealthConnectReadyResult(
         status: HealthConnectReadyStatus.permissionDenied,
-        message: 'health.connect_failed'.tr(namedArgs: {'error': '$e'}),
+        message: 'health.connect_failed'.tr(),
       );
     }
   }
@@ -382,9 +395,7 @@ class HealthConnectService extends ChangeNotifier {
         stackTrace: stackTrace,
       );
 
-      return HealthImportResult.failure(
-        'health.import_error_details'.tr(namedArgs: {'error': '$e'}),
-      );
+      return HealthImportResult.failure('health.import_error_details'.tr());
     } finally {
       _isAutoImporting = false;
     }
@@ -402,14 +413,17 @@ class HealthConnectService extends ChangeNotifier {
     await _ensurePrefsLoaded();
     final importable = [
       for (final candidate in candidates)
-        if (candidate.canImport && !_importedIds.contains(candidate.id)) candidate,
+        if (candidate.canImport && !_importedIds.contains(candidate.id))
+          candidate,
     ];
 
     if (importable.isEmpty) {
       return const HealthImportResult.success(0);
     }
 
-    final diaryDays = await _loadDiaryDays(importable.map((item) => item.start));
+    final diaryDays = await _loadDiaryDays(
+      importable.map((item) => item.start),
+    );
     final existingSlots = <String>{};
     final unverifiedDays = <String>{};
 
@@ -481,7 +495,8 @@ class HealthConnectService extends ChangeNotifier {
 
     for (final entry in uniqueDays.entries) {
       try {
-        result[entry.key] = await locator<HealthActivityRepository>().getActivityDay(entry.value);
+        result[entry.key] = await locator<HealthActivityRepository>()
+            .getActivityDay(entry.value);
       } on Exception catch (e, stackTrace) {
         LoggerService.logError(
           'HealthConnectService -> _loadDiaryDays(${entry.key}) failed',
@@ -495,7 +510,8 @@ class HealthConnectService extends ChangeNotifier {
     return result;
   }
 
-  DateTime _dateOnly(DateTime date) => DateTime(date.year, date.month, date.day);
+  DateTime _dateOnly(DateTime date) =>
+      DateTime(date.year, date.month, date.day);
 
   String _calendarDayKey(DateTime date) {
     final year = date.year.toString().padLeft(4, '0');
@@ -509,7 +525,10 @@ class HealthConnectService extends ChangeNotifier {
   }
 
   String _candidateSlotKey(HealthActivityImportCandidate candidate) {
-    final startTime = candidate.start.hour * 3600 + candidate.start.minute * 60 + candidate.start.second;
+    final startTime =
+        candidate.start.hour * 3600 +
+        candidate.start.minute * 60 +
+        candidate.start.second;
     return _diarySlotKey(
       candidate.start,
       startTime,
@@ -525,7 +544,9 @@ class HealthConnectService extends ChangeNotifier {
     }
     await _ensurePrefsLoaded();
 
-    final diaryDays = await _loadDiaryDays(candidates.map((item) => item.start));
+    final diaryDays = await _loadDiaryDays(
+      candidates.map((item) => item.start),
+    );
     final existingSlots = <String>{};
     for (final day in diaryDays.values) {
       if (day == null) {
@@ -546,7 +567,9 @@ class HealthConnectService extends ChangeNotifier {
     return [
       for (final candidate in candidates)
         candidate.copyWith(
-          alreadyImported: _importedIds.contains(candidate.id) || existingSlots.contains(_candidateSlotKey(candidate)),
+          alreadyImported:
+              _importedIds.contains(candidate.id) ||
+              existingSlots.contains(_candidateSlotKey(candidate)),
         ),
     ];
   }
@@ -556,7 +579,8 @@ class HealthConnectService extends ChangeNotifier {
     HealthDataAccess access,
   ) async {
     final permissions = List<HealthDataAccess>.filled(types.length, access);
-    return await _health.hasPermissions(types, permissions: permissions) == true;
+    return await _health.hasPermissions(types, permissions: permissions) ==
+        true;
   }
 
   Future<bool> _hasHealthPermissionsGranted() async {
@@ -568,11 +592,15 @@ class HealthConnectService extends ChangeNotifier {
       return true;
     }
 
-    if (await _hasAccess(const [HealthDataType.WORKOUT], HealthDataAccess.READ_WRITE)) {
+    if (await _hasAccess(const [
+      HealthDataType.WORKOUT,
+    ], HealthDataAccess.READ_WRITE)) {
       return true;
     }
 
-    if (await _hasAccess(const [HealthDataType.WORKOUT], HealthDataAccess.READ)) {
+    if (await _hasAccess(const [
+      HealthDataType.WORKOUT,
+    ], HealthDataAccess.READ)) {
       return true;
     }
 
@@ -628,7 +656,9 @@ class HealthConnectService extends ChangeNotifier {
       return List<HealthActivityEntity>.from(_catalogCache);
     }
 
-    final local = _catalogCache.where((activity) => activity.name.toLowerCase().contains(trimmed)).toList();
+    final local = _catalogCache
+        .where((activity) => activity.name.toLowerCase().contains(trimmed))
+        .toList();
     if (local.isNotEmpty) {
       return local;
     }
@@ -655,7 +685,10 @@ class HealthConnectService extends ChangeNotifier {
 
     return catalog.copyWith(
       date: candidate.start,
-      startTime: candidate.start.hour * 3600 + candidate.start.minute * 60 + candidate.start.second,
+      startTime:
+          candidate.start.hour * 3600 +
+          candidate.start.minute * 60 +
+          candidate.start.second,
       duration: candidate.duration,
       calories: candidate.caloriesKcal ?? catalog.calories,
       source: HealthActivitySource.healthConnect,
@@ -709,7 +742,10 @@ class HealthConnectService extends ChangeNotifier {
       return HealthWorkoutActivityType.WALKING;
     }
 
-    if (n.contains('велосипед') || n.contains('вело') || n.contains('bike') || n.contains('цикл')) {
+    if (n.contains('велосипед') ||
+        n.contains('вело') ||
+        n.contains('bike') ||
+        n.contains('цикл')) {
       return HealthWorkoutActivityType.BIKING;
     }
 
@@ -725,7 +761,11 @@ class HealthConnectService extends ChangeNotifier {
       return HealthWorkoutActivityType.PILATES;
     }
 
-    if (n.contains('силов') || n.contains('тренаж') || n.contains('жим') || n.contains('тяг') || n.contains('присед')) {
+    if (n.contains('силов') ||
+        n.contains('тренаж') ||
+        n.contains('жим') ||
+        n.contains('тяг') ||
+        n.contains('присед')) {
       return HealthWorkoutActivityType.STRENGTH_TRAINING;
     }
 
@@ -770,7 +810,8 @@ class HealthConnectService extends ChangeNotifier {
     }
 
     try {
-      _catalogCache = await locator<HealthActivityRepository>().getAllActivities(null);
+      _catalogCache = await locator<HealthActivityRepository>()
+          .getAllActivities(null);
     } on Exception catch (e, stackTrace) {
       LoggerService.logError(
         'HealthConnectService -> _ensureCatalogCache() failed',
@@ -794,7 +835,9 @@ class HealthConnectService extends ChangeNotifier {
   }
 
   HealthActivityEntity? _pickCatalogByKeyword(String keyword) {
-    final matches = _catalogCache.where((activity) => activity.name.toLowerCase().contains(keyword)).toList();
+    final matches = _catalogCache
+        .where((activity) => activity.name.toLowerCase().contains(keyword))
+        .toList();
     if (matches.isEmpty) {
       return null;
     }
@@ -816,9 +859,12 @@ class HealthConnectService extends ChangeNotifier {
 
   String _searchKeywordFor(HealthWorkoutActivityType type) {
     return switch (type) {
-      HealthWorkoutActivityType.RUNNING || HealthWorkoutActivityType.RUNNING_TREADMILL => 'бег',
-      HealthWorkoutActivityType.WALKING || HealthWorkoutActivityType.WALKING_TREADMILL => 'ходьб',
-      HealthWorkoutActivityType.BIKING || HealthWorkoutActivityType.BIKING_STATIONARY => 'велосипед',
+      HealthWorkoutActivityType.RUNNING ||
+      HealthWorkoutActivityType.RUNNING_TREADMILL => 'бег',
+      HealthWorkoutActivityType.WALKING ||
+      HealthWorkoutActivityType.WALKING_TREADMILL => 'ходьб',
+      HealthWorkoutActivityType.BIKING ||
+      HealthWorkoutActivityType.BIKING_STATIONARY => 'велосипед',
       HealthWorkoutActivityType.SWIMMING ||
       HealthWorkoutActivityType.SWIMMING_POOL ||
       HealthWorkoutActivityType.SWIMMING_OPEN_WATER => 'плав',
@@ -833,14 +879,17 @@ class HealthConnectService extends ChangeNotifier {
       HealthWorkoutActivityType.CARDIO_DANCE ||
       HealthWorkoutActivityType.SOCIAL_DANCE => 'танц',
       HealthWorkoutActivityType.ELLIPTICAL => 'эллипс',
-      HealthWorkoutActivityType.ROWING || HealthWorkoutActivityType.ROWING_MACHINE => 'гребл',
-      HealthWorkoutActivityType.BOXING || HealthWorkoutActivityType.KICKBOXING => 'бокс',
+      HealthWorkoutActivityType.ROWING ||
+      HealthWorkoutActivityType.ROWING_MACHINE => 'гребл',
+      HealthWorkoutActivityType.BOXING ||
+      HealthWorkoutActivityType.KICKBOXING => 'бокс',
       HealthWorkoutActivityType.HIGH_INTENSITY_INTERVAL_TRAINING => 'интервал',
       HealthWorkoutActivityType.STAIR_CLIMBING ||
       HealthWorkoutActivityType.STAIR_CLIMBING_MACHINE ||
       HealthWorkoutActivityType.STAIRS => 'лестниц',
       HealthWorkoutActivityType.HIKING => 'поход',
-      HealthWorkoutActivityType.TENNIS || HealthWorkoutActivityType.TABLE_TENNIS => 'теннис',
+      HealthWorkoutActivityType.TENNIS ||
+      HealthWorkoutActivityType.TABLE_TENNIS => 'теннис',
       _ => '',
     };
   }
@@ -883,12 +932,19 @@ class HealthConnectService extends ChangeNotifier {
         continue;
       }
 
-      final steps = value.totalSteps ?? point.workoutSummary?.totalSteps.toInt();
-      final distance = value.totalDistance?.toDouble() ?? point.workoutSummary?.totalDistance.toDouble();
-      final calories = value.totalEnergyBurned?.toDouble() ?? point.workoutSummary?.totalEnergyBurned.toDouble();
+      final steps =
+          value.totalSteps ?? point.workoutSummary?.totalSteps.toInt();
+      final distance =
+          value.totalDistance?.toDouble() ??
+          point.workoutSummary?.totalDistance.toDouble();
+      final calories =
+          value.totalEnergyBurned?.toDouble() ??
+          point.workoutSummary?.totalEnergyBurned.toDouble();
       result.add(
         HealthActivityImportCandidate(
-          id: point.uuid.isNotEmpty ? point.uuid : 'workout-${point.dateFrom.millisecondsSinceEpoch}',
+          id: point.uuid.isNotEmpty
+              ? point.uuid
+              : 'workout-${point.dateFrom.millisecondsSinceEpoch}',
           kind: HealthActivityImportKind.workout,
           start: point.dateFrom,
           end: point.dateTo,
@@ -962,7 +1018,9 @@ class HealthConnectService extends ChangeNotifier {
 
       final distance = distanceByDay[day];
       final calories = caloriesByDay[day];
-      if ((steps ?? 0) <= 0 && (distance == null || distance <= 0) && (calories == null || calories <= 0)) {
+      if ((steps ?? 0) <= 0 &&
+          (distance == null || distance <= 0) &&
+          (calories == null || calories <= 0)) {
         day = nextDay;
         continue;
       }
