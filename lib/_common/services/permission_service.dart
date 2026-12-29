@@ -192,14 +192,14 @@ class _CameraPermissionBottomSheet extends StatelessWidget {
           SizedBox(height: 32.0),
           CustomText(
             text: 'permissions.camera.camera_not_granted.label'.tr(),
-            style: Theme.of(context).textTheme.headlineSmall,
+            style: TextTypography.semiBold24(),
             textAlign: TextAlign.center,
             maxLines: 3,
           ),
           SizedBox(height: 8.0),
           CustomText(
             text: 'permissions.camera.camera_not_granted.description'.tr(),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            style: TextTypography.regular14().copyWith(
               color: PaletteColors.textBlack().withValues(alpha: 0.5),
             ),
             textAlign: TextAlign.center,
@@ -262,14 +262,14 @@ class _LocationServiceDisabledBottomSheetState extends State<_LocationServiceDis
           SizedBox(height: 32.0),
           CustomText(
             text: 'permissions.location.location_disabled.label'.tr(),
-            style: Theme.of(context).textTheme.headlineSmall,
+            style: TextTypography.semiBold24(),
             textAlign: TextAlign.center,
             maxLines: 3,
           ),
           SizedBox(height: 8.0),
           CustomText(
             text: 'permissions.location.location_disabled.description'.tr(),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            style: TextTypography.regular14().copyWith(
               color: PaletteColors.textBlack().withValues(alpha: 0.5),
             ),
             textAlign: TextAlign.center,
@@ -319,14 +319,14 @@ class _LocationPermissionBottomSheet extends StatelessWidget {
           SizedBox(height: 32.0),
           CustomText(
             text: 'permissions.location.location_not_granted.label'.tr(),
-            style: Theme.of(context).textTheme.headlineSmall,
+            style: TextTypography.semiBold24(),
             textAlign: TextAlign.center,
             maxLines: 3,
           ),
           SizedBox(height: 8.0),
           CustomText(
             text: 'permissions.location.location_not_granted.description'.tr(),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            style: TextTypography.regular14().copyWith(
               color: PaletteColors.textBlack().withValues(alpha: 0.5),
             ),
             textAlign: TextAlign.center,

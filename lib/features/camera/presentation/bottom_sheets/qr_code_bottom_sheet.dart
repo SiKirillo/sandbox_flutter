@@ -48,14 +48,14 @@ class QrCodeBottomSheet extends StatelessWidget {
             SizedBox(height: 32.0),
             CustomText(
               text: 'camera.qr_code_bottom_sheet.label'.tr(),
-              style: Theme.of(context).textTheme.headlineSmall,
+              style: TextTypography.semiBold24(),
               textAlign: TextAlign.center,
               maxLines: 3,
             ),
             SizedBox(height: 8.0),
             CustomText(
               text: description ?? 'camera.qr_code_bottom_sheet.description'.tr(),
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              style: TextTypography.regular14().copyWith(
                 color: PaletteColors.textBlack().withValues(alpha: 0.5),
               ),
               textAlign: TextAlign.center,

@@ -45,7 +45,7 @@ class DialogWrapper extends StatelessWidget {
     if (label is String) {
       return CustomText(
         text: label as String,
-        style: options.labelStyle ?? Theme.of(context).textTheme.headlineSmall,
+        style: options.labelStyle ?? TextTypography.semiBold24(),
         textAlign: TextAlign.center,
         maxLines: 2,
       );
@@ -67,8 +67,7 @@ class DialogWrapper extends StatelessWidget {
         text: description as String,
         style:
             options.descriptionStyle ??
-            Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: PaletteColors.textGray()),
+            TextTypography.regular14().copyWith(color: PaletteColors.textGray()),
         textAlign: TextAlign.center,
         maxLines: 5,
       );

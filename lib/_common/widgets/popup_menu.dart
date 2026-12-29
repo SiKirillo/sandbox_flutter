@@ -90,7 +90,7 @@ class _CustomPopupMenuState extends State<CustomPopupMenu> {
                   highlightColor: Colors.transparent,
                   child: CustomText(
                     text: item.value,
-                    style: (widget.textStyle ?? Theme.of(context).textTheme.bodyMedium)?.copyWith(
+                    style: (widget.textStyle ?? TextTypography.regular14()).copyWith(
                       color: item.isImportant
                           ? PaletteColors.popupMenuImportantText()
                           : PaletteColors.popupMenuText(),
@@ -336,7 +336,7 @@ class _DefaultPopupMenuItemState<T, W extends _DefaultPopupMenuItem<T>> extends 
       if (!widget.enabled) WidgetState.disabled,
     };
 
-    final fallbackStyle = theme.textTheme.bodyMedium ?? const TextStyle();
+    final fallbackStyle = TextTypography.regular14();
     TextStyle style = theme.useMaterial3
         ? (widget.labelTextStyle?.resolve(states) ?? popupMenuTheme.labelTextStyle?.resolve(states) ?? defaults.labelTextStyle?.resolve(states) ?? fallbackStyle)
         : (widget.textStyle ?? popupMenuTheme.textStyle ?? defaults.textStyle ?? fallbackStyle);
@@ -899,11 +899,9 @@ class _PopupMenuDefaultsM3 extends PopupMenuThemeData {
   final BuildContext context;
   late final ThemeData _theme = Theme.of(context);
   late final ColorScheme _colors = _theme.colorScheme;
-  late final TextTheme _textTheme = _theme.textTheme;
-
   @override WidgetStateProperty<TextStyle?>? get labelTextStyle {
     return WidgetStateProperty.resolveWith((Set<WidgetState> states) {
-      final TextStyle style = _textTheme.labelLarge!;
+      final TextStyle style = TextTypography.medium14();
       if (states.contains(WidgetState.disabled)) {
         return style.apply(color: _colors.onSurface.withValues(alpha: 0.38));
       }

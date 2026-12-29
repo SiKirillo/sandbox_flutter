@@ -30,7 +30,7 @@ class CustomListTile extends StatelessWidget {
       if (title == '') return null;
       return CustomText(
         text: title as String,
-        style: options.titleStyle ?? Theme.of(context).textTheme.headlineSmall,
+        style: options.titleStyle ?? TextTypography.semiBold24(),
         isVerticalCentered: false,
       );
     }
@@ -44,7 +44,7 @@ class CustomListTile extends StatelessWidget {
       if (subtitle == '') return null;
       return CustomText(
         text: subtitle as String,
-        style: options.subtitleStyle ?? Theme.of(context).textTheme.bodyMedium,
+        style: options.subtitleStyle ?? TextTypography.regular14(),
         isVerticalCentered: false,
       );
     }

@@ -279,7 +279,7 @@ class FlutterApp extends StatelessWidget {
                       /// To prevent system text scaling
                       data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(1.0)),
                       child: DefaultTextStyle(
-                        style: Theme.of(context).textTheme.bodyMedium!,
+                        style: TextTypography.regular14(),
                         child: GestureDetector(
                           /// To hide keyboard if we touch the screen
                           onTap: () {

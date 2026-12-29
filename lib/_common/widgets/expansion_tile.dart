@@ -92,8 +92,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with SingleTi
 
   Widget _buildLabelWidget() {
     if (widget.label is String) {
-      final theme = Theme.of(context).textTheme;
-      final textStyle = widget.options.buttonTextStyle ?? theme.displayMedium ?? theme.bodyLarge ?? const TextStyle();
+      final textStyle = widget.options.buttonTextStyle ?? TextTypography.regular16();
 
       return CustomText(
         text: widget.label as String,
@@ -113,8 +112,7 @@ class _CustomExpansionTileState extends State<CustomExpansionTile> with SingleTi
 
   Widget _buildContentWidget() {
     if (widget.content is String) {
-      final theme = Theme.of(context).textTheme;
-      final textStyle = widget.options.contentTextStyle ?? theme.displayMedium ?? theme.bodyLarge ?? const TextStyle();
+      final textStyle = widget.options.contentTextStyle ?? TextTypography.regular16();
 
       return CustomText(
         text: widget.content as String,

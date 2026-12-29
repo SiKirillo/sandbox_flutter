@@ -112,7 +112,7 @@ class CustomSliderDescription extends StatelessWidget {
           duration: OtherConstants.defaultAnimationDuration,
           style: style?.copyWith(
             color: value <= currentValue ? activeColor : disableColor,
-          ) ?? Theme.of(context).textTheme.bodyMedium ?? const TextStyle(),
+          ) ?? TextTypography.regular14(),
           child: CustomText(
             text: '$value${withPercent ? '%' : ''}',
             maxLines: 1,

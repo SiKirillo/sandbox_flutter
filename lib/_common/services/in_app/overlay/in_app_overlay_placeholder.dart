@@ -31,7 +31,7 @@ class InAppOverlayPlaceholder extends StatelessWidget {
           Flexible(
             child: CustomText(
               text: text ?? 'button.processing'.tr(),
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              style: TextTypography.regular12().copyWith(
                 fontWeight: FontWeight.w400,
                 color: PaletteColors.textGrey(),
               ),

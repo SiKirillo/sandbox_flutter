@@ -41,14 +41,14 @@ class CameraNoCamerasErrorView extends StatelessWidget {
               children: [
                 CustomText(
                   text: 'camera.no_cameras.label'.tr(),
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: PaletteColors.textWhite()),
+                  style: TextTypography.semiBold24().copyWith(color: PaletteColors.textWhite()),
                   textAlign: TextAlign.center,
                   maxLines: 3,
                 ),
                 SizedBox(height: 12.0),
                 CustomText(
                   text: 'camera.no_cameras.description'.tr(),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  style: TextTypography.regular14().copyWith(
                     color: PaletteColors.textWhite().withValues(alpha: 0.5),
                   ),
                   textAlign: TextAlign.center,
@@ -93,14 +93,14 @@ class CameraPermissionErrorView extends StatelessWidget {
               children: [
                 CustomText(
                   text: 'camera.no_permission.label'.tr(),
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: PaletteColors.textWhite()),
+                  style: TextTypography.semiBold24().copyWith(color: PaletteColors.textWhite()),
                   textAlign: TextAlign.center,
                   maxLines: 3,
                 ),
                 SizedBox(height: 12.0),
                 CustomText(
                   text: 'camera.no_permission.description'.tr(),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  style: TextTypography.regular14().copyWith(
                     color: PaletteColors.textWhite().withValues(alpha: 0.5),
                   ),
                   textAlign: TextAlign.center,
